@@ -42,11 +42,11 @@ export const REGLEMENT: Article[] = [
       'Pour participer, il faut, pendant la durée du Concours, accomplir les trois actions suivantes sur Instagram :',
       { list: [
         '**1.** suivre le compte **@graphiquemotion** ;',
-        '**2.** commenter la publication du Concours en indiquant le lot visé, **« CRÉATION »** ou **« REFONTE »**, suivi d’une phrase décrivant son activité ou son projet ;',
+        '**2.** commenter une publication du Concours sur le compte @graphiquemotion en indiquant le lot visé, **« CRÉATION »** ou **« REFONTE »** (ajouter une phrase décrivant son activité ou son projet est facultatif) ;',
         '**3.** identifier **2 personnes** dans ce même commentaire.',
       ] },
-      '**Participation bonus :** republier la publication du Concours en story Instagram en identifiant @graphiquemotion donne une chance supplémentaire (la participation compte double au tirage). Elle n’est pas obligatoire.',
-      'Le Concours étant également relayé sur d’autres réseaux, seule la participation sur Instagram est prise en compte. Un seul commentaire par personne est comptabilisé. Un commentaire incomplet ou ne désignant aucun lot n’est pas valable.',
+      '**Participation bonus :** republier une publication du Concours en story Instagram en identifiant @graphiquemotion donne une chance supplémentaire (la participation compte double au tirage). Elle n’est pas obligatoire.',
+      'Le Concours étant également relayé sur d’autres réseaux, seule la participation sur Instagram est prise en compte. Un seul commentaire par personne est comptabilisé, toutes publications du Concours confondues. Un commentaire incomplet ou ne désignant aucun lot n’est pas valable.',
     ],
   },
   {
