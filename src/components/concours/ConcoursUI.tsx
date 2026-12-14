@@ -6,7 +6,7 @@ export function phaseLabel(p: Phase) {
     case 'avant': return { badge: 'Bientôt', court: 'Ouverture le 30 novembre à 18h', compteur: 'Ouverture dans' };
     case 'ouvert': return { badge: 'En cours', court: 'Participations ouvertes jusqu’au 17 décembre', compteur: 'Clôture dans' };
     case 'clos': return { badge: 'Clos', court: 'Participations closes · tirage en direct le 19 décembre', compteur: '' };
-    default: return { badge: 'Terminé', court: 'Tirage effectué · les gagnants sont annoncés sur Instagram', compteur: '' };
+    default: return { badge: 'Terminé', court: 'Tirage effectué · les gagnants sont annoncés sur Instagram et TikTok', compteur: '' };
   }
 }
 

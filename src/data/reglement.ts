@@ -16,13 +16,14 @@ export const REGLEMENT: Article[] = [
     n: 2, slug: 'duree', titre: 'Durée',
     blocs: [
       'Le Concours se déroule du **lundi 30 novembre 2026 à 18 h 00** au **jeudi 17 décembre 2026 à 23 h 59** (heure de Dakar, GMT). Le tirage au sort a lieu le **samedi 19 décembre 2026**. L’Organisateur peut prolonger, suspendre ou annuler le Concours en cas de nécessité, en l’annonçant sur ses comptes.',
+      '**Modification du 14 décembre 2026 :** la participation, jusqu’ici limitée à Instagram, est étendue à TikTok (article 5). Les participations déjà enregistrées sur Instagram restent valables.',
     ],
   },
   {
     n: 3, slug: 'participants', titre: 'Qui peut participer',
     blocs: [{ list: [
       'Toute personne physique majeure, ou toute entreprise, exerçant ou projetant d’exercer une activité commerciale au Sénégal.',
-      'Le compte Instagram du participant doit être public pendant toute la durée du Concours et jusqu’au tirage.',
+      'Le compte Instagram ou TikTok avec lequel le participant participe doit être public pendant toute la durée du Concours et jusqu’au tirage.',
       'Sont exclus : l’Organisateur, ses collaborateurs, et leurs proches directs.',
       'Une seule participation valable par personne (ou par entreprise), tous comptes confondus. Les comptes multiples, comptes créés pour l’occasion et comptes automatisés sont exclus.',
     ] }],
@@ -39,20 +40,21 @@ export const REGLEMENT: Article[] = [
   {
     n: 5, slug: 'participation', titre: 'Comment participer',
     blocs: [
-      'Pour participer, il faut, pendant la durée du Concours, accomplir les trois actions suivantes sur Instagram :',
+      'La participation est possible sur **Instagram** ou sur **TikTok**. Pour participer, il faut, pendant la durée du Concours, accomplir les trois actions suivantes sur l’un de ces deux réseaux :',
       { list: [
-        '**1.** suivre le compte **@graphiquemotion** ;',
-        '**2.** commenter une publication du Concours sur le compte @graphiquemotion en indiquant le lot visé, **« CRÉATION »** ou **« REFONTE »** (ajouter une phrase décrivant son activité ou son projet est facultatif) ;',
+        '**1.** suivre le compte **@graphiquemotion** sur ce réseau ;',
+        '**2.** commenter une publication du Concours sur le compte @graphiquemotion de ce réseau en indiquant le lot visé, **« CRÉATION »** ou **« REFONTE »** (ajouter une phrase décrivant son activité ou son projet est facultatif) ;',
         '**3.** identifier **2 personnes** dans ce même commentaire.',
       ] },
-      '**Participation bonus :** republier une publication du Concours en story Instagram en identifiant @graphiquemotion donne une chance supplémentaire (la participation compte double au tirage). Elle n’est pas obligatoire.',
-      'Le Concours étant également relayé sur d’autres réseaux, seule la participation sur Instagram est prise en compte. Un seul commentaire par personne est comptabilisé, toutes publications du Concours confondues. Un commentaire incomplet ou ne désignant aucun lot n’est pas valable.',
+      '**Participation bonus :** republier une publication du Concours en story Instagram en identifiant @graphiquemotion donne une chance supplémentaire (la participation compte double au tirage). Elle n’est pas obligatoire et n’existe que sur Instagram.',
+      'Les commentaires laissés sur TikTok depuis l’ouverture du Concours, le 30 novembre 2026, sont pris en compte dès lors qu’ils remplissent ces conditions. Le Concours étant également relayé sur Facebook et LinkedIn, les commentaires laissés sur ces réseaux ne sont pas pris en compte.',
+      'Une seule participation par personne (ou par entreprise) est comptabilisée, toutes publications du Concours et tous réseaux confondus : une personne qui participe sur Instagram et sur TikTok n’est comptée qu’une fois. Un commentaire incomplet ou ne désignant aucun lot n’est pas valable.',
     ],
   },
   {
     n: 6, slug: 'tirage', titre: 'Tirage au sort',
     blocs: [{ list: [
-      'Le 18 décembre 2026, l’Organisateur établit la liste des participations valables, séparément pour chaque lot.',
+      'Le 18 décembre 2026, l’Organisateur établit la liste des participations valables, Instagram et TikTok réunis, séparément pour chaque lot.',
       'Un gagnant est tiré au sort parmi les participations valables de chaque lot, par un procédé aléatoire, lors d’un tirage diffusé en direct sur le compte TikTok de l’Organisateur (@graphiquemotion) ou, si le direct est impossible, filmé et publié en intégralité sur ses réseaux sociaux, afin de garantir la transparence. Les participations bonus comptent double.',
       'Deux suppléants sont tirés au sort pour chaque lot, dans le même ordre, pour le cas où un gagnant serait disqualifié ou injoignable.',
       'Si la même personne est tirée pour les deux lots, elle choisit l’un d’eux et un nouveau tirage est effectué pour l’autre.',
@@ -61,7 +63,7 @@ export const REGLEMENT: Article[] = [
   {
     n: 7, slug: 'remise', titre: 'Annonce et remise des lots',
     blocs: [{ list: [
-      'Les gagnants sont annoncés sur le compte Instagram @graphiquemotion et contactés par message privé le jour du tirage.',
+      'Les gagnants sont annoncés sur les comptes Instagram et TikTok @graphiquemotion et contactés par message privé, sur le réseau où ils ont participé, le jour du tirage.',
       'Un gagnant qui ne répond pas dans un délai de 5 jours est déclaré renonçant : le premier suppléant le remplace.',
       'Le gagnant fournit les contenus nécessaires (textes, photos, produits, accès) dans un délai de 15 jours après le contact. La réalisation est livrée dans un délai de 30 jours après réception complète des contenus ; tout retard de transmission décale la livraison d’autant.',
       'Calendrier prévisionnel : début des travaux du lot 1 à partir du 21 décembre 2026 ; début des travaux du lot 2 en janvier 2027, après la livraison du lot 1. Les dates exactes sont confirmées par écrit à chaque gagnant.',

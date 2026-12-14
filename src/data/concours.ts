@@ -12,7 +12,7 @@ export const CONCOURS = {
   tiktok: 'https://www.tiktok.com/@graphiquemotion',
   path: '/concours',
   reglementPath: '/concours/reglement',
-  reglementVersion: '7 décembre 2026',
+  reglementVersion: '14 décembre 2026',
 };
 
 export type Phase = 'avant' | 'ouvert' | 'clos' | 'termine';
@@ -90,7 +90,7 @@ export const INCLUS = [
 ] as const;
 
 export const ETAPES = [
-  { n: '1', titre: 'Abonnez-vous', texte: 'Suivez le compte Instagram @graphiquemotion.' },
+  { n: '1', titre: 'Abonnez-vous', texte: 'Suivez @graphiquemotion sur Instagram ou sur TikTok.' },
   { n: '2', titre: 'Commentez', texte: 'Sous une publication du concours, écrivez « CRÉATION » ou « REFONTE ». Ajouter une phrase sur votre activité est facultatif.' },
   { n: '3', titre: 'Identifiez 2 personnes', texte: 'Dans ce même commentaire, identifiez deux personnes.' },
 ] as const;
@@ -104,9 +104,9 @@ export const CALENDRIER = [
 
 export const FAQ = [
   { q: 'La participation est-elle payante ?', r: 'Non. Participer est entièrement gratuit et ne demande aucun achat.' },
-  { q: 'Qui peut participer ?', r: 'Toute personne majeure, ou toute entreprise, qui exerce ou projette d’exercer une activité commerciale au Sénégal. Votre compte Instagram doit rester public jusqu’au tirage.' },
+  { q: 'Qui peut participer ?', r: 'Toute personne majeure, ou toute entreprise, qui exerce ou projette d’exercer une activité commerciale au Sénégal. Votre compte Instagram ou TikTok doit rester public jusqu’au tirage.' },
   { q: 'Puis-je tenter les deux lots ?', r: 'Non : une seule participation par personne (ou par entreprise). Choisissez le lot qui vous correspond, CRÉATION ou REFONTE.' },
-  { q: 'Je vois le concours sur Facebook, TikTok ou LinkedIn. Je peux commenter là-bas ?', r: 'Le concours est relayé sur plusieurs réseaux, mais seules les participations sur Instagram sont prises en compte.' },
+  { q: 'Je peux participer sur TikTok ?', r: 'Oui. Depuis le 14 décembre, les participations sur Instagram et sur TikTok sont prises en compte, y compris les commentaires TikTok laissés depuis le 30 novembre. Les commentaires sur Facebook et LinkedIn ne comptent pas. Une seule participation par personne, tous réseaux confondus.' },
   { q: 'Comment fonctionne le bonus ?', r: 'Partagez une publication du concours en story Instagram en identifiant @graphiquemotion : votre participation compte double au tirage. C’est facultatif.' },
   { q: 'Que se passe-t-il après la première année ?', r: 'Le renouvellement du nom de domaine et de l’hébergement, ainsi que les nouvelles fonctionnalités, ne sont pas compris dans le lot. Ils font l’objet d’un accord séparé, si vous le souhaitez.' },
 ] as const;

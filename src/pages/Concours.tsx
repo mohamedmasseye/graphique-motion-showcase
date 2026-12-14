@@ -212,8 +212,8 @@ function Participer() {
       <div className="container mx-auto px-4 relative">
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="text-center mb-14">
           <Eyebrow>Comment participer</Eyebrow>
-          <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">Trois gestes, sur Instagram.</h2>
-          <p className="mt-4 text-[#A0A0A0] max-w-xl mx-auto">Seules les participations sur Instagram sont prises en compte. Une participation par personne.</p>
+          <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">Trois gestes, sur Instagram ou TikTok.</h2>
+          <p className="mt-4 text-[#A0A0A0] max-w-xl mx-auto">Les participations sur Instagram et sur TikTok sont prises en compte. Une participation par personne, tous réseaux confondus.</p>
         </motion.div>
 
         <motion.ol variants={staggerContainer} initial="hidden" whileInView="visible" viewport={viewportOnce} className="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto">
@@ -235,7 +235,7 @@ function Participer() {
                 <Sparkles size={18} /> Bonus ×2
               </span>
               <p className="text-white/75 text-[15px] leading-relaxed">
-                Partagez la publication du concours en story Instagram en identifiant <span className="text-white font-semibold">@graphiquemotion</span> : votre participation compte double au tirage. Facultatif.
+                Partagez la publication du concours en story Instagram en identifiant <span className="text-white font-semibold">@graphiquemotion</span> : votre participation compte double au tirage. Facultatif, sur Instagram uniquement.
               </p>
             </div>
           </div>
@@ -316,8 +316,8 @@ function Final() {
               {phase === 'avant'
                 ? 'Abonnez-vous dès maintenant à @graphiquemotion pour être prévenu de l’ouverture.'
                 : phase === 'ouvert'
-                ? 'Participations ouvertes jusqu’au 17 décembre à 23h59, sur Instagram.'
-                : 'Le tirage a lieu en direct sur TikTok @graphiquemotion. Les gagnants sont annoncés sur Instagram.'}
+                ? 'Participations ouvertes jusqu’au 17 décembre à 23h59, sur Instagram ou TikTok.'
+                : 'Le tirage a lieu en direct sur TikTok @graphiquemotion. Les gagnants sont annoncés sur Instagram et TikTok.'}
             </p>
             <div className="relative mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a href={CONCOURS.instagram} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2.5 bg-white text-black font-bold py-4 px-8 rounded-full text-sm hover:bg-white/90 transition-colors">
@@ -326,7 +326,7 @@ function Final() {
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </a>
               <a href={CONCOURS.tiktok} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/15 text-white font-semibold py-4 px-7 rounded-full text-sm hover:bg-white/5 transition-colors">
-                Suivre le tirage sur TikTok
+                {phase === 'ouvert' ? 'Participer sur TikTok' : 'Suivre le tirage sur TikTok'}
               </a>
             </div>
             <p className="relative mt-10 text-white/60 text-xs leading-relaxed max-w-2xl mx-auto">
@@ -345,7 +345,7 @@ export default function Concours() {
     <>
       <Head
         title="Jeu concours · Gagnez votre site web"
-        description="Graphique & Motion offre deux sites web à deux entrepreneurs : un site neuf (e-commerce, vitrine ou portfolio) et une refonte complète. Domaine, hébergement et maintenance compris pendant un an. Du 30 novembre au 17 décembre 2026 sur Instagram."
+        description="Graphique & Motion offre deux sites web à deux entrepreneurs : un site neuf (e-commerce, vitrine ou portfolio) et une refonte complète. Domaine, hébergement et maintenance compris pendant un an. Du 30 novembre au 17 décembre 2026 sur Instagram et TikTok."
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Event',
