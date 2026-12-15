@@ -5,6 +5,7 @@ import Head from '@/components/Head';
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
 import { CONCOURS, LOTS, INCLUS, ETAPES, CALENDRIER, FAQ, getPhase, useNow } from '@/data/concours';
 import { Countdown, BrowserFrame, phaseLabel, MENTION_META } from '@/components/concours/ConcoursUI';
+import ConcoursAffiche from '@/components/concours/ConcoursAffiche';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const INCLUS_ICONS = [Globe, Server, ShieldCheck];
@@ -360,6 +361,7 @@ export default function Concours() {
         }}
       />
       <Hero />
+      <ConcoursAffiche />
       <Lots />
       <Participer />
       <Calendrier />
