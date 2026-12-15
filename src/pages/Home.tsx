@@ -1,10 +1,11 @@
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Palette, Globe, Code, Smartphone, Brain, ShoppingBag, Gift } from 'lucide-react';
+import { ArrowRight, Gift } from 'lucide-react';
 import { isConcoursVisible } from '@/data/concours';
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
-import { SITE, SERVICES, PROCESS_STEPS, getWhatsAppUrl } from '@/data/content';
+import { SITE, PROCESS_STEPS, getWhatsAppUrl } from '@/data/content';
+import { POLES } from '@/data/poles';
 import SectionHeading from '@/components/SectionHeading';
 import CTASection from '@/components/CTASection';
 import Head from '@/components/Head';
@@ -14,16 +15,12 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { PortfolioProject } from '@/types/database';
 
-const serviceIcons: Record<string, React.ElementType> = {
-  Palette, Globe, Code, Smartphone, Brain, ShoppingBag,
-};
-
 const titleWords = [
-  { text: 'On construit', color: 'text-white' },
-  { text: 'des expériences', color: 'text-white' },
-  { text: 'digitales', gradient: true },
-  { text: 'qui', color: 'text-white' },
-  { text: 'comptent.', color: 'text-white' },
+  { text: 'On', color: 'text-white' },
+  { text: 'fait', color: 'text-white' },
+  { text: 'compter', gradient: true },
+  { text: 'votre', color: 'text-white' },
+  { text: 'marque.', color: 'text-white' },
 ];
 
 /* ═══ Hero Section ══════════════════════════════════════════════ */
@@ -87,7 +84,7 @@ function Hero() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-teal/20 bg-brand-teal/5 text-brand-teal text-xs font-semibold uppercase tracking-[0.15em]">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse" />
-              Studio Créatif & Technologie — Dakar, Sénégal
+              Agence de communication — Dakar, Sénégal
             </span>
           </motion.div>
 
@@ -124,7 +121,7 @@ function Hero() {
             transition={{ duration: 0.7, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-[#A0A0A0] text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
           >
-            Branding, design, sites web, applications et solutions digitales pour les entreprises ambitieuses.
+            Stratégie, identité visuelle, réseaux sociaux, vidéo, événements, supports imprimés et solutions web : un seul interlocuteur pour toute votre communication.
           </motion.p>
 
           {/* CTAs */}
@@ -150,7 +147,7 @@ function Hero() {
               to="/portfolio"
               className="group inline-flex items-center justify-center gap-2 bg-white/5 border border-white/15 text-white font-semibold py-4 px-8 rounded-full text-sm hover:bg-white/10 hover:border-white/30 transition-all"
             >
-              Explorer nos projets
+              Voir nos réalisations
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
@@ -162,7 +159,7 @@ function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.9 }}
           >
-            {SERVICES.map((s, i) => (
+            {POLES.map((s, i) => (
               <motion.span
                 key={s.slug}
                 initial={{ opacity: 0, scale: 0.85, y: 10 }}
@@ -170,15 +167,25 @@ function Hero() {
                 transition={{ duration: 0.4, delay: 0.95 + i * 0.06 }}
                 className="text-xs font-semibold px-4 py-2 rounded-full border cursor-default"
                 style={{
-                  borderColor: s.color + '30',
-                  color: s.color,
-                  background: s.color + '08',
+                  borderColor: s.couleur + '30',
+                  color: s.couleur,
+                  background: s.couleur + '08',
                 }}
               >
-                {s.shortTitle}
+                {s.court}
               </motion.span>
             ))}
           </motion.div>
+
+          {/* Signature */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1.5 }}
+            className="mt-10 font-syne text-sm sm:text-base font-semibold tracking-[0.18em] text-white/60"
+          >
+            We make brands <span className="text-brand-orange">matter.</span>
+          </motion.p>
         </div>
       </div>
 
@@ -186,19 +193,19 @@ function Hero() {
       <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none overflow-hidden">
         {/* Floating code tags */}
         {[
-          { text: '<React />', x: '8%', delay: 0, color: '#378ADD' },
-          { text: 'TypeScript', x: '22%', delay: 1.5, color: '#00B2AA' },
-          { text: 'BSS/Billing', x: '38%', delay: 0.8, color: '#F5821F' },
-          { text: 'Supabase', x: '55%', delay: 2.2, color: '#7F77DD' },
-          { text: 'API', x: '70%', delay: 0.3, color: '#00B2AA' },
-          { text: 'AI/ML', x: '85%', delay: 1.8, color: '#7F77DD' },
-          { text: 'CDR', x: '15%', delay: 2.5, color: '#F5821F' },
-          { text: 'Tailwind', x: '45%', delay: 1.0, color: '#378ADD' },
-          { text: 'Node.js', x: '75%', delay: 0.6, color: '#00B2AA' },
+          { text: 'Branding', x: '8%', delay: 0, color: '#00B2AA' },
+          { text: 'Reels', x: '22%', delay: 1.5, color: '#378ADD' },
+          { text: 'Shooting', x: '38%', delay: 0.8, color: '#F5821F' },
+          { text: 'Événement', x: '55%', delay: 2.2, color: '#7F77DD' },
+          { text: 'Print', x: '70%', delay: 0.3, color: '#14D1C6' },
+          { text: 'Web', x: '85%', delay: 1.8, color: '#FFB15C' },
+          { text: 'Motion', x: '15%', delay: 2.5, color: '#F5821F' },
+          { text: 'Réseaux sociaux', x: '45%', delay: 1.0, color: '#378ADD' },
+          { text: 'Stratégie', x: '75%', delay: 0.6, color: '#00B2AA' },
         ].map((tag, i) => (
           <motion.div
             key={i}
-            className="absolute text-[10px] font-mono font-medium px-2.5 py-1 rounded-md border"
+            className="absolute text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border"
             style={{
               left: tag.x,
               bottom: '40%',
@@ -329,18 +336,19 @@ function SelectedWork() {
   );
 }
 
-/* ═══ Services Preview ══════════════════════════════════════════ */
-function ServicesPreview() {
+/* ═══ Les six pôles ═════════════════════════════════════════════ */
+function PolesSection() {
   return (
     <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #050509 0%, #07080F 40%, #0A0610 100%)' }}>
       <div className="pointer-events-none absolute -bottom-40 -left-20 w-[500px] h-[500px] rounded-full bg-brand-teal/4 blur-[110px]" />
+      <div className="pointer-events-none absolute -top-40 -right-20 w-[460px] h-[460px] rounded-full bg-brand-orange/4 blur-[110px]" />
 
       <div className="container mx-auto px-4">
         <SectionHeading
-          eyebrow="Services"
-          title="Ce qu'on "
-          highlight="fait"
-          description="Du branding à l'IA — on couvre l'ensemble de votre présence digitale."
+          eyebrow="Nos pôles"
+          title="Six savoir-faire, "
+          highlight="un seul interlocuteur"
+          description="De la stratégie à la réalisation, nous pilotons toute votre communication. Chaque projet est chiffré sur devis, selon votre besoin."
         />
 
         <motion.div
@@ -350,67 +358,87 @@ function ServicesPreview() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          {SERVICES.map((service) => {
-            const Icon = serviceIcons[service.icon] || Globe;
-            return (
-              <motion.div key={service.slug} variants={staggerItem}>
-                <Link
-                  to={`/services/${service.slug}`}
-                  className="group relative block bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 sm:p-8 hover:bg-white/[0.06] hover:border-white/15 transition-all duration-300 h-full"
-                  style={{ borderLeftColor: service.color, borderLeftWidth: 3 }}
+          {POLES.map((pole) => (
+            <motion.article
+              key={pole.slug}
+              variants={staggerItem}
+              whileHover={{ y: -6 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+              className="group relative flex flex-col bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 sm:p-8 hover:bg-white/[0.06] hover:border-white/15 transition-colors duration-300 overflow-hidden"
+              style={{ borderTopColor: pole.couleur, borderTopWidth: 3 }}
+            >
+              <span
+                className="pointer-events-none absolute -top-3 right-4 font-syne font-black text-[5.5rem] leading-none opacity-[0.07] group-hover:opacity-[0.14] transition-opacity select-none"
+                style={{ color: pole.couleur }}
+              >
+                {pole.numero}
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: pole.couleur }}>
+                Pôle {pole.numero}
+              </span>
+              <h3 className="font-syne text-xl font-bold text-white mt-2 mb-2">{pole.titre}</h3>
+              <p className="text-[#A0A0A0] text-sm leading-relaxed">{pole.accroche}</p>
+
+              <ul className="mt-5 space-y-2 flex-1">
+                {pole.points.map((pt) => (
+                  <li key={pt} className="flex gap-2.5 text-[13px] text-white/70 leading-snug">
+                    <span className="mt-[6px] shrink-0 w-1.5 h-1.5 rounded-full" style={{ background: pole.couleur }} />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 pt-5 border-t border-white/[0.07] flex items-center justify-between gap-2">
+                <a
+                  href={getWhatsAppUrl(`Bonjour Graphique & Motion, je souhaite un devis pour : ${pole.titre}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold px-4 py-2 rounded-full text-[#0A0A0F] hover:opacity-90 transition-opacity"
+                  style={{ background: pole.couleur }}
                 >
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
-                    style={{ background: service.color + '15' }}
-                  >
-                    <Icon size={20} style={{ color: service.color }} />
-                  </div>
-                  <h3 className="font-syne text-lg font-bold text-white mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-[#A0A0A0] text-sm leading-relaxed mb-4">
-                    {service.description}
-                  </p>
-                  <span
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold transition-colors"
-                    style={{ color: service.color }}
-                  >
+                  Demander un devis
+                </a>
+                {pole.to && (
+                  <Link to={pole.to} className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-white/70 hover:text-white transition-colors">
                     En savoir plus <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </Link>
-              </motion.div>
-            );
-          })}
+                  </Link>
+                )}
+              </div>
+            </motion.article>
+          ))}
         </motion.div>
+
+        <p className="mt-8 text-center text-white/60 text-sm">
+          Un projet qui touche plusieurs pôles ? Nous coordonnons l’ensemble pour vous.
+        </p>
       </div>
     </section>
   );
 }
-
 /* ═══ Why Graphique & Motion ════════════════════════════════════ */
 const PILLARS = [
   {
-    letter: 'C',
-    title: 'Créativité',
-    desc: 'Design qui impressionne et communique efficacement votre marque.',
+    letter: '1',
+    title: 'Un interlocuteur',
+    desc: 'Une seule personne vous répond, de la première idée à la livraison.',
     color: '#00B2AA',
   },
   {
-    letter: 'T',
-    title: 'Technologie',
-    desc: 'Solutions techniques robustes, modernes et performantes.',
+    letter: '2',
+    title: 'Une approche intégrée',
+    desc: 'Stratégie, contenus, supports et outils numériques pensés ensemble.',
     color: '#378ADD',
   },
   {
-    letter: 'B',
-    title: 'Business',
-    desc: 'Chaque décision sert vos objectifs commerciaux et votre croissance.',
+    letter: '3',
+    title: 'Créativité et technique',
+    desc: 'Du design à la programmation, nous maîtrisons les deux côtés.',
     color: '#F5821F',
   },
   {
-    letter: 'A',
-    title: 'IA',
-    desc: 'Intelligence artificielle et automatisation au service de votre productivité.',
+    letter: '4',
+    title: 'Un réseau de production',
+    desc: 'Des partenaires de confiance pour les tournages, l’événementiel et l’impression.',
     color: '#7F77DD',
   },
 ];
@@ -423,9 +451,9 @@ function WhyUs() {
       <div className="container mx-auto px-4">
         <SectionHeading
           eyebrow="Pourquoi nous"
-          title="Pas juste du design. "
-          highlight="On comprend la technologie."
-          description="Graphique & Motion combine design créatif, développement logiciel, systèmes digitaux et réflexion business pour créer des solutions à la fois belles et utiles."
+          title="Une agence, pas une liste "
+          highlight="de prestataires."
+          description="Graphique & Motion comprend vos objectifs, conçoit les messages et les supports, produit les contenus et les diffuse, avec une coordination centralisée."
         />
 
         <motion.div
@@ -469,7 +497,7 @@ function ProcessPreview() {
           eyebrow="Processus"
           title="De l'idée au "
           highlight="lancement"
-          description="Notre méthode en 6 étapes pour transformer vos projets en réalités digitales."
+          description="Notre méthode en 6 étapes, de votre brief à la livraison."
         />
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -519,8 +547,8 @@ export default function Home() {
   return (
     <>
       <Head
-        title="Création Site Web & Application Mobile Dakar"
-        description="Agence digitale au Sénégal : site web, application mobile, identité visuelle. Tarifs affichés, devis gratuit. +221 77 564 44 78"
+        title="Agence de Communication & Création Site Web à Dakar"
+        description="Agence de communication à Dakar : identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications. Un seul interlocuteur, devis gratuit. +221 77 564 44 78"
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -542,7 +570,7 @@ export default function Home() {
       <Hero />
       <ConcoursSpotlight />
       <SelectedWork />
-      <ServicesPreview />
+      <PolesSection />
       <WhyUs />
       <ProcessPreview />
       <CTASection />

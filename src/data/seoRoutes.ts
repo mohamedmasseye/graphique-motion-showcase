@@ -27,10 +27,11 @@ export const OG_CONCOURS = `${SITE.url}/og-concours.png`;
 const STATIC: SeoRoute[] = [
   {
     path: '/', priority: 1, changefreq: 'weekly',
-    title: full('Création Site Web & Application Mobile Dakar'),
-    description: 'Agence digitale au Sénégal : site web, application mobile, identité visuelle. Tarifs affichés, devis gratuit. +221 77 564 44 78',
-    h1: 'On construit des expériences digitales qui comptent.',
-    intro: 'Graphique & Motion est un studio créatif et technologique basé à Dakar : branding, design, création de sites web, applications mobiles, e-commerce, IA et automatisation pour les entreprises ambitieuses.',
+    title: full('Agence de Communication & Création Site Web à Dakar'),
+    description: 'Agence de communication à Dakar : identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications. Un seul interlocuteur, devis gratuit. +221 77 564 44 78',
+    h1: 'On fait compter votre marque.',
+    intro: 'Graphique & Motion est une agence de communication basée à Dakar : branding et identité visuelle, community management, production audiovisuelle, communication événementielle, supports imprimés, sites web, e-commerce et applications. Un seul interlocuteur pour toute votre communication.',
+    points: ['Branding & identité visuelle', 'Digital & community management', 'Production audiovisuelle', 'Communication événementielle', 'Print & supports de communication', 'Digital solutions & web'],
   },
   {
     path: '/concours', priority: 0.9, changefreq: 'daily', ogImage: OG_CONCOURS,

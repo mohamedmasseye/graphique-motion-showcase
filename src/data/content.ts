@@ -7,9 +7,9 @@
 
 export const SITE = {
   name: 'Graphique & Motion',
-  tagline: 'Studio Digital Créatif & Technologie',
+  tagline: 'Agence de communication — We make brands matter.',
   description:
-    "Studio digital basé à Dakar, spécialisé dans la création de marques, sites web, applications et solutions digitales qui combinent design, technologie et stratégie.",
+    "Agence de communication basée à Dakar : stratégie, identité visuelle, réseaux sociaux, production audiovisuelle, événementiel, supports imprimés, sites web et solutions digitales.",
   url: 'https://graphiquemotion.com',
   email: 'support@graphiquemotion.com',
   phone: '+221775644478',
@@ -358,9 +358,9 @@ export interface SeoMeta {
 
 export const SEO: Record<string, SeoMeta> = {
   home: {
-    title: 'Studio Créatif Digital & Technologie à Dakar | Graphique & Motion',
+    title: 'Agence de Communication & Création Site Web à Dakar | Graphique & Motion',
     description:
-      'Studio créatif et technologique à Dakar — branding, design, sites web, applications, solutions digitales, IA et automatisation. Livraison rapide.',
+      'Agence de communication à Dakar : identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications. Un seul interlocuteur, devis gratuit.',
     ogImage: `${SITE.url}/og-image.png`,
   },
   services: {
