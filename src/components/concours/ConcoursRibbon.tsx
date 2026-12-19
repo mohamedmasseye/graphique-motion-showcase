@@ -23,11 +23,11 @@ export default function ConcoursRibbon() {
         <Gift size={13} className="text-brand-orange shrink-0" />
         <span className="font-syne font-bold uppercase tracking-[0.14em] text-white">Jeu concours</span>
         <span className="hidden sm:inline text-white/55">·</span>
-        <span className="hidden sm:inline font-semibold text-white">Gagnez votre site web</span>
+        <span className="hidden sm:inline font-semibold text-white">Félicitations aux gagnants</span>
         <span className="hidden md:inline text-white/55">·</span>
-        <span className="hidden md:inline text-white/60">{court}</span>
+        <span className="hidden lg:inline text-white/60">{court}</span>
         <span className="inline-flex items-center gap-1 font-semibold text-brand-teal">
-          Découvrir
+          Voir les gagnants
           <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
         </span>
       </div>

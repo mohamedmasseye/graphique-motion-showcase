@@ -15,12 +15,18 @@ export const CONCOURS = {
   reglementVersion: '14 décembre 2026',
 };
 
+/** Gagnants tirés au sort en direct le 19 décembre 2026. */
+export const GAGNANTS = [
+  { lot: 'Création', compte: 'nature_et_bienfait', couleur: '#00B2AA', detail: 'Un site web neuf' },
+  { lot: 'Refonte', compte: 'prince_sakho', couleur: '#F5821F', detail: 'La refonte de son site' },
+];
+
 export type Phase = 'avant' | 'ouvert' | 'clos' | 'termine';
 
 export function getPhase(now: Date = new Date()): Phase {
   if (now < CONCOURS.start) return 'avant';
   if (now <= CONCOURS.end) return 'ouvert';
-  if (now < new Date('2026-12-20T00:00:00Z')) return 'clos';
+  if (now < new Date('2026-12-19T20:00:00Z')) return 'clos';
   return 'termine';
 }
 

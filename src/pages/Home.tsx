@@ -67,9 +67,9 @@ function Hero() {
                 className="group inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full border border-brand-orange/30 bg-brand-orange/[0.07] hover:bg-brand-orange/[0.12] hover:border-brand-orange/50 transition-colors"
               >
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-orange text-black text-[10px] font-bold uppercase tracking-[0.12em]">
-                  <Gift size={11} /> Jeu concours
+                  <Gift size={11} /> Concours terminé
                 </span>
-                <span className="text-white text-xs sm:text-sm font-semibold">Gagnez votre site web</span>
+                <span className="text-white text-xs sm:text-sm font-semibold">Découvrez les gagnants</span>
                 <ArrowRight size={14} className="text-brand-orange group-hover:translate-x-1 transition-transform" />
               </Link>
             </motion.div>
