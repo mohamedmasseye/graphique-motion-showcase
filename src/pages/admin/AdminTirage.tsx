@@ -101,9 +101,53 @@ export default function AdminTirage() {
     o.start(); o.stop(a.currentTime + duree);
   }
 
+  /** Souffle de bruit filtré : sert au roulement de tambour et à l'explosion. */
+  function bruit(quand: number, duree: number, volume: number, freq: number) {
+    const a = audio.current; if (!a) return;
+    const tampon = a.createBuffer(1, Math.ceil(a.sampleRate * duree), a.sampleRate);
+    const d = tampon.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), v = a.createGain();
+    src.buffer = tampon; f.type = 'lowpass'; f.frequency.value = freq; v.gain.value = volume;
+    src.connect(f); f.connect(v); v.connect(a.destination);
+    src.start(a.currentTime + quand);
+  }
+
+  /** Suspense : roulement de tambour qui s'intensifie, nappe qui monte, battements de cœur. */
+  function suspense(duree: number) {
+    const a = audio.current; if (!a) return;
+    const t0 = a.currentTime;
+    for (let t = 0; t < duree - 0.05;) {
+      const k = t / duree;
+      bruit(t, 0.07, 0.04 + 0.22 * k * k, 900 + 2600 * k);
+      t += 0.085 - 0.05 * k;
+    }
+    [[90, 360], [91.5, 367]].forEach(([de, vers]) => {
+      const o = a.createOscillator(), v = a.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(de, t0);
+      o.frequency.exponentialRampToValueAtTime(vers, t0 + duree);
+      v.gain.setValueAtTime(0.008, t0);
+      v.gain.exponentialRampToValueAtTime(0.07, t0 + duree - 0.05);
+      v.gain.linearRampToValueAtTime(0, t0 + duree);
+      o.connect(v); v.connect(a.destination); o.start(t0); o.stop(t0 + duree);
+    });
+    for (let t = 0, pas = 0.9; t < duree - 0.4; t += pas, pas = Math.max(0.35, pas * 0.86)) {
+      [0, 0.16].forEach((d) => {
+        const o = a.createOscillator(), v = a.createGain();
+        o.frequency.setValueAtTime(75, t0 + t + d);
+        o.frequency.exponentialRampToValueAtTime(42, t0 + t + d + 0.14);
+        v.gain.setValueAtTime(0.45, t0 + t + d);
+        v.gain.exponentialRampToValueAtTime(0.001, t0 + t + d + 0.16);
+        o.connect(v); v.connect(a.destination); o.start(t0 + t + d); o.stop(t0 + t + d + 0.18);
+      });
+    }
+  }
+
   function feter() {
     [523, 659, 784, 1047].forEach((f, i) => window.setTimeout(() => son(f, 0.5, 0.1), i * 110));
-    son(70, 0.8, 0.35); // le « boom »
+    son(60, 1.2, 0.5); // le « boom »
+    bruit(0, 1.4, 0.55, 5000);
     const c = confettis.current; if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     c.width = window.innerWidth; c.height = window.innerHeight;
     const g = c.getContext('2d')!;
@@ -128,9 +172,11 @@ export default function AdminTirage() {
   function lancer() {
     if (tourne || restants.length === 0 || resultats.length >= RANGS.length) return;
     audio.current ??= new AudioContext();
+    audio.current.resume();
     setAnnonce(null);
     setBoom(false);
     setTourne(true);
+    suspense(7);
     const liste = restants;
     const total = liste.reduce((s, e) => s + e.poids, 0);
 
