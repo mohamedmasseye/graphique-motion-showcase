@@ -3,7 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Package, ShoppingCart, FolderKanban, Settings, LogOut, Megaphone, ShieldCheck,
-  Menu, X, ChevronLeft, Bell, Clock
+  Menu, X, ChevronLeft, Bell, Clock, Gift
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabase';
@@ -37,6 +37,7 @@ const navItems = [
   { to: '/admin/orders', icon: ShoppingCart, label: 'Commandes' },
   { to: '/admin/portfolio', icon: FolderKanban, label: 'Portfolio' },
   { to: '/admin/marketing', icon: Megaphone, label: 'Marketing' },
+  { to: '/admin/tirage', icon: Gift, label: 'Tirage' },
   { to: '/admin/settings', icon: Settings, label: 'Paramètres' },
   { to: '/admin/security', icon: ShieldCheck, label: 'Sécurité' },
 ];

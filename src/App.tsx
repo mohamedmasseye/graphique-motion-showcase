@@ -39,6 +39,7 @@ const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'));
 const AdminPortfolio = lazy(() => import('./pages/admin/AdminPortfolio'));
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
 const AdminSecurity = lazy(() => import('./pages/admin/AdminSecurity'));
+const AdminTirage = lazy(() => import('./pages/admin/AdminTirage'));
 const MarketingPlanning = lazy(() => import('./pages/admin/marketing/MarketingPlanning'));
 const MarketingAnalytics = lazy(() => import('./pages/admin/marketing/MarketingAnalytics'));
 const MarketingRoutine = lazy(() => import('./pages/admin/marketing/MarketingRoutine'));
@@ -133,6 +134,7 @@ const App = () => (
               <Route path="marketing/routine" element={<MarketingRoutine />} />
               <Route path="settings" element={<AdminSettings />} />
               <Route path="security" element={<AdminSecurity />} />
+              <Route path="tirage" element={<AdminTirage />} />
             </Route>
 
             {/* 404 */}
