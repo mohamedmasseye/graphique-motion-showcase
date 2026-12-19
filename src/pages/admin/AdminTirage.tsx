@@ -3,7 +3,7 @@
    participation bonus = 2 chances. Aucun moyen de désigner un nom à l'avance.
    Les listes sont figées dès le premier tirage et tout est consigné au journal.
    Données conservées uniquement dans ce navigateur (localStorage). */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Maximize2, Minimize2, RotateCcw, Trophy, Lock, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -15,6 +15,7 @@ const LOTS: { id: LotId; nom: string; couleur: string }[] = [
 const RANGS = ['Gagnant', '1er suppléant', '2e suppléant'];
 const PALETTE = ['#00B2AA', '#F5821F', '#378ADD', '#7F77DD', '#14D1C6', '#FFB15C'];
 const CLE = 'gm-tirage-2026';
+const H = 76; // hauteur d'un nom dans le défilé (px)
 
 interface Entree { nom: string; poids: number; cle: string }
 interface Etat {
@@ -60,10 +61,11 @@ export default function AdminTirage() {
   const [tourne, setTourne] = useState(false);
   const [annonce, setAnnonce] = useState<{ nom: string; rang: number } | null>(null);
   const [direct, setDirect] = useState(false);
-  const canvas = useRef<HTMLCanvasElement>(null);
   const confettis = useRef<HTMLCanvasElement>(null);
-  const angle = useRef(0);
-  const segments = useRef<Entree[]>([]);
+  const ruban = useRef<HTMLDivElement>(null);
+  const position = useRef(0); // index (décimal) du nom au centre
+  const [bande, setBande] = useState<string[]>([]);
+  const [boom, setBoom] = useState(false);
   const audio = useRef<AudioContext | null>(null);
 
   useEffect(() => { localStorage.setItem(CLE, JSON.stringify(etat)); }, [etat]);
@@ -79,47 +81,16 @@ export default function AdminTirage() {
   const doubleGain = !!resultats[0] && !!etat.resultats[autre][0]
     && normaliser(resultats[0]) === normaliser(etat.resultats[autre][0]);
 
-  const dessiner = useCallback((liste: Entree[]) => {
-    const c = canvas.current; if (!c) return;
-    const g = c.getContext('2d')!;
-    const T = c.width, R = T / 2;
-    g.clearRect(0, 0, T, T);
-    g.save(); g.translate(R, R); g.rotate(angle.current);
-    const total = liste.reduce((s, e) => s + e.poids, 0);
-    if (!total) {
-      g.beginPath(); g.arc(0, 0, R - 8, 0, Math.PI * 2); g.fillStyle = '#14141C'; g.fill();
-    }
-    let debut = 0;
-    liste.forEach((e, i) => {
-      const part = (e.poids / total) * Math.PI * 2;
-      let col = PALETTE[i % PALETTE.length];
-      if (i === liste.length - 1 && i % PALETTE.length === 0 && i > 0) col = PALETTE[3];
-      g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R - 8, debut, debut + part); g.closePath();
-      g.fillStyle = col; g.fill();
-      g.strokeStyle = 'rgba(8,8,12,0.55)'; g.lineWidth = 3; g.stroke();
-      g.save(); g.rotate(debut + part / 2);
-      const police = Math.max(14, Math.min(38, part * R * 0.45));
-      g.font = `700 ${police}px Montserrat, sans-serif`;
-      g.fillStyle = '#0A0A0F'; g.textAlign = 'right'; g.textBaseline = 'middle';
-      let txt = e.nom;
-      while (txt.length > 3 && g.measureText(txt).width > R * 0.66) txt = txt.slice(0, -2) + '…';
-      g.fillText(txt, R - 30, 0);
-      g.restore();
-      debut += part;
-    });
-    g.restore();
-    g.beginPath(); g.arc(R, R, R - 8, 0, Math.PI * 2); g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 10; g.stroke();
-    g.beginPath(); g.arc(R, R, R * 0.14, 0, Math.PI * 2); g.fillStyle = '#FFFFFF'; g.fill();
-    g.fillStyle = '#0A0A0F'; g.font = `900 ${R * 0.09}px Montserrat, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('G&M', R, R);
-  }, []);
+  const decalage = (p: number) => `translateY(${(2 - p) * H}px)`;
+  const placer = (p: number) => { position.current = p; if (ruban.current) ruban.current.style.transform = decalage(p); };
 
-  // la roue reste arrêtée sur le dernier nom tiré tant que son annonce est affichée
+  // au repos, les noms en jeu sont affichés ; après un tirage, le défilé reste sur le nom tiré
   useEffect(() => {
-    if (tourne) return;
-    if (!annonce) segments.current = restants;
-    dessiner(segments.current); // redessine aussi quand le mode direct recrée le canevas
-  }, [restants, tourne, annonce, dessiner, direct]);
+    if (tourne || annonce) return;
+    const noms = restants.map((e) => e.nom);
+    position.current = noms.length > 2 ? 2 : 0;
+    setBande(noms);
+  }, [restants, tourne, annonce]);
 
   function son(freq: number, duree: number, volume = 0.08) {
     const a = audio.current; if (!a) return;
@@ -132,6 +103,7 @@ export default function AdminTirage() {
 
   function feter() {
     [523, 659, 784, 1047].forEach((f, i) => window.setTimeout(() => son(f, 0.5, 0.1), i * 110));
+    son(70, 0.8, 0.35); // le « boom »
     const c = confettis.current; if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     c.width = window.innerWidth; c.height = window.innerHeight;
     const g = c.getContext('2d')!;
@@ -157,40 +129,49 @@ export default function AdminTirage() {
     if (tourne || restants.length === 0 || resultats.length >= RANGS.length) return;
     audio.current ??= new AudioContext();
     setAnnonce(null);
+    setBoom(false);
     setTourne(true);
     const liste = restants;
-    segments.current = liste;
     const total = liste.reduce((s, e) => s + e.poids, 0);
 
-    // 1) le sort désigne un ticket ; 2) la roue s'arrête dessus
+    // le sort désigne un ticket : le résultat est fixé par ce seul tirage
     let ticket = aleatoire(total), index = 0;
     while (ticket >= liste[index].poids) { ticket -= liste[index].poids; index++; }
-    const avant = liste.slice(0, index).reduce((s, e) => s + e.poids, 0);
-    const part = (liste[index].poids / total) * Math.PI * 2;
-    const cible = (avant / total) * Math.PI * 2 + part * (0.15 + 0.7 * (aleatoire(1000) / 1000));
-    const depart = angle.current;
-    const reste = (((1.5 * Math.PI - cible - depart) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    const arrivee = depart + Math.PI * 2 * 8 + reste;
 
-    const t0 = performance.now(), duree = 8000;
-    let dernier = -1;
+    // défilé : des noms en désordre, puis le nom tiré à l'arrivée
+    const fin = 90;
+    const suite: string[] = [];
+    for (let i = 0; i < fin + 3; i++) {
+      let n = liste[aleatoire(liste.length)].nom;
+      for (let k = 0; k < 8 && n === suite[i - 1]; k++) n = liste[aleatoire(liste.length)].nom;
+      suite.push(n);
+    }
+    suite[fin] = liste[index].nom;
+    setBande(suite);
+    placer(2);
+
+    const t0 = performance.now(), duree = 11000;
+    let dernier = 2;
     const pas = (t: number) => {
-      const k = Math.min(1, (t - t0) / duree);
-      angle.current = depart + (arrivee - depart) * (1 - Math.pow(1 - k, 4));
-      dessiner(liste);
-      const cran = Math.floor(angle.current / (Math.PI / 9));
-      if (cran !== dernier) { dernier = cran; son(900, 0.03, 0.04); }
+      const k = Math.min(1, Math.max(0, (t - t0) / duree));
+      placer(2 + (fin - 2) * (1 - Math.pow(1 - k, 4)));
+      const cran = Math.round(position.current);
+      if (cran !== dernier) { dernier = cran; son(500 + 500 * k, 0.05, 0.05 + 0.05 * k); }
       if (k < 1) { requestAnimationFrame(pas); return; }
-      const nom = liste[index].nom, rang = resultats.length;
-      const heure = new Date().toLocaleString('fr-FR');
-      setEtat((e) => ({
-        ...e,
-        resultats: { ...e.resultats, [lot]: [...e.resultats[lot], nom] },
-        journal: [...e.journal, `${heure} · ${infoLot.nom} · ${RANGS[rang]} : ${nom} (${liste.length} participants, ${total} chances)`],
-      }));
-      setAnnonce({ nom, rang });
-      setTourne(false);
-      feter();
+      // un temps de silence avant l'annonce
+      window.setTimeout(() => {
+        const nom = liste[index].nom, rang = resultats.length;
+        const heure = new Date().toLocaleString('fr-FR');
+        setEtat((e) => ({
+          ...e,
+          resultats: { ...e.resultats, [lot]: [...e.resultats[lot], nom] },
+          journal: [...e.journal, `${heure} · ${infoLot.nom} · ${RANGS[rang]} : ${nom} (${liste.length} participants, ${total} chances)`],
+        }));
+        setAnnonce({ nom, rang });
+        setBoom(true);
+        setTourne(false);
+        feter();
+      }, 1200);
     };
     requestAnimationFrame(pas);
   }
@@ -230,31 +211,50 @@ export default function AdminTirage() {
   const onglets = (
     <div className="flex justify-center gap-2">
       {LOTS.map((l) => (
-        <button key={l.id} disabled={tourne} onClick={() => { setLot(l.id); setAnnonce(null); }}
+        <button key={l.id} disabled={tourne} onClick={() => { setLot(l.id); setAnnonce(null); setBoom(false); }}
           className="px-5 py-2 rounded-full text-sm font-bold border transition-all disabled:opacity-50"
-          style={lot === l.id ? { background: l.couleur, borderColor: l.couleur, color: '#0A0A0F' } : { borderColor: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.7)' }}>
+          style={lot === l.id ? { background: l.couleur, borderColor: l.couleur, color: '#0A0A0F' } : { borderColor: 'rgba(128,128,140,0.35)', color: '#6B6B76' }}>
           Lot {l.nom}
         </button>
       ))}
     </div>
   );
 
-  const roue = (
-    <div className="relative mx-auto w-full" style={{ maxWidth: direct ? 'min(92vw, 46vh)' : 560 }}>
-      <div className="absolute left-1/2 -top-2 -translate-x-1/2 z-10 w-0 h-0 border-l-[18px] border-r-[18px] border-t-[34px] border-l-transparent border-r-transparent border-t-white drop-shadow-lg" />
-      <canvas ref={canvas} width={1000} height={1000} onClick={lancer}
-        className="block w-full h-auto cursor-pointer rounded-full shadow-[0_0_90px_-20px_rgba(0,178,170,0.6)]"
-        aria-label={`Roue du tirage, lot ${infoLot.nom}, ${restants.length} participants`} />
+  const defile = (
+    <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl bg-white border border-black/10 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.35)]"
+      style={{ height: H * 5 }} aria-label={`Défilé des noms, lot ${infoLot.nom}, ${restants.length} participants`}>
+      <div className="absolute inset-x-3 rounded-2xl border-[3px]" style={{ top: H * 2, height: H, borderColor: infoLot.couleur, background: infoLot.couleur + '14' }} />
+      <div ref={ruban} className="relative" style={{ transform: decalage(position.current) }}>
+        {bande.map((n, i) => (
+          <div key={i} className="flex items-center justify-center px-6 text-2xl sm:text-3xl font-black text-[#16161B]" style={{ height: H }}>
+            <span className="truncate">{n}</span>
+          </div>
+        ))}
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-white to-transparent" style={{ height: H * 1.6 }} />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-white to-transparent" style={{ height: H * 1.6 }} />
+      {restants.length === 0 && <p className="absolute inset-0 flex items-center justify-center bg-white text-sm text-black/50">Ajoute les participants</p>}
     </div>
+  );
+
+  const explosion = boom && annonce && (
+    <button type="button" onClick={() => setBoom(false)} className="fixed inset-0 z-[110] flex items-center justify-center bg-white/95 p-6 animate-in fade-in zoom-in-50 duration-500">
+      <span className="block max-w-full text-center">
+        <span className="block text-6xl">🎉</span>
+        <span className="mt-3 block text-sm font-black uppercase tracking-[0.25em]" style={{ color: infoLot.couleur }}>{RANGS[annonce.rang]} · Lot {infoLot.nom}</span>
+        <span className="mt-4 block break-words text-4xl sm:text-7xl font-black text-[#16161B]">{annonce.nom}</span>
+        <span className="mt-8 block text-xs text-black/40">Touche l'écran pour continuer</span>
+      </span>
+    </button>
   );
 
   const bouton = (
     <div className="text-center">
       <button onClick={lancer} disabled={tourne || restants.length === 0 || resultats.length >= RANGS.length}
-        className="px-10 py-4 rounded-full font-black text-base bg-white text-[#0A0A0F] hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:hover:scale-100">
+        className="px-10 py-4 rounded-full font-black text-base bg-brand-teal text-[#0A0A0F] hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:hover:scale-100">
         {tourne ? 'Tirage en cours…' : resultats.length >= RANGS.length ? 'Tirage terminé' : `Tirer le ${RANGS[resultats.length].toLowerCase()}`}
       </button>
-      <p className="mt-2 text-xs text-white/50">{restants.length} participants · {chances} chances en jeu</p>
+      <p className="mt-2 text-xs text-gray-500">{restants.length} participants · {chances} chances en jeu</p>
     </div>
   );
 
@@ -263,18 +263,18 @@ export default function AdminTirage() {
       {annonce && (
         <div className="rounded-2xl p-5 text-center border" style={{ borderColor: infoLot.couleur, background: infoLot.couleur + '1A' }}>
           <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: infoLot.couleur }}>{RANGS[annonce.rang]} · Lot {infoLot.nom}</p>
-          <p className="mt-1 text-3xl sm:text-4xl font-black text-white break-words">{annonce.nom}</p>
+          <p className="mt-1 text-3xl sm:text-4xl font-black text-brand-teal break-words">{annonce.nom}</p>
         </div>
       )}
       {resultats.map((n, i) => (
-        <div key={n} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5">
-          <Trophy size={15} style={{ color: i === 0 ? '#FFD34D' : 'rgba(255,255,255,0.4)' }} />
-          <span className="text-xs text-white/50 w-24 shrink-0">{RANGS[i]}</span>
-          <span className="text-white font-semibold truncate">{n}</span>
+        <div key={n} className="flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-2.5">
+          <Trophy size={15} style={{ color: i === 0 ? '#FFD34D' : '#B8B8C2' }} />
+          <span className="text-xs text-gray-500 w-24 shrink-0">{RANGS[i]}</span>
+          <span className="text-[#16161B] font-semibold truncate">{n}</span>
         </div>
       ))}
       {doubleGain && (
-        <div className="rounded-xl border border-brand-orange/40 bg-brand-orange/10 p-4 text-sm text-white">
+        <div className="rounded-xl border border-brand-orange/40 bg-brand-orange/10 p-4 text-sm text-gray-500">
           <p className="flex gap-2"><AlertTriangle size={16} className="text-brand-orange shrink-0 mt-0.5" />
             Cette personne a gagné les deux lots. Elle en choisit un (article 6).</p>
           <button onClick={cederCeLot} className="mt-3 px-4 py-2 rounded-full bg-brand-orange text-black text-xs font-bold">
@@ -289,18 +289,19 @@ export default function AdminTirage() {
 
   if (direct) {
     return (
-      <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#050509]">
+      <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#FAFAFC]">
         {toile}
+        {explosion}
         <div className="min-h-full flex flex-col justify-center gap-5 p-4 max-w-2xl mx-auto">
-          <button onClick={() => setDirect(false)} disabled={tourne} className="absolute top-3 right-3 p-2 text-white/40 hover:text-white" aria-label="Quitter le mode direct">
+          <button onClick={() => setDirect(false)} disabled={tourne} className="absolute top-3 right-3 p-2 text-black/30 hover:text-black" aria-label="Quitter le mode direct">
             <Minimize2 size={20} />
           </button>
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-teal">Graphique & Motion</p>
-            <h1 className="text-2xl sm:text-3xl font-black text-white">Tirage au sort : gagnez votre site web</h1>
+            <h1 className="text-2xl sm:text-3xl font-black text-[#16161B]">Tirage au sort : gagnez votre site web</h1>
           </div>
           {onglets}
-          {roue}
+          {defile}
           {bouton}
           {podium}
         </div>
@@ -311,6 +312,7 @@ export default function AdminTirage() {
   return (
     <div className="max-w-6xl mx-auto space-y-5">
       {toile}
+      {explosion}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-black text-white">Tirage au sort</h1>
         <div className="flex gap-2">
@@ -337,7 +339,7 @@ export default function AdminTirage() {
           )}
         </div>
         <div className="space-y-5">
-          {roue}
+          {defile}
           {bouton}
           {podium}
         </div>
