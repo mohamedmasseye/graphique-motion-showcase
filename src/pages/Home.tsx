@@ -16,11 +16,11 @@ import { supabase } from '@/lib/supabase';
 import type { PortfolioProject } from '@/types/database';
 
 const titleWords = [
-  { text: 'On', color: 'text-white' },
-  { text: 'fait', color: 'text-white' },
+  { text: 'On', color: 'text-[#17161B]' },
+  { text: 'fait', color: 'text-[#17161B]' },
   { text: 'compter', gradient: true },
-  { text: 'votre', color: 'text-white' },
-  { text: 'marque.', color: 'text-white' },
+  { text: 'votre', color: 'text-[#17161B]' },
+  { text: 'marque.', color: 'text-[#17161B]' },
 ];
 
 /* ═══ Hero Section ══════════════════════════════════════════════ */
@@ -33,7 +33,7 @@ function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-black"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-white"
     >
       {/* Dot grid */}
       <div
@@ -69,8 +69,8 @@ function Hero() {
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-orange text-black text-[10px] font-bold uppercase tracking-[0.12em]">
                   <Gift size={11} /> Concours terminé
                 </span>
-                <span className="text-white text-xs sm:text-sm font-semibold">Découvrez les gagnants</span>
-                <ArrowRight size={14} className="text-brand-orange group-hover:translate-x-1 transition-transform" />
+                <span className="text-[#17161B] text-xs sm:text-sm font-semibold">Découvrez les gagnants</span>
+                <ArrowRight size={14} className="text-[#A9540A] group-hover:translate-x-1 transition-transform" />
               </Link>
             </motion.div>
           )}
@@ -82,7 +82,7 @@ function Hero() {
             animate="visible"
             className="mb-8"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-teal/20 bg-brand-teal/5 text-brand-teal text-xs font-semibold uppercase tracking-[0.15em]">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-teal/20 bg-brand-teal/5 text-[#007A75] text-xs font-semibold uppercase tracking-[0.15em]">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse" />
               Agence de communication — Dakar, Sénégal
             </span>
@@ -119,7 +119,7 @@ function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[#A0A0A0] text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
+            className="text-[#55545C] text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
           >
             Stratégie, identité visuelle, réseaux sociaux, vidéo, événements, supports imprimés et solutions web : un seul interlocuteur pour toute votre communication.
           </motion.p>
@@ -145,7 +145,7 @@ function Hero() {
             </motion.a>
             <Link
               to="/portfolio"
-              className="group inline-flex items-center justify-center gap-2 bg-white/5 border border-white/15 text-white font-semibold py-4 px-8 rounded-full text-sm hover:bg-white/10 hover:border-white/30 transition-all"
+              className="group inline-flex items-center justify-center gap-2 bg-[#17161B]/5 border border-[#17161B]/15 text-[#17161B] font-semibold py-4 px-8 rounded-full text-sm hover:bg-[#17161B]/10 hover:border-[#17161B]/30 transition-all"
             >
               Voir nos réalisations
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -182,9 +182,9 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.5 }}
-            className="mt-10 font-syne text-sm sm:text-base font-semibold tracking-[0.18em] text-white/60"
+            className="mt-10 font-syne text-sm sm:text-base font-semibold tracking-[0.18em] text-[#55545C]"
           >
-            We make brands <span className="text-brand-orange">matter.</span>
+            We make brands <span className="text-[#A9540A]">matter.</span>
           </motion.p>
         </div>
       </div>
@@ -276,7 +276,7 @@ function SelectedWork() {
   const rightCol = rest.filter((_, i) => i % 2 === 1).slice(0, 2);
 
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(180deg, #000000 0%, #05060F 50%, #000000 100%)' }}>
+    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 50%, #FFFFFF 100%)' }}>
       <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-brand-blue/4 blur-[120px]" />
 
       <div className="container mx-auto px-4">
@@ -288,7 +288,7 @@ function SelectedWork() {
           />
           <Link
             to="/portfolio"
-            className="hidden sm:inline-flex items-center gap-2 text-brand-teal text-sm font-semibold hover:underline"
+            className="hidden sm:inline-flex items-center gap-2 text-[#007A75] text-sm font-semibold hover:underline"
           >
             Tout voir <ArrowRight size={14} />
           </Link>
@@ -326,7 +326,7 @@ function SelectedWork() {
         <div className="mt-10 text-center sm:text-right">
           <Link
             to="/portfolio"
-            className="inline-flex items-center gap-2 text-brand-teal text-sm font-semibold hover:underline"
+            className="inline-flex items-center gap-2 text-[#007A75] text-sm font-semibold hover:underline"
           >
             Voir toutes les réalisations <ArrowRight size={14} />
           </Link>
@@ -339,7 +339,7 @@ function SelectedWork() {
 /* ═══ Les six pôles ═════════════════════════════════════════════ */
 function PolesSection() {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #050509 0%, #07080F 40%, #0A0610 100%)' }}>
+    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F6F7F9 40%, #FFFFFF 100%)' }}>
       <div className="pointer-events-none absolute -bottom-40 -left-20 w-[500px] h-[500px] rounded-full bg-brand-teal/4 blur-[110px]" />
       <div className="pointer-events-none absolute -top-40 -right-20 w-[460px] h-[460px] rounded-full bg-brand-orange/4 blur-[110px]" />
 
@@ -364,7 +364,7 @@ function PolesSection() {
               variants={staggerItem}
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-              className="group relative flex flex-col bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 sm:p-8 hover:bg-white/[0.06] hover:border-white/15 transition-colors duration-300 overflow-hidden"
+              className="group relative flex flex-col bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-6 sm:p-8 hover:bg-[#17161B]/[0.06] hover:border-[#17161B]/15 transition-colors duration-300 overflow-hidden"
               style={{ borderTopColor: pole.couleur, borderTopWidth: 3 }}
             >
               <span
@@ -376,19 +376,19 @@ function PolesSection() {
               <span className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: pole.couleur }}>
                 Pôle {pole.numero}
               </span>
-              <h3 className="font-syne text-xl font-bold text-white mt-2 mb-2">{pole.titre}</h3>
-              <p className="text-[#A0A0A0] text-sm leading-relaxed">{pole.accroche}</p>
+              <h3 className="font-syne text-xl font-bold text-[#17161B] mt-2 mb-2">{pole.titre}</h3>
+              <p className="text-[#55545C] text-sm leading-relaxed">{pole.accroche}</p>
 
               <ul className="mt-5 space-y-2 flex-1">
                 {pole.points.map((pt) => (
-                  <li key={pt} className="flex gap-2.5 text-[13px] text-white/70 leading-snug">
+                  <li key={pt} className="flex gap-2.5 text-[13px] text-[#33323A] leading-snug">
                     <span className="mt-[6px] shrink-0 w-1.5 h-1.5 rounded-full" style={{ background: pole.couleur }} />
                     {pt}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 pt-5 border-t border-white/[0.07] flex items-center justify-between gap-2">
+              <div className="mt-6 pt-5 border-t border-[#17161B]/[0.07] flex items-center justify-between gap-2">
                 <a
                   href={getWhatsAppUrl(`Bonjour Graphique & Motion, je souhaite un devis pour : ${pole.titre}.`)}
                   target="_blank"
@@ -399,7 +399,7 @@ function PolesSection() {
                   Demander un devis
                 </a>
                 {pole.to && (
-                  <Link to={pole.to} className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-white/70 hover:text-white transition-colors">
+                  <Link to={pole.to} className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#33323A] hover:text-[#17161B] transition-colors">
                     En savoir plus <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
                 )}
@@ -408,7 +408,7 @@ function PolesSection() {
           ))}
         </motion.div>
 
-        <p className="mt-8 text-center text-white/60 text-sm">
+        <p className="mt-8 text-center text-[#55545C] text-sm">
           Un projet qui touche plusieurs pôles ? Nous coordonnons l’ensemble pour vous.
         </p>
       </div>
@@ -445,7 +445,7 @@ const PILLARS = [
 
 function WhyUs() {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(160deg, #070D1A 0%, #0A0C15 50%, #080A12 100%)' }}>
+    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(160deg, #F6F7F9 0%, #F6F7F9 50%, #F6F7F9 100%)' }}>
       <div className="pointer-events-none absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-brand-orange/4 blur-[120px]" />
 
       <div className="container mx-auto px-4">
@@ -467,7 +467,7 @@ function WhyUs() {
             <motion.div
               key={pillar.title}
               variants={staggerItem}
-              className="relative bg-white/[0.04] border border-white/[0.08] rounded-2xl p-8 group hover:bg-white/[0.06] transition-all duration-300"
+              className="relative bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-8 group hover:bg-[#17161B]/[0.06] transition-all duration-300"
               style={{ borderTopColor: pillar.color, borderTopWidth: 3 }}
             >
               <span
@@ -476,10 +476,10 @@ function WhyUs() {
               >
                 {pillar.letter}
               </span>
-              <h3 className="font-syne text-xl font-bold text-white mt-3 mb-2">
+              <h3 className="font-syne text-xl font-bold text-[#17161B] mt-3 mb-2">
                 {pillar.title}
               </h3>
-              <p className="text-[#A0A0A0] text-sm leading-relaxed">{pillar.desc}</p>
+              <p className="text-[#55545C] text-sm leading-relaxed">{pillar.desc}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -491,7 +491,7 @@ function WhyUs() {
 /* ═══ Process Preview ═══════════════════════════════════════════ */
 function ProcessPreview() {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(180deg, #000000 0%, #05060F 100%)' }}>
+    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)' }}>
       <div className="container mx-auto px-4">
         <SectionHeading
           eyebrow="Processus"
@@ -508,15 +508,15 @@ function ProcessPreview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewportOnce}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="relative bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 text-center group hover:bg-white/[0.06] hover:border-white/15 transition-all duration-300"
+              className="relative bg-[#17161B]/[0.03] border border-[#17161B]/[0.06] rounded-2xl p-6 text-center group hover:bg-[#17161B]/[0.06] hover:border-[#17161B]/15 transition-all duration-300"
             >
               <span className="font-syne text-3xl font-black text-brand-teal/30 group-hover:text-brand-teal/60 transition-colors">
                 {step.number}
               </span>
-              <h3 className="font-syne text-base font-bold text-white mt-2 mb-1">
+              <h3 className="font-syne text-base font-bold text-[#17161B] mt-2 mb-1">
                 {step.title}
               </h3>
-              <p className="text-[#A0A0A0] text-xs leading-relaxed hidden sm:block">
+              <p className="text-[#55545C] text-xs leading-relaxed hidden sm:block">
                 {step.description}
               </p>
             </motion.div>
@@ -532,7 +532,7 @@ function ProcessPreview() {
         >
           <Link
             to="/processus"
-            className="inline-flex items-center gap-2 text-brand-teal text-sm font-semibold hover:underline"
+            className="inline-flex items-center gap-2 text-[#007A75] text-sm font-semibold hover:underline"
           >
             Découvrir notre processus <ArrowRight size={14} />
           </Link>

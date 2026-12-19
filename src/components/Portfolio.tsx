@@ -90,7 +90,7 @@ export default function Portfolio() {
 
   return (
     <>
-      <section id="portfolio" ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(180deg, #000000 0%, #05060F 50%, #000000 100%)' }}>
+      <section id="portfolio" ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 50%, #FFFFFF 100%)' }}>
         {/* Atmospheric lighting */}
         <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full bg-brand-blue/4 blur-[120px]" />
         <div className="pointer-events-none absolute bottom-0 right-0 w-[350px] h-[350px] rounded-full bg-brand-purple/4 blur-[100px]" />
@@ -104,11 +104,11 @@ export default function Portfolio() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-3">Portfolio</p>
-            <h2 className="font-syne text-4xl md:text-6xl font-black text-white leading-none tracking-tight">
-              Nos <span className="text-brand-teal">réalisations</span>.
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Portfolio</p>
+            <h2 className="font-syne text-4xl md:text-6xl font-black text-[#17161B] leading-none tracking-tight">
+              Nos <span className="text-[#007A75]">réalisations</span>.
             </h2>
-            <p className="mt-5 text-[#A0A0A0] text-lg max-w-xl">
+            <p className="mt-5 text-[#55545C] text-lg max-w-xl">
               Chaque projet est une collaboration. Voici ce qu'on a construit ensemble.
             </p>
           </motion.div>
@@ -127,8 +127,8 @@ export default function Portfolio() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`relative px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border overflow-hidden ${
                   activeCategory === cat.id
-                    ? 'text-white border-brand-teal'
-                    : 'bg-white/5 text-[#A0A0A0] border-white/10'
+                    ? 'text-[#17161B] border-brand-teal'
+                    : 'bg-[#17161B]/5 text-[#55545C] border-[#17161B]/10'
                 }`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
@@ -150,7 +150,7 @@ export default function Portfolio() {
           {loading ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="aspect-square sm:aspect-video rounded-2xl bg-white/[0.05] border border-white/10 animate-pulse" />
+                <div key={i} className="aspect-square sm:aspect-video rounded-2xl bg-[#17161B]/[0.05] border border-[#17161B]/10 animate-pulse" />
               ))}
             </div>
           ) : (
@@ -164,7 +164,7 @@ export default function Portfolio() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative overflow-hidden rounded-2xl bg-white/[0.05] border border-white/10 cursor-pointer hover:border-white/20 transition-colors duration-300"
+                  className="group relative overflow-hidden rounded-2xl bg-[#17161B]/[0.05] border border-[#17161B]/10 cursor-pointer hover:border-[#17161B]/20 transition-colors duration-300"
                   onClick={() => setSelectedImage(project)}
                 >
                   {/* Category badge */}
@@ -190,21 +190,21 @@ export default function Portfolio() {
 
                   {/* Titre toujours visible sous l'image sur mobile */}
                   <div className="sm:hidden px-3 py-2.5">
-                    <p className="text-white text-xs font-semibold leading-tight line-clamp-2">{project.title}</p>
+                    <p className="text-[#17161B] text-xs font-semibold leading-tight line-clamp-2">{project.title}</p>
                   </div>
 
                   {/* Hover overlay — desktop uniquement */}
                   <div className="hidden sm:flex absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col justify-end p-5">
-                    <h3 className="text-white font-bold text-lg leading-tight mb-2">{project.title}</h3>
+                    <h3 className="text-[#17161B] font-bold text-lg leading-tight mb-2">{project.title}</h3>
                     {project.tags && (
                       <div className="flex flex-wrap gap-1.5 mb-3">
                         {project.tags.slice(0, 3).map((tag) => (
-                          <span key={tag} className="text-[10px] bg-white/10 text-white/70 px-2 py-0.5 rounded-full">{tag}</span>
+                          <span key={tag} className="text-[10px] bg-[#17161B]/10 text-[#33323A] px-2 py-0.5 rounded-full">{tag}</span>
                         ))}
                       </div>
                     )}
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A0A0A0] text-xs flex items-center gap-1">
+                      <span className="text-[#55545C] text-xs flex items-center gap-1">
                         <ZoomIn size={12} /> Voir détails
                       </span>
                       {project.link && (
@@ -212,7 +212,7 @@ export default function Portfolio() {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-brand-teal text-xs flex items-center gap-1 hover:text-brand-orange transition-colors"
+                          className="text-[#007A75] text-xs flex items-center gap-1 hover:text-[#A9540A] transition-colors"
                           onClick={(e) => e.stopPropagation()}
                         >
                           Visiter <ExternalLink size={11} />
@@ -234,7 +234,7 @@ export default function Portfolio() {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <p className="text-[#A0A0A0] mb-4 text-sm">Vous aimez ce que vous voyez ?</p>
+            <p className="text-[#55545C] mb-4 text-sm">Vous aimez ce que vous voyez ?</p>
             <a
               href="#contact"
               className="inline-block bg-brand-teal hover:bg-brand-teal/85 text-[#0A0A0F] font-bold py-3 px-8 rounded-full transition-all duration-200 text-sm cursor-pointer"
@@ -253,7 +253,7 @@ export default function Portfolio() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/95 backdrop-blur-sm"
             onClick={() => setSelectedImage(null)}
           >
             <motion.div
@@ -261,21 +261,21 @@ export default function Portfolio() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative max-w-4xl max-h-[90vh] w-full bg-[#111115] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+              className="relative max-w-4xl max-h-[90vh] w-full bg-[#FFFFFF] rounded-2xl overflow-hidden border border-[#17161B]/10 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedImage(null)}
-                className="absolute top-4 right-4 z-10 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-10 p-2 bg-[#17161B]/10 hover:bg-[#17161B]/20 rounded-full transition-colors cursor-pointer"
                 aria-label="Fermer"
               >
-                <X size={18} className="text-white" />
+                <X size={18} className="text-[#17161B]" />
               </button>
 
               <img
                 src={optimizeImage(selectedImage.image, 1400)}
                 alt={selectedImage.title}
-                className="w-full h-auto max-h-[65vh] object-contain bg-black"
+                className="w-full h-auto max-h-[65vh] object-contain bg-white"
               />
 
               <div className="p-6">
@@ -288,14 +288,14 @@ export default function Portfolio() {
                 >
                   {categoryLabel[selectedImage.category as ProjectCategory] ?? selectedImage.category}
                 </div>
-                <h3 className="text-xl font-black text-white mb-2">{selectedImage.title}</h3>
+                <h3 className="text-xl font-black text-[#17161B] mb-2">{selectedImage.title}</h3>
                 {selectedImage.description && (
-                  <p className="text-[#A0A0A0] text-sm leading-relaxed mb-4">{selectedImage.description}</p>
+                  <p className="text-[#55545C] text-sm leading-relaxed mb-4">{selectedImage.description}</p>
                 )}
                 {selectedImage.tags && (
                   <div className="flex flex-wrap gap-2 mb-4">
                     {selectedImage.tags.map((tag) => (
-                      <span key={tag} className="text-xs bg-white/8 text-white/60 px-3 py-1 rounded-full border border-white/10">{tag}</span>
+                      <span key={tag} className="text-xs bg-[#17161B]/8 text-[#55545C] px-3 py-1 rounded-full border border-[#17161B]/10">{tag}</span>
                     ))}
                   </div>
                 )}

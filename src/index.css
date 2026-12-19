@@ -16,6 +16,11 @@
 
 @layer base {
   select option {
+    background-color: #fff;
+    color: #17161B;
+  }
+
+  html.theme-admin select option {
     background-color: #0C0C12;
     color: #fff;
   }
@@ -23,6 +28,29 @@
 
 @layer base {
   :root {
+    --background: 0 0% 100%;
+    --foreground: 250 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 250 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 10% 10%;
+    --primary: 263 90% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 303 93% 58%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 16% 96%;
+    --muted-foreground: 250 4% 35%;
+    --accent: 220 16% 96%;
+    --accent-foreground: 250 10% 10%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 8% 90%;
+    --input: 240 8% 90%;
+    --ring: 178 100% 30%;
+    --radius: 0.5rem;
+  }
+
+  html.theme-admin {
     --background: 240 50% 3%;
     --foreground: 0 0% 98%;
 
@@ -59,7 +87,11 @@
   }
 
   body {
-    @apply bg-[#0A0A0F] text-white font-montserrat antialiased;
+    @apply bg-white text-[#17161B] font-montserrat antialiased;
+  }
+
+  html.theme-admin body {
+    @apply bg-[#0A0A0F] text-white;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -83,7 +115,7 @@
   }
 
   .hero-gradient {
-    @apply bg-gradient-to-br from-[#0A0A0F] via-[#0A0A0F] to-brand-teal/10;
+    @apply bg-gradient-to-br from-white via-white to-brand-teal/10;
   }
 
   .text-gradient {
@@ -145,7 +177,7 @@
 
 /* Radial vignette over dot grid in hero */
 .bg-radial-fade {
-  background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, #000 100%);
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, #fff 100%);
 }
 
 /* ── Section divider ────────────────────────────────────────────── */
@@ -181,3 +213,27 @@
   main * { color: #111 !important; box-shadow: none !important; }
   main .bg-brand-teal { background: #007F7A !important; }
 }
+
+/* ── Texte en couleur de marque : teinte lisible sur fond clair ── */
+html:not(.theme-admin) [style^="color: rgb(0, 178, 170)"],
+html:not(.theme-admin) [style*="; color: rgb(0, 178, 170)"] { color: #007A75 !important; }
+html:not(.theme-admin) [style^="color: rgb(245, 130, 31)"],
+html:not(.theme-admin) [style*="; color: rgb(245, 130, 31)"] { color: #A9540A !important; }
+html:not(.theme-admin) [style^="color: rgb(55, 138, 221)"],
+html:not(.theme-admin) [style*="; color: rgb(55, 138, 221)"] { color: #1F6BB8 !important; }
+html:not(.theme-admin) [style^="color: rgb(127, 119, 221)"],
+html:not(.theme-admin) [style*="; color: rgb(127, 119, 221)"] { color: #5750B8 !important; }
+html:not(.theme-admin) [style^="color: rgb(37, 211, 102)"],
+html:not(.theme-admin) [style*="; color: rgb(37, 211, 102)"] { color: #147A3D !important; }
+html:not(.theme-admin) [style^="color: rgb(29, 195, 255)"],
+html:not(.theme-admin) [style*="; color: rgb(29, 195, 255)"] { color: #0B6E94 !important; }
+html:not(.theme-admin) [style^="color: rgb(236, 72, 153)"],
+html:not(.theme-admin) [style*="; color: rgb(236, 72, 153)"] { color: #B42B70 !important; }
+html:not(.theme-admin) [style^="color: rgb(249, 115, 22)"],
+html:not(.theme-admin) [style*="; color: rgb(249, 115, 22)"] { color: #B4510C !important; }
+html:not(.theme-admin) .text-brand-teal\/70 { color: #007A75; }
+
+html:not(.theme-admin) [style^="color: rgb(20, 209, 198)"],
+html:not(.theme-admin) [style*="; color: rgb(20, 209, 198)"] { color: #007A75 !important; }
+html:not(.theme-admin) [style^="color: rgb(255, 177, 92)"],
+html:not(.theme-admin) [style*="; color: rgb(255, 177, 92)"] { color: #A9540A !important; }

@@ -22,7 +22,7 @@ const cardVariant = {
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(160deg, #020610 0%, #050A18 40%, #040810 100%)' }}>
+    <section id="pricing" className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(160deg, #F6F7F9 0%, #F6F7F9 40%, #F6F7F9 100%)' }}>
       {/* Grid teal subtil */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -49,12 +49,12 @@ export default function Pricing() {
           viewport={{ once: true }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-3">Nos offres</p>
-          <h2 className="font-syne text-4xl md:text-6xl font-black text-white leading-none tracking-tight">
-            Des packs <span className="text-brand-teal">clairs</span>,<br />
-            des résultats <span className="text-brand-orange">concrets</span>.
+          <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Nos offres</p>
+          <h2 className="font-syne text-4xl md:text-6xl font-black text-[#17161B] leading-none tracking-tight">
+            Des packs <span className="text-[#007A75]">clairs</span>,<br />
+            des résultats <span className="text-[#A9540A]">concrets</span>.
           </h2>
-          <p className="mt-5 text-[#A0A0A0] text-lg max-w-xl">
+          <p className="mt-5 text-[#55545C] text-lg max-w-xl">
             Votre projet livré dans les délais, au prix annoncé. Aucune surprise.
           </p>
         </motion.div>
@@ -71,11 +71,11 @@ export default function Pricing() {
             <motion.div
               key={plan.name}
               variants={cardVariant}
-              className="relative flex flex-col bg-white/[0.05] rounded-2xl border border-white/10 overflow-hidden"
+              className="relative flex flex-col bg-[#17161B]/[0.05] rounded-2xl border border-[#17161B]/10 overflow-hidden"
               style={{ borderLeftColor: plan.border, borderLeftWidth: 3 }}
               whileHover={{
                 y: -8,
-                backgroundColor: 'rgba(255,255,255,0.05)',
+                backgroundColor: 'rgba(23,22,27,0.05)',
                 boxShadow: `0 20px 60px ${plan.border}15`,
                 transition: { duration: 0.3, ease: 'easeOut' },
               }}
@@ -98,20 +98,20 @@ export default function Pricing() {
                 </p>
 
                 <div className="mb-1">
-                  <span className="font-syne text-3xl font-black text-white leading-none">{plan.price}</span>
+                  <span className="font-syne text-3xl font-black text-[#17161B] leading-none">{plan.price}</span>
                 </div>
-                <p className="text-[#A0A0A0] text-sm mb-1">{plan.currency}</p>
-                <p className="text-[#A0A0A0] text-xs mb-6">
-                  Livraison : <span className="text-white font-medium">{plan.delay}</span>
+                <p className="text-[#55545C] text-sm mb-1">{plan.currency}</p>
+                <p className="text-[#55545C] text-xs mb-6">
+                  Livraison : <span className="text-[#17161B] font-medium">{plan.delay}</span>
                 </p>
 
-                <div className="h-px bg-white/8 mb-6" />
+                <div className="h-px bg-[#17161B]/8 mb-6" />
 
                 <ul className="space-y-3 flex-1">
                   {plan.features.map((f) => (
                     <motion.li
                       key={f}
-                      className="flex items-start gap-2.5 text-sm text-[#A0A0A0]"
+                      className="flex items-start gap-2.5 text-sm text-[#55545C]"
                       initial={{ opacity: 0, x: -8 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -159,13 +159,13 @@ export default function Pricing() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="flex items-center gap-2 mb-3">
-            <RefreshCw size={16} className="text-brand-teal" />
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em]">Site déjà en ligne ?</p>
+            <RefreshCw size={16} className="text-[#007A75]" />
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em]">Site déjà en ligne ?</p>
           </div>
-          <h3 className="font-syne text-2xl md:text-3xl font-black text-white leading-tight mb-2">
+          <h3 className="font-syne text-2xl md:text-3xl font-black text-[#17161B] leading-tight mb-2">
             Refonte de site web
           </h3>
-          <p className="text-[#A0A0A0] text-base max-w-xl mb-8">
+          <p className="text-[#55545C] text-base max-w-xl mb-8">
             Le design vieillit, les usages évoluent. Une refonte périodique garde votre site compétitif.
           </p>
 
@@ -180,11 +180,11 @@ export default function Pricing() {
               <motion.div
                 key={plan.name}
                 variants={cardVariant}
-                className="relative flex flex-col bg-white/[0.05] rounded-2xl border border-white/10 overflow-hidden"
+                className="relative flex flex-col bg-[#17161B]/[0.05] rounded-2xl border border-[#17161B]/10 overflow-hidden"
                 style={{ borderLeftColor: plan.border, borderLeftWidth: 3 }}
                 whileHover={{
                   y: -8,
-                  backgroundColor: 'rgba(255,255,255,0.05)',
+                  backgroundColor: 'rgba(23,22,27,0.05)',
                   boxShadow: `0 20px 60px ${plan.border}15`,
                   transition: { duration: 0.3, ease: 'easeOut' },
                 }}
@@ -195,17 +195,17 @@ export default function Pricing() {
                   </p>
 
                   <div className="mb-1">
-                    <span className="font-syne text-3xl font-black text-white leading-none">{plan.price}</span>
+                    <span className="font-syne text-3xl font-black text-[#17161B] leading-none">{plan.price}</span>
                   </div>
-                  <p className="text-[#A0A0A0] text-sm mb-6">{plan.currency}</p>
+                  <p className="text-[#55545C] text-sm mb-6">{plan.currency}</p>
 
-                  <p className="text-[#A0A0A0] text-sm mb-6">{plan.tagline}</p>
+                  <p className="text-[#55545C] text-sm mb-6">{plan.tagline}</p>
 
-                  <div className="h-px bg-white/8 mb-6" />
+                  <div className="h-px bg-[#17161B]/8 mb-6" />
 
                   <ul className="space-y-3 flex-1">
                     {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm text-[#A0A0A0]">
+                      <li key={f} className="flex items-start gap-2.5 text-sm text-[#55545C]">
                         <Check size={15} className="mt-0.5 shrink-0" style={{ color: plan.border }} />
                         <span>{f}</span>
                       </li>
@@ -234,14 +234,14 @@ export default function Pricing() {
             ))}
           </motion.div>
 
-          <p className="mt-6 text-[#A0A0A0] text-sm">
+          <p className="mt-6 text-[#55545C] text-sm">
             💡 -15% sur la refonte pour les clients sous contrat de maintenance Pro ou Premium.
           </p>
         </motion.div>
 
         {/* Bottom note */}
         <motion.p
-          className="mt-10 text-center text-[#A0A0A0] text-sm"
+          className="mt-10 text-center text-[#55545C] text-sm"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -252,7 +252,7 @@ export default function Pricing() {
             href="https://wa.me/221775644478?text=Bonjour%2C%20j%27ai%20un%20projet%20sp%C3%A9cifique"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand-teal underline underline-offset-4 cursor-pointer"
+            className="text-[#007A75] underline underline-offset-4 cursor-pointer"
             whileHover={{ color: '#F5821F' }}
             transition={{ duration: 0.2 }}
           >

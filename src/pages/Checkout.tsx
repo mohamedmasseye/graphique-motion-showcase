@@ -118,15 +118,15 @@ export default function Checkout() {
 
   if (items.length === 0 && step !== 'confirm') {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F6F7F9]">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-[#0E0E14] border border-white/10 rounded-2xl p-10 text-center max-w-sm mx-4"
+          className="bg-[#FFFFFF] border border-[#17161B]/10 rounded-2xl p-10 text-center max-w-sm mx-4"
         >
-          <ShoppingBag size={48} className="text-white/10 mx-auto mb-4" />
-          <p className="text-white font-bold text-lg mb-2">Panier vide</p>
-          <p className="text-white/60 text-sm mb-6">Ajoutez des produits avant de commander</p>
+          <ShoppingBag size={48} className="text-[#17161B]/10 mx-auto mb-4" />
+          <p className="text-[#17161B] font-bold text-lg mb-2">Panier vide</p>
+          <p className="text-[#55545C] text-sm mb-6">Ajoutez des produits avant de commander</p>
           <Link
             to="/boutique"
             className="inline-flex items-center gap-2 bg-brand-teal text-[#0A0A0F] font-bold py-3 px-6 rounded-xl text-sm"
@@ -147,12 +147,12 @@ export default function Checkout() {
         exit={{ opacity: 0 }}
       >
         <motion.div
-          className="relative w-full max-w-lg bg-[#0E0E14] border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+          className="relative w-full max-w-lg bg-[#FFFFFF] border border-[#17161B]/10 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
           initial={{ opacity: 0, scale: 0.92, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 30 }}
           transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-          style={{ boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 80px rgba(0,178,170,0.06)' }}
+          style={{ boxShadow: '0 40px 80px rgba(23,22,27,0.15), 0 0 80px rgba(0,178,170,0.06)' }}
         >
           {/* Glow accents */}
           <div className="pointer-events-none absolute -top-20 -right-20 w-40 h-40 rounded-full bg-brand-teal/8 blur-[80px]" />
@@ -162,7 +162,7 @@ export default function Checkout() {
           {step !== 'confirm' && (
             <Link
               to="/boutique"
-              className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/[0.06] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.1] transition-all"
+              className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-[#17161B]/[0.06] flex items-center justify-center text-[#55545C] hover:text-[#17161B] hover:bg-[#17161B]/[0.1] transition-all"
             >
               <X size={16} />
             </Link>
@@ -173,7 +173,7 @@ export default function Checkout() {
             <div className="px-6 pt-6 pb-2">
               <div className="flex gap-2">
                 {(['info', 'payment'] as Step[]).map((s, i) => (
-                  <div key={s} className="flex-1 h-1 rounded-full overflow-hidden bg-white/[0.08]">
+                  <div key={s} className="flex-1 h-1 rounded-full overflow-hidden bg-[#17161B]/[0.08]">
                     <motion.div
                       className="h-full bg-brand-teal rounded-full"
                       initial={{ width: 0 }}
@@ -201,58 +201,58 @@ export default function Checkout() {
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <h2 className="text-white font-black text-xl mt-4 mb-1">Informations de livraison</h2>
-                  <p className="text-white/60 text-sm mb-6">Où devons-nous livrer votre commande ?</p>
+                  <h2 className="text-[#17161B] font-black text-xl mt-4 mb-1">Informations de livraison</h2>
+                  <p className="text-[#55545C] text-sm mb-6">Où devons-nous livrer votre commande ?</p>
 
                   <div className="space-y-4">
                     <div className="relative">
-                      <User size={16} className="absolute left-3.5 top-3.5 text-white/55" />
+                      <User size={16} className="absolute left-3.5 top-3.5 text-[#55545C]" />
                       <input
                         type="text"
                         placeholder="Nom complet *"
                         value={info.name}
                         onChange={(e) => setInfo({ ...info, name: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 bg-white/[0.05] border border-white/10 rounded-xl text-white text-sm placeholder:text-white/55 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
+                        className="w-full pl-10 pr-4 py-3 bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-xl text-[#17161B] text-sm placeholder:text-[#55545C] focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
                       />
                     </div>
 
                     <div className="relative">
-                      <Phone size={16} className="absolute left-3.5 top-3.5 text-white/55" />
+                      <Phone size={16} className="absolute left-3.5 top-3.5 text-[#55545C]" />
                       <input
                         type="tel"
                         placeholder="Téléphone * (ex: 77 564 44 78)"
                         value={info.phone}
                         onChange={(e) => setInfo({ ...info, phone: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 bg-white/[0.05] border border-white/10 rounded-xl text-white text-sm placeholder:text-white/55 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
+                        className="w-full pl-10 pr-4 py-3 bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-xl text-[#17161B] text-sm placeholder:text-[#55545C] focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
                       />
                     </div>
 
                     <div className="relative">
-                      <Mail size={16} className="absolute left-3.5 top-3.5 text-white/55" />
+                      <Mail size={16} className="absolute left-3.5 top-3.5 text-[#55545C]" />
                       <input
                         type="email"
                         placeholder="Email (optionnel)"
                         value={info.email}
                         onChange={(e) => setInfo({ ...info, email: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 bg-white/[0.05] border border-white/10 rounded-xl text-white text-sm placeholder:text-white/55 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
+                        className="w-full pl-10 pr-4 py-3 bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-xl text-[#17161B] text-sm placeholder:text-[#55545C] focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
                       />
                     </div>
 
                     <div className="relative">
-                      <MapPin size={16} className="absolute left-3.5 top-3.5 text-white/55" />
+                      <MapPin size={16} className="absolute left-3.5 top-3.5 text-[#55545C]" />
                       <input
                         type="text"
                         placeholder="Adresse de livraison * (quartier, rue...)"
                         value={info.address}
                         onChange={(e) => setInfo({ ...info, address: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 bg-white/[0.05] border border-white/10 rounded-xl text-white text-sm placeholder:text-white/55 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
+                        className="w-full pl-10 pr-4 py-3 bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-xl text-[#17161B] text-sm placeholder:text-[#55545C] focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all"
                       />
                     </div>
 
                     <select
                       value={info.city}
                       onChange={(e) => setInfo({ ...info, city: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/[0.05] border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal/40 cursor-pointer"
+                      className="w-full px-4 py-3 bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-xl text-[#17161B] text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal/40 cursor-pointer"
                     >
                       <option value="Dakar">Dakar</option>
                       <option value="Thiès">Thiès</option>
@@ -263,13 +263,13 @@ export default function Checkout() {
                     </select>
 
                     <div className="relative">
-                      <MessageSquare size={16} className="absolute left-3.5 top-3.5 text-white/55" />
+                      <MessageSquare size={16} className="absolute left-3.5 top-3.5 text-[#55545C]" />
                       <textarea
                         placeholder="Instructions de livraison (optionnel)"
                         value={info.notes}
                         onChange={(e) => setInfo({ ...info, notes: e.target.value })}
                         rows={2}
-                        className="w-full pl-10 pr-4 py-3 bg-white/[0.05] border border-white/10 rounded-xl text-white text-sm placeholder:text-white/55 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all resize-none"
+                        className="w-full pl-10 pr-4 py-3 bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-xl text-[#17161B] text-sm placeholder:text-[#55545C] focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/30 transition-all resize-none"
                       />
                     </div>
                   </div>
@@ -277,7 +277,7 @@ export default function Checkout() {
                   <button
                     onClick={() => setStep('payment')}
                     disabled={!isInfoValid}
-                    className="w-full mt-6 bg-brand-teal hover:bg-brand-teal/85 disabled:bg-white/10 disabled:text-white/55 disabled:cursor-not-allowed text-[#0A0A0F] font-bold py-3.5 rounded-xl transition-all text-sm"
+                    className="w-full mt-6 bg-brand-teal hover:bg-brand-teal/85 disabled:bg-[#17161B]/10 disabled:text-white/55 disabled:cursor-not-allowed text-[#0A0A0F] font-bold py-3.5 rounded-xl transition-all text-sm"
                   >
                     Continuer vers le paiement
                   </button>
@@ -295,13 +295,13 @@ export default function Checkout() {
                 >
                   <button
                     onClick={() => setStep('info')}
-                    className="flex items-center gap-1.5 text-white/60 text-sm hover:text-white/60 transition-colors mt-4 mb-4"
+                    className="flex items-center gap-1.5 text-[#55545C] text-sm hover:text-[#55545C] transition-colors mt-4 mb-4"
                   >
                     <ArrowLeft size={14} /> Retour
                   </button>
 
-                  <h2 className="text-white font-black text-xl mb-1">Mode de paiement</h2>
-                  <p className="text-white/60 text-sm mb-6">Comment souhaitez-vous payer ?</p>
+                  <h2 className="text-[#17161B] font-black text-xl mb-1">Mode de paiement</h2>
+                  <p className="text-[#55545C] text-sm mb-6">Comment souhaitez-vous payer ?</p>
 
                   {/* Payment options */}
                   <div className="space-y-3 mb-6">
@@ -310,22 +310,22 @@ export default function Checkout() {
                       className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all ${
                         paymentMethod === 'cash_on_delivery'
                           ? 'bg-brand-teal/10 border-brand-teal/50'
-                          : 'bg-white/[0.04] border-white/[0.08] hover:border-white/15'
+                          : 'bg-[#17161B]/[0.04] border-[#17161B]/[0.08] hover:border-[#17161B]/15'
                       }`}
                     >
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        paymentMethod === 'cash_on_delivery' ? 'bg-brand-teal/20' : 'bg-white/[0.06]'
+                        paymentMethod === 'cash_on_delivery' ? 'bg-brand-teal/20' : 'bg-[#17161B]/[0.06]'
                       }`}>
-                        <Truck size={18} className={paymentMethod === 'cash_on_delivery' ? 'text-brand-teal' : 'text-white/60'} />
+                        <Truck size={18} className={paymentMethod === 'cash_on_delivery' ? 'text-[#007A75]' : 'text-[#55545C]'} />
                       </div>
                       <div className="text-left flex-1">
-                        <p className={`font-bold text-sm ${paymentMethod === 'cash_on_delivery' ? 'text-white' : 'text-white/70'}`}>
+                        <p className={`font-bold text-sm ${paymentMethod === 'cash_on_delivery' ? 'text-[#17161B]' : 'text-[#33323A]'}`}>
                           Paiement à la livraison
                         </p>
-                        <p className="text-white/55 text-xs">Payez en espèces à la réception</p>
+                        <p className="text-[#55545C] text-xs">Payez en espèces à la réception</p>
                       </div>
                       <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                        paymentMethod === 'cash_on_delivery' ? 'border-brand-teal' : 'border-white/20'
+                        paymentMethod === 'cash_on_delivery' ? 'border-brand-teal' : 'border-[#17161B]/20'
                       }`}>
                         {paymentMethod === 'cash_on_delivery' && (
                           <motion.div
@@ -343,22 +343,22 @@ export default function Checkout() {
                       className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all ${
                         paymentMethod === 'wave'
                           ? 'bg-[#1DC3FF]/10 border-[#1DC3FF]/50'
-                          : 'bg-white/[0.04] border-white/[0.08] hover:border-white/15'
+                          : 'bg-[#17161B]/[0.04] border-[#17161B]/[0.08] hover:border-[#17161B]/15'
                       }`}
                     >
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-black text-sm ${
-                        paymentMethod === 'wave' ? 'bg-[#1DC3FF]/20 text-[#1DC3FF]' : 'bg-white/[0.06] text-white/60'
+                        paymentMethod === 'wave' ? 'bg-[#1DC3FF]/20 text-[#1DC3FF]' : 'bg-[#17161B]/[0.06] text-[#55545C]'
                       }`}>
                         W
                       </div>
                       <div className="text-left flex-1">
-                        <p className={`font-bold text-sm ${paymentMethod === 'wave' ? 'text-white' : 'text-white/70'}`}>
+                        <p className={`font-bold text-sm ${paymentMethod === 'wave' ? 'text-[#17161B]' : 'text-[#33323A]'}`}>
                           Wave
                         </p>
-                        <p className="text-white/55 text-xs">Paiement mobile instantané</p>
+                        <p className="text-[#55545C] text-xs">Paiement mobile instantané</p>
                       </div>
                       <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                        paymentMethod === 'wave' ? 'border-[#1DC3FF]' : 'border-white/20'
+                        paymentMethod === 'wave' ? 'border-[#1DC3FF]' : 'border-[#17161B]/20'
                       }`}>
                         {paymentMethod === 'wave' && (
                           <motion.div
@@ -373,47 +373,47 @@ export default function Checkout() {
                   </div>
 
                   {/* Order summary */}
-                  <div className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-4 mb-6">
-                    <p className="text-white/50 text-xs font-semibold uppercase tracking-widest mb-3">Récapitulatif</p>
+                  <div className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-xl p-4 mb-6">
+                    <p className="text-[#55545C] text-xs font-semibold uppercase tracking-widest mb-3">Récapitulatif</p>
 
                     <div className="space-y-2 mb-3 max-h-32 overflow-y-auto">
                       {items.map((item) => {
                         const price = item.variant?.price ?? item.product.price;
                         return (
                           <div key={`${item.product.id}:${item.variant?.id}`} className="flex items-center justify-between text-sm">
-                            <span className="text-white/60 truncate flex-1 mr-2">
+                            <span className="text-[#55545C] truncate flex-1 mr-2">
                               {item.product.name}
-                              {item.variant && <span className="text-white/55"> · {item.variant.name}</span>}
-                              <span className="text-white/55"> × {item.quantity}</span>
+                              {item.variant && <span className="text-[#55545C]"> · {item.variant.name}</span>}
+                              <span className="text-[#55545C]"> × {item.quantity}</span>
                             </span>
-                            <span className="text-white font-semibold shrink-0">{formatPrice(price * item.quantity)}</span>
+                            <span className="text-[#17161B] font-semibold shrink-0">{formatPrice(price * item.quantity)}</span>
                           </div>
                         );
                       })}
                     </div>
 
-                    <div className="border-t border-white/[0.08] pt-3 space-y-1.5">
+                    <div className="border-t border-[#17161B]/[0.08] pt-3 space-y-1.5">
                       <div className="flex justify-between text-sm">
-                        <span className="text-white/60">Sous-total</span>
-                        <span className="text-white/60">{formatPrice(sub)}</span>
+                        <span className="text-[#55545C]">Sous-total</span>
+                        <span className="text-[#55545C]">{formatPrice(sub)}</span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-white/60">Livraison</span>
-                        <span className="text-brand-teal font-semibold">Gratuite</span>
+                        <span className="text-[#55545C]">Livraison</span>
+                        <span className="text-[#007A75] font-semibold">Gratuite</span>
                       </div>
-                      <div className="flex justify-between text-base pt-2 border-t border-white/[0.06]">
-                        <span className="text-white font-bold">Total</span>
-                        <span className="text-brand-teal font-black text-lg">{formatPrice(total)}</span>
+                      <div className="flex justify-between text-base pt-2 border-t border-[#17161B]/[0.06]">
+                        <span className="text-[#17161B] font-bold">Total</span>
+                        <span className="text-[#007A75] font-black text-lg">{formatPrice(total)}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Delivery info */}
-                  <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-3 mb-6">
-                    <p className="text-white/50 text-xs">
-                      <span className="font-semibold text-white/70">{info.name}</span> · {info.phone}
+                  <div className="bg-[#17161B]/[0.03] border border-[#17161B]/[0.06] rounded-xl p-3 mb-6">
+                    <p className="text-[#55545C] text-xs">
+                      <span className="font-semibold text-[#33323A]">{info.name}</span> · {info.phone}
                     </p>
-                    <p className="text-white/55 text-xs">{info.address}, {info.city}</p>
+                    <p className="text-[#55545C] text-xs">{info.address}, {info.city}</p>
                   </div>
 
                   {error && (
@@ -453,23 +453,23 @@ export default function Checkout() {
                     transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.1 }}
                   >
                     <div className="w-20 h-20 rounded-full bg-brand-teal/15 flex items-center justify-center mx-auto mb-6">
-                      <CheckCircle size={40} className="text-brand-teal" />
+                      <CheckCircle size={40} className="text-[#007A75]" />
                     </div>
                   </motion.div>
 
-                  <h2 className="text-white font-black text-2xl mb-2">Commande confirmée !</h2>
-                  <p className="text-white/60 text-sm mb-2">Votre numéro de commande</p>
+                  <h2 className="text-[#17161B] font-black text-2xl mb-2">Commande confirmée !</h2>
+                  <p className="text-[#55545C] text-sm mb-2">Votre numéro de commande</p>
 
-                  <div className="inline-block bg-white/[0.06] border border-white/10 rounded-xl px-6 py-3 mb-6">
-                    <span className="text-brand-teal font-mono font-black text-xl tracking-wider">{orderNumber}</span>
+                  <div className="inline-block bg-[#17161B]/[0.06] border border-[#17161B]/10 rounded-xl px-6 py-3 mb-6">
+                    <span className="text-[#007A75] font-mono font-black text-xl tracking-wider">{orderNumber}</span>
                   </div>
 
-                  <p className="text-white/60 text-sm max-w-xs mx-auto mb-2">
+                  <p className="text-[#55545C] text-sm max-w-xs mx-auto mb-2">
                     {paymentMethod === 'wave'
                       ? 'Vous recevrez un lien de paiement Wave par SMS sous quelques minutes.'
                       : 'Nous vous contacterons pour confirmer la livraison et le paiement.'}
                   </p>
-                  <p className="text-white/55 text-xs mb-8">
+                  <p className="text-[#55545C] text-xs mb-8">
                     Un récapitulatif sera envoyé sur WhatsApp au {info.phone}
                   </p>
 
@@ -482,7 +482,7 @@ export default function Checkout() {
                     </Link>
                     <Link
                       to="/"
-                      className="text-white/60 text-sm hover:text-white/60 transition-colors py-2"
+                      className="text-[#55545C] text-sm hover:text-[#55545C] transition-colors py-2"
                     >
                       Retour à l'accueil
                     </Link>

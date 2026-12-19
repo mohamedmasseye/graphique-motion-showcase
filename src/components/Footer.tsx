@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SITE, NAV_LINKS, SOCIAL_LINKS, getWhatsAppUrl } from '@/data/content';
 
-const Logo = '/lovable-uploads/de699b4d-f281-49b8-b42d-18ceb13b6677-v2.png';
+const Logo = '/concours/logo-gm.jpg';
 
 const FOOTER_NAV = [
   { name: 'Réalisations', href: '/portfolio' },
@@ -29,7 +29,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-black pt-16 pb-8 overflow-hidden">
+    <footer className="relative bg-white pt-16 pb-8 overflow-hidden">
       {/* Top accent */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-teal/40 to-transparent" />
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[150px] rounded-full bg-brand-teal/4 blur-[80px]" />
@@ -39,17 +39,17 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-4">
             <Link to="/" className="inline-block mb-5">
-              <img src={Logo} alt={SITE.name} width={80} height={80} className="h-20 w-auto object-contain" />
+              <img src={Logo} alt={SITE.name} width={80} height={80} className="mix-blend-multiply h-20 w-auto object-contain" />
             </Link>
-            <p className="text-[#A0A0A0] text-sm leading-relaxed max-w-xs mb-6">
+            <p className="text-[#55545C] text-sm leading-relaxed max-w-xs mb-6">
               {SITE.description}
             </p>
-            <p className="text-white/55 text-xs">{SITE.address}</p>
+            <p className="text-[#55545C] text-xs">{SITE.address}</p>
           </div>
 
           {/* Navigation */}
           <div className="lg:col-span-2">
-            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-white/60 mb-5">
+            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-[#55545C] mb-5">
               Navigation
             </h2>
             <ul className="space-y-3">
@@ -57,7 +57,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     to={link.href}
-                    className="text-[#A0A0A0] text-sm hover:text-brand-teal transition-colors"
+                    className="text-[#55545C] text-sm hover:text-[#007A75] transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -68,7 +68,7 @@ export default function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-white/60 mb-5">
+            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-[#55545C] mb-5">
               Services
             </h2>
             <ul className="space-y-3">
@@ -76,7 +76,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     to={link.href}
-                    className="text-[#A0A0A0] text-sm hover:text-brand-teal transition-colors"
+                    className="text-[#55545C] text-sm hover:text-[#007A75] transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -87,14 +87,14 @@ export default function Footer() {
 
           {/* Contact + Social */}
           <div className="lg:col-span-3">
-            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-white/60 mb-5">
+            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-[#55545C] mb-5">
               Contact
             </h2>
             <ul className="space-y-3 mb-8">
               <li>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="text-[#A0A0A0] text-sm hover:text-brand-teal transition-colors"
+                  className="text-[#55545C] text-sm hover:text-[#007A75] transition-colors"
                 >
                   {SITE.email}
                 </a>
@@ -102,14 +102,14 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${SITE.phone}`}
-                  className="text-[#A0A0A0] text-sm hover:text-brand-teal transition-colors"
+                  className="text-[#55545C] text-sm hover:text-[#007A75] transition-colors"
                 >
                   {SITE.phoneFormatted}
                 </a>
               </li>
             </ul>
 
-            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-white/60 mb-4">
+            <h2 className="font-syne text-xs font-bold uppercase tracking-[0.15em] text-[#55545C] mb-4">
               Suivez-nous
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="px-3 py-1.5 rounded-lg border border-white/10 text-[#A0A0A0] text-xs font-medium hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all duration-200"
+                  className="px-3 py-1.5 rounded-lg border border-[#17161B]/10 text-[#55545C] text-xs font-medium hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all duration-200"
                 >
                   {social.name}
                 </a>
@@ -130,16 +130,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="border-t border-white/8 pt-8 mb-8">
+        <div className="border-t border-[#17161B]/8 pt-8 mb-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-white/55 text-xs">
+            <p className="text-[#55545C] text-xs">
               © {year} {SITE.name}. Tous droits réservés.
             </p>
             <a
               href={getWhatsAppUrl("J'ai une idée, construisons-la ensemble.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-white/60 text-xs hover:text-brand-teal transition-colors"
+              className="group inline-flex items-center gap-2 text-[#55545C] text-xs hover:text-[#007A75] transition-colors"
             >
               Une idée ? Construisons-la.
               <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />

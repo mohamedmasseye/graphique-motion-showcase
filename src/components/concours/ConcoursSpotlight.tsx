@@ -7,9 +7,9 @@ export default function ConcoursSpotlight() {
   if (!isConcoursVisible()) return null;
 
   return (
-    <section className="relative bg-black py-16 md:py-20">
+    <section className="relative bg-white py-16 md:py-20">
       <div className="container mx-auto px-4">
-        <div className="max-w-5xl mx-auto rounded-[32px] bg-white text-[#17161B] p-8 sm:p-12 text-center">
+        <div className="max-w-5xl mx-auto rounded-[32px] bg-[#F6F7F9] text-[#17161B] p-8 sm:p-12 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#55545C]">Jeu concours terminé</p>
           <h2 className="mt-3 font-syne font-black tracking-tight text-3xl sm:text-5xl">Félicitations aux gagnants !</h2>
           <div className="mt-8 grid sm:grid-cols-2 gap-4">

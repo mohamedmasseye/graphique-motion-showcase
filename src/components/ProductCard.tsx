@@ -29,7 +29,7 @@ export default function ProductCard({ product, index = 0 }: Props) {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative bg-white/[0.04] border border-white/[0.08] rounded-2xl overflow-hidden hover:border-brand-teal/30 transition-all duration-300"
+      className="group relative bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl overflow-hidden hover:border-brand-teal/30 transition-all duration-300"
     >
       {/* Image */}
       <div onClick={goToProduct} className="block relative aspect-square overflow-hidden cursor-pointer">
@@ -41,8 +41,8 @@ export default function ProductCard({ product, index = 0 }: Props) {
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full bg-white/[0.06] flex items-center justify-center">
-            <ShoppingCart size={32} className="text-white/10" />
+          <div className="w-full h-full bg-[#17161B]/[0.06] flex items-center justify-center">
+            <ShoppingCart size={32} className="text-[#17161B]/10" />
           </div>
         )}
 
@@ -59,17 +59,17 @@ export default function ProductCard({ product, index = 0 }: Props) {
             </span>
           )}
           {product.stock <= 3 && product.stock > 0 && (
-            <span className="bg-red-500/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+            <span className="bg-red-500/80 text-[#17161B] text-[10px] font-bold px-2.5 py-1 rounded-full">
               Plus que {product.stock}
             </span>
           )}
         </div>
 
         {/* Quick actions overlay */}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+        <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
           <button
             onClick={(e) => { e.stopPropagation(); goToProduct(); }}
-            className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+            className="w-10 h-10 rounded-full bg-[#17161B]/10 backdrop-blur-sm border border-[#17161B]/20 flex items-center justify-center text-[#17161B] hover:bg-[#17161B]/20 transition-colors"
             aria-label="Voir le produit"
           >
             <Eye size={16} />
@@ -92,16 +92,16 @@ export default function ProductCard({ product, index = 0 }: Props) {
       {/* Info */}
       <div className="p-4">
         {product.brand && (
-          <p className="text-white/55 text-[10px] font-semibold uppercase tracking-widest mb-1">{product.brand}</p>
+          <p className="text-[#55545C] text-[10px] font-semibold uppercase tracking-widest mb-1">{product.brand}</p>
         )}
         <Link to={`/boutique/${product.slug}`}>
-          <h3 className="text-white text-sm font-bold leading-snug hover:text-brand-teal transition-colors line-clamp-2">
+          <h3 className="text-[#17161B] text-sm font-bold leading-snug hover:text-[#007A75] transition-colors line-clamp-2">
             {product.name}
           </h3>
         </Link>
 
         {product.short_description && (
-          <p className="text-white/60 text-xs mt-1 line-clamp-1">{product.short_description}</p>
+          <p className="text-[#55545C] text-xs mt-1 line-clamp-1">{product.short_description}</p>
         )}
 
         {/* Rating */}
@@ -111,18 +111,18 @@ export default function ProductCard({ product, index = 0 }: Props) {
               <Star
                 key={i}
                 size={11}
-                className={i <= Math.round(avgRating) ? 'text-brand-orange fill-brand-orange' : 'text-white/15'}
+                className={i <= Math.round(avgRating) ? 'text-[#A9540A] fill-brand-orange' : 'text-[#17161B]/15'}
               />
             ))}
-            <span className="text-white/55 text-[10px] ml-1">({product.reviews!.length})</span>
+            <span className="text-[#55545C] text-[10px] ml-1">({product.reviews!.length})</span>
           </div>
         )}
 
         {/* Price */}
         <div className="flex items-baseline gap-2 mt-3">
-          <span className="text-brand-teal font-bold text-base">{formatPrice(product.price)}</span>
+          <span className="text-[#007A75] font-bold text-base">{formatPrice(product.price)}</span>
           {hasDiscount && (
-            <span className="text-white/55 text-xs line-through">{formatPrice(product.compare_price!)}</span>
+            <span className="text-[#55545C] text-xs line-through">{formatPrice(product.compare_price!)}</span>
           )}
         </div>
 
@@ -131,7 +131,7 @@ export default function ProductCard({ product, index = 0 }: Props) {
           <p className="text-red-400 text-[10px] font-semibold mt-2">Rupture de stock</p>
         )}
         {product.has_variants && product.stock > 0 && (
-          <p className="text-white/55 text-[10px] mt-2">{product.variants?.length ?? 0} variantes disponibles</p>
+          <p className="text-[#55545C] text-[10px] mt-2">{product.variants?.length ?? 0} variantes disponibles</p>
         )}
       </div>
     </motion.div>

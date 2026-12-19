@@ -75,24 +75,24 @@ export default function Contact() {
   }, []);
 
   const inputClass =
-    'w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 text-white placeholder:text-white/55 transition-all duration-200 text-sm';
+    'w-full px-4 py-3 bg-[#17161B]/5 border border-[#17161B]/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 text-[#17161B] placeholder:text-[#55545C] transition-all duration-200 text-sm';
 
   return (
     <>
       <Head title="Contact" description="Contactez Graphique & Motion pour votre projet digital. Réponse sous 24h. WhatsApp, email ou formulaire." />
 
-      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(140deg, #080508 0%, #0D0810 50%, #0A0608 100%)' }}>
+      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(140deg, #FFFFFF 0%, #FFFFFF 50%, #FFFFFF 100%)' }}>
         <div className="pointer-events-none absolute -top-32 left-0 w-[500px] h-[500px] rounded-full bg-brand-purple/5 blur-[130px]" />
         <div className="pointer-events-none absolute -bottom-32 right-0 w-[500px] h-[500px] rounded-full bg-brand-orange/5 blur-[130px]" />
 
         <div className="container mx-auto px-4 relative z-10">
           {/* Header */}
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="mb-16">
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-3">Contact</p>
-            <h1 className="font-syne text-4xl md:text-6xl font-black text-white leading-none tracking-tight">
-              Parlons de votre <span className="text-brand-orange">projet</span>
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Contact</p>
+            <h1 className="font-syne text-4xl md:text-6xl font-black text-[#17161B] leading-none tracking-tight">
+              Parlons de votre <span className="text-[#A9540A]">projet</span>
             </h1>
-            <p className="mt-5 text-[#A0A0A0] text-lg max-w-xl">
+            <p className="mt-5 text-[#55545C] text-lg max-w-xl">
               Une idée ? Une question ? On répond dans les 24h.
             </p>
           </motion.div>
@@ -106,7 +106,7 @@ export default function Contact() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-2 space-y-8"
             >
-              <p className="text-[#A0A0A0] leading-relaxed">
+              <p className="text-[#55545C] leading-relaxed">
                 Disponibles pour discuter de vos projets et répondre à toutes vos questions.
               </p>
 
@@ -117,15 +117,15 @@ export default function Contact() {
                   { icon: Phone, label: 'Téléphone', value: SITE.phoneFormatted, href: `tel:${SITE.phone}` },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <div key={label} className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-brand-teal/10 flex items-center justify-center text-brand-teal shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-brand-teal/10 flex items-center justify-center text-[#007A75] shrink-0">
                       <Icon size={18} />
                     </div>
                     <div>
-                      <p className="text-xs text-[#A0A0A0] font-medium uppercase tracking-widest mb-0.5">{label}</p>
+                      <p className="text-xs text-[#55545C] font-medium uppercase tracking-widest mb-0.5">{label}</p>
                       {href ? (
-                        <a href={href} className="text-white text-sm hover:text-brand-teal transition-colors">{value}</a>
+                        <a href={href} className="text-[#17161B] text-sm hover:text-[#007A75] transition-colors">{value}</a>
                       ) : (
-                        <p className="text-white text-sm">{value}</p>
+                        <p className="text-[#17161B] text-sm">{value}</p>
                       )}
                     </div>
                   </div>
@@ -141,14 +141,14 @@ export default function Contact() {
               >
                 <MessageCircle size={20} className="text-[#25D366]" />
                 <div>
-                  <p className="text-white text-sm font-semibold">Discuter sur WhatsApp</p>
-                  <p className="text-white/60 text-xs">Réponse immédiate</p>
+                  <p className="text-[#17161B] text-sm font-semibold">Discuter sur WhatsApp</p>
+                  <p className="text-[#55545C] text-xs">Réponse immédiate</p>
                 </div>
               </a>
 
               {/* Social */}
               <div>
-                <p className="text-xs text-[#A0A0A0] font-medium uppercase tracking-widest mb-4">Suivez-nous</p>
+                <p className="text-xs text-[#55545C] font-medium uppercase tracking-widest mb-4">Suivez-nous</p>
                 <div className="flex flex-wrap gap-2">
                   {SOCIAL_LINKS.filter((s) => s.name !== 'WhatsApp').map((s) => (
                     <a
@@ -156,7 +156,7 @@ export default function Contact() {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg border border-white/10 text-white/50 text-xs font-medium hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all"
+                      className="px-3 py-1.5 rounded-lg border border-[#17161B]/10 text-[#55545C] text-xs font-medium hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all"
                     >
                       {s.name}
                     </a>
@@ -173,44 +173,44 @@ export default function Contact() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="lg:col-span-3"
             >
-              <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-8">
+              <div className="bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-2xl p-8">
                 {status === 'success' ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="flex flex-col items-center justify-center py-16 text-center"
                   >
-                    <CheckCircle size={48} className="text-brand-teal mb-4" />
-                    <h3 className="text-xl font-black text-white mb-2">Message envoyé !</h3>
-                    <p className="text-[#A0A0A0] text-sm">Nous vous répondrons dans les 24h.</p>
+                    <CheckCircle size={48} className="text-[#007A75] mb-4" />
+                    <h3 className="text-xl font-black text-[#17161B] mb-2">Message envoyé !</h3>
+                    <p className="text-[#55545C] text-sm">Nous vous répondrons dans les 24h.</p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Nom complet *</label>
+                        <label className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Nom complet *</label>
                         <input type="text" name="name" value={formData.name} onChange={handleChange} required className={inputClass} placeholder="Votre nom" />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Email *</label>
+                        <label className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Email *</label>
                         <input type="email" name="email" value={formData.email} onChange={handleChange} required className={inputClass} placeholder="votre@email.com" />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">WhatsApp</label>
+                        <label className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">WhatsApp</label>
                         <input type="text" name="whatsapp" value={formData.whatsapp} onChange={handleChange} className={inputClass} placeholder="+221 77 xxx xx xx" />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Entreprise</label>
+                        <label className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Entreprise</label>
                         <input type="text" name="company" value={formData.company} onChange={handleChange} className={inputClass} placeholder="Nom de votre entreprise" />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                       <div>
-                        <label className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Service souhaité</label>
+                        <label className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Service souhaité</label>
                         <select name="service" value={formData.service} onChange={handleChange} className={inputClass}>
                           <option value="">Sélectionnez un service</option>
                           {SERVICES.map((s) => (
@@ -219,7 +219,7 @@ export default function Contact() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Budget estimé</label>
+                        <label className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Budget estimé</label>
                         <select name="budget" value={formData.budget} onChange={handleChange} className={inputClass}>
                           <option value="">Sélectionnez une fourchette</option>
                           {BUDGET_OPTIONS.map((b) => (
@@ -230,7 +230,7 @@ export default function Contact() {
                     </div>
 
                     <div className="mb-6">
-                      <label className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Décrivez votre projet *</label>
+                      <label className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Décrivez votre projet *</label>
                       <textarea name="message" value={formData.message} onChange={handleChange} required rows={5} className={`${inputClass} resize-none`} placeholder="Parlez-nous de votre projet, vos objectifs, vos délais..." />
                     </div>
 

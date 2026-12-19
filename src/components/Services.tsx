@@ -41,14 +41,14 @@ function IlloWeb() {
       <circle cx="16" cy="15" r="2.5" fill="rgba(255,95,87,0.7)" />
       <circle cx="23" cy="15" r="2.5" fill="rgba(254,188,46,0.7)" />
       <circle cx="30" cy="15" r="2.5" fill="rgba(40,200,64,0.7)" />
-      <rect x="38" y="12" width="52" height="6" rx="3" fill="rgba(255,255,255,0.07)" />
+      <rect x="38" y="12" width="52" height="6" rx="3" fill="rgba(23,22,27,0.07)" />
       {/* URL text */}
       <rect x="40" y="13" width="35" height="4" rx="2" fill="rgba(55,138,221,0.3)" />
       {/* Content */}
-      <rect x="16" y="28" width="55" height="7" rx="2" fill="rgba(255,255,255,0.18)" />
+      <rect x="16" y="28" width="55" height="7" rx="2" fill="rgba(23,22,27,0.18)" />
       <rect x="16" y="38" width="40" height="4" rx="2" fill="rgba(55,138,221,0.4)" />
-      <rect x="16" y="45" width="50" height="3" rx="1.5" fill="rgba(255,255,255,0.08)" />
-      <rect x="16" y="50" width="44" height="3" rx="1.5" fill="rgba(255,255,255,0.06)" />
+      <rect x="16" y="45" width="50" height="3" rx="1.5" fill="rgba(23,22,27,0.08)" />
+      <rect x="16" y="50" width="44" height="3" rx="1.5" fill="rgba(23,22,27,0.06)" />
       <rect x="16" y="57" width="22" height="8" rx="4" fill="rgba(55,138,221,0.5)" />
       {/* Image placeholder right */}
       <rect x="76" y="28" width="30" height="38" rx="4" fill="rgba(55,138,221,0.1)" stroke="rgba(55,138,221,0.2)" strokeWidth="1" />
@@ -66,23 +66,23 @@ function IlloApp() {
       <rect x="22" y="5" width="30" height="55" rx="6" fill="rgba(245,130,31,0.08)" stroke="rgba(245,130,31,0.25)" strokeWidth="1.2" />
       <rect x="24" y="12" width="26" height="41" rx="3" fill="rgba(245,130,31,0.1)" />
       {/* Screen content */}
-      <rect x="27" y="16" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.2)" />
+      <rect x="27" y="16" width="20" height="3" rx="1.5" fill="rgba(23,22,27,0.2)" />
       <rect x="27" y="22" width="20" height="10" rx="2" fill="rgba(245,130,31,0.25)" />
-      <rect x="27" y="35" width="9" height="9" rx="2" fill="rgba(255,255,255,0.08)" />
-      <rect x="38" y="35" width="9" height="9" rx="2" fill="rgba(255,255,255,0.08)" />
+      <rect x="27" y="35" width="9" height="9" rx="2" fill="rgba(23,22,27,0.08)" />
+      <rect x="38" y="35" width="9" height="9" rx="2" fill="rgba(23,22,27,0.08)" />
       <rect x="27" y="47" width="20" height="3" rx="1.5" fill="rgba(245,130,31,0.4)" />
       {/* Home indicator */}
-      <rect x="32" y="56" width="10" height="2" rx="1" fill="rgba(255,255,255,0.2)" />
+      <rect x="32" y="56" width="10" height="2" rx="1" fill="rgba(23,22,27,0.2)" />
 
       {/* Phone 2 */}
       <rect x="68" y="12" width="30" height="55" rx="6" fill="rgba(0,178,170,0.08)" stroke="rgba(0,178,170,0.25)" strokeWidth="1.2" />
       <rect x="70" y="19" width="26" height="41" rx="3" fill="rgba(0,178,170,0.1)" />
       <rect x="73" y="23" width="20" height="4" rx="2" fill="rgba(0,178,170,0.4)" />
       <rect x="73" y="30" width="20" height="12" rx="2" fill="rgba(0,178,170,0.18)" />
-      <rect x="73" y="45" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.08)" />
-      <rect x="73" y="50" width="14" height="3" rx="1.5" fill="rgba(255,255,255,0.06)" />
+      <rect x="73" y="45" width="20" height="3" rx="1.5" fill="rgba(23,22,27,0.08)" />
+      <rect x="73" y="50" width="14" height="3" rx="1.5" fill="rgba(23,22,27,0.06)" />
       <rect x="73" y="56" width="20" height="5" rx="2.5" fill="rgba(0,178,170,0.4)" />
-      <rect x="78" y="63" width="10" height="2" rx="1" fill="rgba(255,255,255,0.2)" />
+      <rect x="78" y="63" width="10" height="2" rx="1" fill="rgba(23,22,27,0.2)" />
 
       {/* PWA badge */}
       <rect x="47" y="28" width="20" height="10" rx="3" fill="rgba(55,138,221,0.2)" stroke="rgba(55,138,221,0.4)" strokeWidth="1" />
@@ -110,13 +110,13 @@ function IlloIdentite() {
       <rect x="62" y="10" width="50" height="8" rx="2" fill="rgba(127,119,221,0.12)" />
       <rect x="62" y="10" width="30" height="8" rx="2" fill="rgba(127,119,221,0.3)" />
       <text x="63" y="16.5" fill="rgba(127,119,221,0.9)" fontSize="6" fontWeight="900" fontFamily="Montserrat, sans-serif">Aa</text>
-      <rect x="62" y="22" width="50" height="5" rx="1.5" fill="rgba(255,255,255,0.07)" />
+      <rect x="62" y="22" width="50" height="5" rx="1.5" fill="rgba(23,22,27,0.07)" />
       <rect x="62" y="22" width="20" height="5" rx="1.5" fill="rgba(127,119,221,0.2)" />
-      <rect x="62" y="30" width="50" height="4" rx="1.5" fill="rgba(255,255,255,0.05)" />
-      <rect x="62" y="37" width="50" height="3" rx="1.5" fill="rgba(255,255,255,0.04)" />
+      <rect x="62" y="30" width="50" height="4" rx="1.5" fill="rgba(23,22,27,0.05)" />
+      <rect x="62" y="37" width="50" height="3" rx="1.5" fill="rgba(23,22,27,0.04)" />
       {/* Grid / brand guide lines */}
       <rect x="8" y="58" width="104" height="16" rx="4" fill="rgba(127,119,221,0.06)" stroke="rgba(127,119,221,0.15)" strokeWidth="1" />
-      {['#00B2AA', '#F5821F', '#378ADD', '#7F77DD', '#FFFFFF', '#0A0A0F'].map((c, i) => (
+      {['#00B2AA', '#F5821F', '#378ADD', '#7F77DD', '#FFFFFF', '#FFFFFF'].map((c, i) => (
         <circle key={i} cx={18 + i * 18} cy="66" r="5" fill={c} opacity="0.75" />
       ))}
     </svg>
@@ -132,17 +132,17 @@ function IlloPrint() {
       <rect x="8" y="15" width="62" height="15" rx="4" fill="rgba(0,178,170,0.2)" />
       <rect x="10" y="17" width="62" height="11" fill="rgba(0,178,170,0.2)" />
       <circle cx="18" cy="23" r="5" fill="rgba(0,178,170,0.5)" />
-      <rect x="28" y="20" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.4)" />
-      <rect x="28" y="25" width="20" height="2" rx="1" fill="rgba(255,255,255,0.2)" />
-      <rect x="14" y="36" width="40" height="2.5" rx="1" fill="rgba(255,255,255,0.1)" />
-      <rect x="14" y="41" width="30" height="2" rx="1" fill="rgba(255,255,255,0.07)" />
-      <rect x="14" y="46" width="25" height="2" rx="1" fill="rgba(255,255,255,0.07)" />
+      <rect x="28" y="20" width="30" height="3" rx="1.5" fill="rgba(23,22,27,0.4)" />
+      <rect x="28" y="25" width="20" height="2" rx="1" fill="rgba(23,22,27,0.2)" />
+      <rect x="14" y="36" width="40" height="2.5" rx="1" fill="rgba(23,22,27,0.1)" />
+      <rect x="14" y="41" width="30" height="2" rx="1" fill="rgba(23,22,27,0.07)" />
+      <rect x="14" y="46" width="25" height="2" rx="1" fill="rgba(23,22,27,0.07)" />
       {/* Flyer */}
       <rect x="78" y="8" width="36" height="50" rx="4" fill="rgba(245,130,31,0.08)" stroke="rgba(245,130,31,0.2)" strokeWidth="1" />
       <rect x="80" y="10" width="32" height="16" rx="2" fill="rgba(245,130,31,0.2)" />
-      <rect x="81" y="30" width="28" height="3" rx="1.5" fill="rgba(255,255,255,0.12)" />
-      <rect x="81" y="36" width="20" height="2.5" rx="1" fill="rgba(255,255,255,0.08)" />
-      <rect x="81" y="41" width="24" height="2.5" rx="1" fill="rgba(255,255,255,0.06)" />
+      <rect x="81" y="30" width="28" height="3" rx="1.5" fill="rgba(23,22,27,0.12)" />
+      <rect x="81" y="36" width="20" height="2.5" rx="1" fill="rgba(23,22,27,0.08)" />
+      <rect x="81" y="41" width="24" height="2.5" rx="1" fill="rgba(23,22,27,0.06)" />
       <rect x="81" y="48" width="28" height="7" rx="3" fill="rgba(245,130,31,0.35)" />
       {/* Print marks */}
       <path d="M8 68 L14 68 M8 68 L8 74" stroke="rgba(0,178,170,0.4)" strokeWidth="1" />
@@ -165,10 +165,10 @@ function IlloPackaging() {
       {/* Logo on top */}
       <text x="60" y="24" textAnchor="middle" fill="rgba(245,130,31,0.9)" fontSize="7" fontWeight="900" fontFamily="Montserrat, sans-serif">G&M</text>
       {/* Label on front right */}
-      <rect x="64" y="38" width="24" height="14" rx="2" fill="rgba(255,255,255,0.06)" stroke="rgba(245,130,31,0.2)" strokeWidth="0.8" />
+      <rect x="64" y="38" width="24" height="14" rx="2" fill="rgba(23,22,27,0.06)" stroke="rgba(245,130,31,0.2)" strokeWidth="0.8" />
       <rect x="66" y="40" width="14" height="3" rx="1" fill="rgba(245,130,31,0.3)" />
-      <rect x="66" y="45" width="18" height="2" rx="1" fill="rgba(255,255,255,0.1)" />
-      <rect x="66" y="49" width="12" height="1.5" rx="0.75" fill="rgba(255,255,255,0.06)" />
+      <rect x="66" y="45" width="18" height="2" rx="1" fill="rgba(23,22,27,0.1)" />
+      <rect x="66" y="49" width="12" height="1.5" rx="0.75" fill="rgba(23,22,27,0.06)" />
     </svg>
   );
 }
@@ -216,7 +216,7 @@ function IlloPhoto() {
       {/* Flash */}
       <circle cx="85" cy="27" r="3" fill="rgba(255,255,200,0.3)" stroke="rgba(127,119,221,0.3)" strokeWidth="0.8" />
       {/* Lens shine */}
-      <circle cx="50" cy="40" r="3" fill="rgba(255,255,255,0.15)" />
+      <circle cx="50" cy="40" r="3" fill="rgba(23,22,27,0.15)" />
       {/* Shutter button */}
       <circle cx="84" cy="22" r="4" fill="rgba(127,119,221,0.4)" />
       {/* Before/after split */}
@@ -294,7 +294,7 @@ const cardVariant = {
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #050509 0%, #07080F 40%, #0A0610 100%)' }}>
+    <section id="services" className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F6F7F9 40%, #FFFFFF 100%)' }}>
       {/* Atmospheric lighting */}
       <div className="pointer-events-none absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-brand-orange/5 blur-[130px]" />
       <motion.div
@@ -303,7 +303,7 @@ export default function Services() {
         transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
       />
       {/* Diagonal texture lines */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.018]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,1) 0px, rgba(255,255,255,1) 1px, transparent 0px, transparent 50%)', backgroundSize: '30px 30px' }} />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.018]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, rgba(23,22,27,1) 0px, rgba(23,22,27,1) 1px, transparent 0px, transparent 50%)', backgroundSize: '30px 30px' }} />
 
       <div className="container mx-auto px-4">
         {/* Header */}
@@ -314,15 +314,15 @@ export default function Services() {
             viewport={{ once: true }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">Ce qu'on fait</p>
-            <h2 className="font-syne text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[0.95] tracking-tight">
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">Ce qu'on fait</p>
+            <h2 className="font-syne text-4xl md:text-5xl lg:text-6xl font-black text-[#17161B] leading-[0.95] tracking-tight">
               Nos<br />
-              <span className="text-brand-orange">expertises</span>.
+              <span className="text-[#A9540A]">expertises</span>.
             </h2>
           </motion.div>
 
           <motion.p
-            className="text-[#A0A0A0] text-base max-w-sm leading-relaxed md:text-right"
+            className="text-[#55545C] text-base max-w-sm leading-relaxed md:text-right"
             initial={{ opacity: 0, x: 32 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -344,7 +344,7 @@ export default function Services() {
             <motion.div key={s.title} variants={cardVariant} className={s.span}>
               <TiltCard className="h-full">
                 <div
-                  className="relative h-full bg-white/[0.04] border border-white/[0.08] rounded-2xl overflow-hidden cursor-default group flex flex-col"
+                  className="relative h-full bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl overflow-hidden cursor-default group flex flex-col"
                   style={{ borderLeftColor: s.color, borderLeftWidth: 3 }}
                 >
                   {/* ── Illustration zone ── */}
@@ -385,9 +385,9 @@ export default function Services() {
                       >
                         <s.icon size={17} style={{ color: s.color }} />
                       </motion.div>
-                      <h3 className="font-syne text-base font-bold text-white leading-tight">{s.title}</h3>
+                      <h3 className="font-syne text-base font-bold text-[#17161B] leading-tight">{s.title}</h3>
                     </div>
-                    <p className="text-[#A0A0A0] text-sm leading-relaxed flex-1">{s.desc}</p>
+                    <p className="text-[#55545C] text-sm leading-relaxed flex-1">{s.desc}</p>
 
                     {/* Bottom accent line */}
                     <motion.div

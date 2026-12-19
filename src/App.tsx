@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import SiteLayout from '@/components/SiteLayout';
 
@@ -46,6 +46,15 @@ const MarketingRoutine = lazy(() => import('./pages/admin/marketing/MarketingRou
 
 const queryClient = new QueryClient();
 
+/* ── Le site public est clair ; l'admin reste sombre ───────────── */
+function ThemeAdmin() {
+  const admin = useLocation().pathname.startsWith('/admin');
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-admin', admin);
+  }, [admin]);
+  return null;
+}
+
 /* ── Loading fallback ──────────────────────────────────────────── */
 function PageLoader() {
   return (
@@ -86,6 +95,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ThemeAdmin />
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* ═══ Public site with shared layout ═══ */}

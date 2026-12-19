@@ -23,8 +23,8 @@ export default function ServiceDetail() {
   if (!service) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <h1 className="font-syne text-3xl font-black text-white mb-4">Service introuvable</h1>
-        <Link to="/services" className="text-brand-teal hover:underline">Voir tous nos services</Link>
+        <h1 className="font-syne text-3xl font-black text-[#17161B] mb-4">Service introuvable</h1>
+        <Link to="/services" className="text-[#007A75] hover:underline">Voir tous nos services</Link>
       </div>
     );
   }
@@ -36,12 +36,12 @@ export default function ServiceDetail() {
       <Head title={service.seoTitle} description={service.seoDescription} />
 
       {/* Hero */}
-      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(135deg, #050509 0%, #07080F 40%, #0A0610 100%)' }}>
+      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F6F7F9 40%, #FFFFFF 100%)' }}>
         <div className="pointer-events-none absolute top-0 right-0 w-[400px] h-[400px] rounded-full blur-[120px]" style={{ background: service.color + '08' }} />
 
         <div className="container mx-auto px-4">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
-            <Link to="/services" className="inline-flex items-center gap-2 text-white/60 text-sm hover:text-brand-teal transition-colors mb-8">
+            <Link to="/services" className="inline-flex items-center gap-2 text-[#55545C] text-sm hover:text-[#007A75] transition-colors mb-8">
               <ArrowLeft size={14} /> Tous les services
             </Link>
           </motion.div>
@@ -59,7 +59,7 @@ export default function ServiceDetail() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="font-syne text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[0.95] tracking-tight mb-6"
+              className="font-syne text-4xl sm:text-5xl md:text-6xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6"
             >
               {service.title}
             </motion.h1>
@@ -67,7 +67,7 @@ export default function ServiceDetail() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-[#A0A0A0] text-lg leading-relaxed max-w-2xl"
+              className="text-[#55545C] text-lg leading-relaxed max-w-2xl"
             >
               {service.longDescription}
             </motion.p>
@@ -76,36 +76,36 @@ export default function ServiceDetail() {
       </section>
 
       {/* Problem / Solution */}
-      <section className="relative py-20 overflow-hidden" style={{ background: '#050509' }}>
+      <section className="relative py-20 overflow-hidden" style={{ background: '#FFFFFF' }}>
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={viewportOnce}
-              className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-8"
+              className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-8"
               style={{ borderLeftColor: '#EF4444', borderLeftWidth: 4 }}
             >
-              <h3 className="font-syne text-lg font-bold text-white mb-3">Le problème</h3>
-              <p className="text-[#A0A0A0] text-sm leading-relaxed">{service.problem}</p>
+              <h3 className="font-syne text-lg font-bold text-[#17161B] mb-3">Le problème</h3>
+              <p className="text-[#55545C] text-sm leading-relaxed">{service.problem}</p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={viewportOnce}
-              className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-8"
+              className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-8"
               style={{ borderLeftColor: service.color, borderLeftWidth: 4 }}
             >
-              <h3 className="font-syne text-lg font-bold text-white mb-3">Notre solution</h3>
-              <p className="text-[#A0A0A0] text-sm leading-relaxed">{service.solution}</p>
+              <h3 className="font-syne text-lg font-bold text-[#17161B] mb-3">Notre solution</h3>
+              <p className="text-[#55545C] text-sm leading-relaxed">{service.solution}</p>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Deliverables */}
-      <section className="relative py-20 overflow-hidden" style={{ background: 'linear-gradient(180deg, #050509 0%, #0A0C15 100%)' }}>
+      <section className="relative py-20 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)' }}>
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-16 items-start">
             <div>
@@ -120,7 +120,7 @@ export default function ServiceDetail() {
                 {service.deliverables.map((d) => (
                   <motion.li key={d} variants={staggerItem} className="flex items-start gap-3">
                     <CheckCircle size={18} className="mt-0.5 shrink-0" style={{ color: service.color }} />
-                    <span className="text-[#A0A0A0] text-sm">{d}</span>
+                    <span className="text-[#55545C] text-sm">{d}</span>
                   </motion.li>
                 ))}
               </motion.ul>
@@ -137,8 +137,8 @@ export default function ServiceDetail() {
               >
                 {service.benefits.map((b) => (
                   <motion.li key={b} variants={staggerItem} className="flex items-start gap-3">
-                    <CheckCircle size={18} className="mt-0.5 shrink-0 text-brand-teal" />
-                    <span className="text-[#A0A0A0] text-sm">{b}</span>
+                    <CheckCircle size={18} className="mt-0.5 shrink-0 text-[#007A75]" />
+                    <span className="text-[#55545C] text-sm">{b}</span>
                   </motion.li>
                 ))}
               </motion.ul>
@@ -148,7 +148,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* FAQ */}
-      <section className="relative py-20 overflow-hidden" style={{ background: '#0A0C15' }}>
+      <section className="relative py-20 overflow-hidden" style={{ background: '#F6F7F9' }}>
         <div className="container mx-auto px-4">
           <SectionHeading eyebrow="FAQ" title="Questions " highlight="fréquentes" />
 
@@ -160,13 +160,13 @@ export default function ServiceDetail() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={viewportOnce}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6"
+                className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-6"
               >
                 <div className="flex items-start gap-3">
-                  <HelpCircle size={18} className="text-brand-teal mt-0.5 shrink-0" />
+                  <HelpCircle size={18} className="text-[#007A75] mt-0.5 shrink-0" />
                   <div>
-                    <h3 className="font-syne text-sm font-bold text-white mb-2">{faq.q}</h3>
-                    <p className="text-[#A0A0A0] text-sm leading-relaxed">{faq.a}</p>
+                    <h3 className="font-syne text-sm font-bold text-[#17161B] mb-2">{faq.q}</h3>
+                    <p className="text-[#55545C] text-sm leading-relaxed">{faq.a}</p>
                   </div>
                 </div>
               </motion.div>

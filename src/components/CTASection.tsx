@@ -27,7 +27,7 @@ export default function CTASection({
       className={`relative py-24 md:py-32 overflow-hidden ${className}`}
       style={{
         background:
-          'linear-gradient(135deg, #050810 0%, #0A1018 40%, #060912 100%)',
+          'linear-gradient(135deg, #F6F7F9 0%, #F6F7F9 40%, #F6F7F9 100%)',
       }}
     >
       {/* Atmospheric glow */}
@@ -42,11 +42,11 @@ export default function CTASection({
           viewport={viewportOnce}
           className="text-center max-w-2xl mx-auto"
         >
-          <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white leading-[0.95] tracking-tight mb-6">
+          <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6">
             {headline}
           </h2>
           {description && (
-            <p className="text-[#A0A0A0] text-lg leading-relaxed mb-10">
+            <p className="text-[#55545C] text-lg leading-relaxed mb-10">
               {description}
             </p>
           )}
@@ -71,11 +71,11 @@ export default function CTASection({
             {secondaryLabel && (
               <motion.a
                 href={secondaryHref}
-                className="inline-flex items-center justify-center bg-white/5 border border-white/15 text-white font-semibold py-4 px-8 rounded-full text-sm"
+                className="inline-flex items-center justify-center bg-[#17161B]/5 border border-[#17161B]/15 text-[#17161B] font-semibold py-4 px-8 rounded-full text-sm"
                 whileHover={{
                   scale: 1.04,
-                  backgroundColor: 'rgba(255,255,255,0.1)',
-                  borderColor: 'rgba(255,255,255,0.3)',
+                  backgroundColor: 'rgba(23,22,27,0.1)',
+                  borderColor: 'rgba(23,22,27,0.3)',
                 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}

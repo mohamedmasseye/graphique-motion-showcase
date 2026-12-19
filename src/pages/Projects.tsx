@@ -46,13 +46,13 @@ function ProjectSkeleton({ count = 6 }: { count?: number }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="rounded-2xl bg-white/[0.03] border border-white/[0.06] overflow-hidden">
-          <div className="aspect-video bg-white/[0.05] animate-pulse" />
+        <div key={i} className="rounded-2xl bg-[#17161B]/[0.03] border border-[#17161B]/[0.06] overflow-hidden">
+          <div className="aspect-video bg-[#17161B]/[0.05] animate-pulse" />
           <div className="p-5 space-y-3">
-            <div className="h-3 bg-white/[0.06] rounded-full w-1/3" />
-            <div className="h-5 bg-white/[0.06] rounded-full w-3/4" />
-            <div className="h-3 bg-white/[0.06] rounded-full w-full" />
-            <div className="h-3 bg-white/[0.06] rounded-full w-2/3" />
+            <div className="h-3 bg-[#17161B]/[0.06] rounded-full w-1/3" />
+            <div className="h-5 bg-[#17161B]/[0.06] rounded-full w-3/4" />
+            <div className="h-3 bg-[#17161B]/[0.06] rounded-full w-full" />
+            <div className="h-3 bg-[#17161B]/[0.06] rounded-full w-2/3" />
           </div>
         </div>
       ))}
@@ -87,16 +87,16 @@ export default function Projects() {
       />
 
       {/* Hero */}
-      <section className="relative pt-16 pb-20 overflow-hidden" style={{ background: 'linear-gradient(180deg, #000000 0%, #05060F 100%)' }}>
+      <section className="relative pt-16 pb-20 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)' }}>
         <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full bg-brand-blue/4 blur-[120px]" />
 
         <div className="container mx-auto px-4">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="max-w-3xl">
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">Réalisations</p>
-            <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[0.95] tracking-tight mb-6">
-              Nos <span className="text-brand-teal">projets</span>
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">Réalisations</p>
+            <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6">
+              Nos <span className="text-[#007A75]">projets</span>
             </h1>
-            <p className="text-[#A0A0A0] text-lg leading-relaxed max-w-xl">
+            <p className="text-[#55545C] text-lg leading-relaxed max-w-xl">
               Une sélection de marques, produits digitaux et expériences conçus et réalisés par Graphique & Motion.
             </p>
           </motion.div>
@@ -104,7 +104,7 @@ export default function Projects() {
       </section>
 
       {/* Filters + Grid */}
-      <section className="relative pb-24 overflow-hidden" style={{ background: '#05060F' }}>
+      <section className="relative pb-24 overflow-hidden" style={{ background: '#F6F7F9' }}>
         <div className="container mx-auto px-4">
           {/* Filters — horizontally scrollable on mobile */}
           <motion.div
@@ -119,8 +119,8 @@ export default function Projects() {
                 onClick={() => setActive(f.id)}
                 className={`relative shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
                   active === f.id
-                    ? 'text-white border-brand-teal bg-brand-teal/10'
-                    : 'bg-white/[0.04] text-[#A0A0A0] border-white/10 hover:text-white hover:border-white/20'
+                    ? 'text-[#17161B] border-brand-teal bg-brand-teal/10'
+                    : 'bg-[#17161B]/[0.04] text-[#55545C] border-[#17161B]/10 hover:text-[#17161B] hover:border-[#17161B]/20'
                 }`}
               >
                 {active === f.id && (
@@ -132,7 +132,7 @@ export default function Projects() {
                 )}
                 <span className="relative z-10">{f.name}</span>
                 {f.id !== 'all' && (
-                  <span className="relative z-10 ml-1.5 text-white/55 text-xs">
+                  <span className="relative z-10 ml-1.5 text-[#55545C] text-xs">
                     {projects.filter((p) => matchesFilter(p, f.id)).length}
                   </span>
                 )}
@@ -145,8 +145,8 @@ export default function Projects() {
             <ProjectSkeleton />
           ) : filtered.length === 0 ? (
             <div className="text-center py-24">
-              <p className="text-white/55 text-lg font-semibold mb-2">Aucun projet dans cette catégorie.</p>
-              <button onClick={() => setActive('all')} className="text-brand-teal text-sm hover:underline">
+              <p className="text-[#55545C] text-lg font-semibold mb-2">Aucun projet dans cette catégorie.</p>
+              <button onClick={() => setActive('all')} className="text-[#007A75] text-sm hover:underline">
                 Voir tous les projets
               </button>
             </div>

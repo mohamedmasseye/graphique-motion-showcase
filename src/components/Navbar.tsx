@@ -5,7 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS, getWhatsAppUrl } from '@/data/content';
 import ConcoursRibbon, { useRibbonVisible } from '@/components/concours/ConcoursRibbon';
 
-const Logo = '/lovable-uploads/71d36db5-bb9d-4336-8965-1ace529d6ed6-v2.png';
+const Logo = '/concours/logo-gm.jpg';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,8 +40,8 @@ export default function Navbar() {
         <div
           className={`mx-3 sm:mx-4 mt-3 transition-all duration-500 ${
             scrolled
-              ? 'bg-[#0A0A0F]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] rounded-2xl'
-              : 'bg-[#0A0A0F]/50 backdrop-blur-md border border-white/5 rounded-2xl'
+              ? 'bg-white/90 backdrop-blur-xl border border-[#17161B]/10 shadow-[0_8px_32px_rgba(23,22,27,0.12)] rounded-2xl'
+              : 'bg-white/80 backdrop-blur-md border border-[#17161B]/5 rounded-2xl'
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
@@ -50,7 +50,7 @@ export default function Navbar() {
               <motion.img
                 src={Logo}
                 alt="Graphique & Motion" width={80} height={80}
-                className="h-20 w-auto object-contain"
+                className="mix-blend-multiply scale-[1.3] origin-left mr-5 h-20 w-auto object-contain"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               />
@@ -62,10 +62,10 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`relative font-syne text-sm font-semibold px-4 py-2 rounded-xl transition-colors duration-200 group ${
+                  className={`relative whitespace-nowrap font-syne text-sm font-semibold px-3 xl:px-4 py-2 rounded-xl transition-colors duration-200 group ${
                     isActive(link.href)
-                      ? 'text-white'
-                      : 'text-white/55 hover:text-white'
+                      ? 'text-[#17161B]'
+                      : 'text-[#55545C] hover:text-[#17161B]'
                   }`}
                 >
                   {link.name}
@@ -81,8 +81,8 @@ export default function Navbar() {
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center gap-3">
-              <div className="h-4 w-px bg-white/15" />
+            <div className="whitespace-nowrap hidden lg:flex items-center gap-3">
+              <div className="h-4 w-px bg-[#17161B]/15" />
               <motion.a
                 href={getWhatsAppUrl()}
                 target="_blank"
@@ -104,7 +104,7 @@ export default function Navbar() {
             {/* Mobile burger */}
             <motion.button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/8 border border-white/10 text-white"
+              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-[#17161B]/8 border border-[#17161B]/10 text-[#17161B]"
               whileTap={{ scale: 0.93 }}
               aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             >
@@ -144,7 +144,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-3 sm:mx-4 mt-1 overflow-hidden rounded-2xl bg-[#0D0D14]/95 backdrop-blur-xl border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+              className="mx-3 sm:mx-4 mt-1 overflow-hidden rounded-2xl bg-white/95 backdrop-blur-xl border border-[#17161B]/10 shadow-[0_16px_40px_rgba(23,22,27,0.15)]"
             >
               <div className="p-4 flex flex-col gap-1">
                 {NAV_LINKS.map((link, i) => (
@@ -158,8 +158,8 @@ export default function Navbar() {
                       to={link.href}
                       className={`font-syne text-base font-semibold px-4 py-3 rounded-xl flex items-center transition-colors duration-150 ${
                         isActive(link.href)
-                          ? 'text-white bg-white/6'
-                          : 'text-white/65 hover:text-white hover:bg-white/5'
+                          ? 'text-[#17161B] bg-[#17161B]/6'
+                          : 'text-[#33323A] hover:text-[#17161B] hover:bg-[#17161B]/5'
                       }`}
                     >
                       {link.name}
@@ -168,12 +168,12 @@ export default function Navbar() {
                 ))}
 
                 {/* Mobile CTA */}
-                <div className="mt-2 pt-3 border-t border-white/8">
+                <div className="mt-2 pt-3 border-t border-[#17161B]/8">
                   <motion.a
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-syne font-bold text-sm bg-brand-teal text-[#0A0A0F] py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 w-full"
+                    className="whitespace-nowrap font-syne font-bold text-sm bg-brand-teal text-[#0A0A0F] py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 w-full"
                     whileTap={{ scale: 0.97 }}
                   >
                     Démarrer un projet

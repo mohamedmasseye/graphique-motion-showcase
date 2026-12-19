@@ -49,19 +49,19 @@ export default function PaymentReturn() {
 
   const config = {
     loading: {
-      icon: <Loader2 size={40} className="text-brand-teal animate-spin" />,
+      icon: <Loader2 size={40} className="text-[#007A75] animate-spin" />,
       bg: 'bg-brand-teal/15',
       title: 'Traitement du paiement…',
       message: 'Quelques secondes…',
     },
     success: {
-      icon: <CheckCircle size={40} className="text-brand-teal" />,
+      icon: <CheckCircle size={40} className="text-[#007A75]" />,
       bg: 'bg-brand-teal/15',
       title: 'Paiement réussi !',
       message: 'Votre commande est confirmée. Nous vous contacterons pour la livraison.',
     },
     pending: {
-      icon: <Loader2 size={40} className="text-brand-teal" />,
+      icon: <Loader2 size={40} className="text-[#007A75]" />,
       bg: 'bg-brand-teal/15',
       title: 'Paiement en cours de vérification',
       message: 'Nous vérifions votre paiement auprès de Wave. Votre commande sera confirmée dès réception ; vous pouvez nous contacter avec votre numéro de commande.',
@@ -75,14 +75,14 @@ export default function PaymentReturn() {
   }[status];
 
   return (
-    <div className="min-h-screen bg-[#08080C] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-4">
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,178,170,0.04)_0%,transparent_70%)]" />
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="relative w-full max-w-md bg-[#0E0E14] border border-white/10 rounded-3xl p-10 text-center"
-        style={{ boxShadow: '0 40px 80px rgba(0,0,0,0.6)' }}
+        className="relative w-full max-w-md bg-[#FFFFFF] border border-[#17161B]/10 rounded-3xl p-10 text-center"
+        style={{ boxShadow: '0 40px 80px rgba(23,22,27,0.15)' }}
       >
         <motion.div
           initial={{ scale: 0 }}
@@ -93,20 +93,20 @@ export default function PaymentReturn() {
           {config.icon}
         </motion.div>
 
-        <h1 className="text-white font-black text-2xl mb-2">{config.title}</h1>
+        <h1 className="text-[#17161B] font-black text-2xl mb-2">{config.title}</h1>
 
         {orderNumber && (
-          <div className="inline-block bg-white/[0.06] border border-white/10 rounded-xl px-5 py-2 my-3">
-            <span className="text-brand-teal font-mono font-bold tracking-wider">{orderNumber}</span>
+          <div className="inline-block bg-[#17161B]/[0.06] border border-[#17161B]/10 rounded-xl px-5 py-2 my-3">
+            <span className="text-[#007A75] font-mono font-bold tracking-wider">{orderNumber}</span>
           </div>
         )}
 
-        <p className="text-white/60 text-sm max-w-xs mx-auto mb-4">{config.message}</p>
+        <p className="text-[#55545C] text-sm max-w-xs mx-auto mb-4">{config.message}</p>
 
         {transactionId && status === 'success' && (
-          <div className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 mb-6 inline-block">
-            <p className="text-white/55 text-[10px] font-semibold uppercase tracking-widest mb-1">Transaction Wave</p>
-            <span className="text-white/70 font-mono text-sm select-all">{transactionId}</span>
+          <div className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-xl px-4 py-3 mb-6 inline-block">
+            <p className="text-[#55545C] text-[10px] font-semibold uppercase tracking-widest mb-1">Transaction Wave</p>
+            <span className="text-[#33323A] font-mono text-sm select-all">{transactionId}</span>
           </div>
         )}
 
@@ -118,7 +118,7 @@ export default function PaymentReturn() {
             >
               <ShoppingBag size={16} /> Continuer vos achats
             </Link>
-            <Link to="/" className="text-white/60 text-sm hover:text-white/60 transition-colors py-2">
+            <Link to="/" className="text-[#55545C] text-sm hover:text-[#55545C] transition-colors py-2">
               Retour à l'accueil
             </Link>
           </div>

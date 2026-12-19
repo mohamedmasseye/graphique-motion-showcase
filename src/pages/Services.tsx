@@ -20,7 +20,7 @@ export default function Services() {
       />
 
       {/* Hero */}
-      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(135deg, #050509 0%, #07080F 40%, #0A0610 100%)' }}>
+      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F6F7F9 40%, #FFFFFF 100%)' }}>
         <div className="pointer-events-none absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-brand-orange/5 blur-[130px]" />
         <div className="pointer-events-none absolute -bottom-40 -left-20 w-[500px] h-[500px] rounded-full bg-brand-teal/5 blur-[110px]" />
 
@@ -35,7 +35,7 @@ export default function Services() {
       </section>
 
       {/* Services grid */}
-      <section className="relative pb-24 overflow-hidden" style={{ background: '#050509' }}>
+      <section className="relative pb-24 overflow-hidden" style={{ background: '#FFFFFF' }}>
         <div className="container mx-auto px-4">
           <motion.div
             className="grid grid-cols-1 md:grid-cols-2 gap-6"
@@ -50,7 +50,7 @@ export default function Services() {
                 <motion.div key={service.slug} variants={staggerItem}>
                   <Link
                     to={`/services/${service.slug}`}
-                    className="group relative block bg-white/[0.04] border border-white/[0.08] rounded-2xl p-8 sm:p-10 hover:bg-white/[0.06] hover:border-white/15 transition-all duration-300 h-full"
+                    className="group relative block bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-8 sm:p-10 hover:bg-[#17161B]/[0.06] hover:border-[#17161B]/15 transition-all duration-300 h-full"
                     style={{ borderLeftColor: service.color, borderLeftWidth: 4 }}
                   >
                     <div className="flex items-start gap-5">
@@ -61,10 +61,10 @@ export default function Services() {
                         <Icon size={24} style={{ color: service.color }} />
                       </div>
                       <div>
-                        <h3 className="font-syne text-xl font-bold text-white mb-2 group-hover:text-brand-teal transition-colors">
+                        <h3 className="font-syne text-xl font-bold text-[#17161B] mb-2 group-hover:text-[#007A75] transition-colors">
                           {service.title}
                         </h3>
-                        <p className="text-[#A0A0A0] text-sm leading-relaxed mb-4">
+                        <p className="text-[#55545C] text-sm leading-relaxed mb-4">
                           {service.description}
                         </p>
                         <span

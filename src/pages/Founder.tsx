@@ -70,11 +70,11 @@ export default function Founder() {
       />
 
       {/* Hero */}
-      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(160deg, #070D1A 0%, #0A0C15 50%, #080A12 100%)' }}>
+      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(160deg, #F6F7F9 0%, #F6F7F9 50%, #F6F7F9 100%)' }}>
         <div className="pointer-events-none absolute -top-40 left-1/3 w-[500px] h-[500px] rounded-full bg-brand-teal/5 blur-[120px]" />
 
         <div className="container mx-auto px-4">
-          <Link to="/a-propos" className="inline-flex items-center gap-2 text-white/60 text-sm hover:text-brand-teal transition-colors mb-12">
+          <Link to="/a-propos" className="inline-flex items-center gap-2 text-[#55545C] text-sm hover:text-[#007A75] transition-colors mb-12">
             <ArrowLeft size={14} /> Retour à À propos
           </Link>
 
@@ -87,7 +87,7 @@ export default function Founder() {
             >
               <div className="relative">
                 <div className="absolute inset-0 bg-brand-teal/10 blur-[80px] rounded-full scale-[1.4]" />
-                <div className="relative w-[300px] h-[380px] sm:w-[360px] sm:h-[460px] rounded-3xl overflow-hidden border-2 border-white/10" style={{ boxShadow: '0 30px 60px rgba(0,0,0,0.5)' }}>
+                <div className="relative w-[300px] h-[380px] sm:w-[360px] sm:h-[460px] rounded-3xl overflow-hidden border-2 border-[#17161B]/10" style={{ boxShadow: '0 30px 60px rgba(23,22,27,0.12)' }}>
                   <img src={founderPhoto} alt={founderName} className="w-full h-full object-cover" />
                 </div>
               </div>
@@ -98,14 +98,14 @@ export default function Founder() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
             >
-              <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">Fondateur</p>
-              <h1 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white leading-[0.95] tracking-tight mb-4">
+              <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">Fondateur</p>
+              <h1 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-4">
                 {founderName}
               </h1>
-              <p className="text-[#A0A0A0] text-lg leading-relaxed mb-6 max-w-lg">
+              <p className="text-[#55545C] text-lg leading-relaxed mb-6 max-w-lg">
                 {founderTagline}
               </p>
-              <p className="text-[#A0A0A0] text-base leading-relaxed mb-8 max-w-lg whitespace-pre-line">
+              <p className="text-[#55545C] text-base leading-relaxed mb-8 max-w-lg whitespace-pre-line">
                 {founderBio}
               </p>
 
@@ -123,7 +123,7 @@ export default function Founder() {
                   </a>
                 )}
                 <a href={getWhatsAppUrl()}
-                  className="inline-flex items-center gap-2 bg-white/5 border border-white/15 text-white font-semibold py-3 px-6 rounded-full text-sm hover:bg-white/10 transition-all">
+                  className="inline-flex items-center gap-2 bg-[#17161B]/5 border border-[#17161B]/15 text-[#17161B] font-semibold py-3 px-6 rounded-full text-sm hover:bg-[#17161B]/10 transition-all">
                   <Mail size={14} /> Contact
                 </a>
               </div>
@@ -133,18 +133,18 @@ export default function Founder() {
       </section>
 
       {/* Timeline */}
-      <section className="relative py-24 overflow-hidden" style={{ background: '#050509' }}>
+      <section className="relative py-24 overflow-hidden" style={{ background: '#FFFFFF' }}>
         <div className="container mx-auto px-4">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mb-16">
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">Parcours</p>
-            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white leading-[0.95] tracking-tight">
-              Mon <span className="text-brand-teal">parcours</span>
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">Parcours</p>
+            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight">
+              Mon <span className="text-[#007A75]">parcours</span>
             </h2>
           </motion.div>
 
           <div className="relative max-w-2xl">
             {/* Vertical line */}
-            <div className="absolute left-[19px] top-0 bottom-0 w-px bg-white/10" />
+            <div className="absolute left-[19px] top-0 bottom-0 w-px bg-[#17161B]/10" />
 
             {TIMELINE.map((item, i) => (
               <motion.div
@@ -164,8 +164,8 @@ export default function Founder() {
                 </div>
 
                 <div>
-                  <h3 className="font-syne text-lg font-bold text-white mb-1">{item.title}</h3>
-                  <p className="text-[#A0A0A0] text-sm leading-relaxed">{item.desc}</p>
+                  <h3 className="font-syne text-lg font-bold text-[#17161B] mb-1">{item.title}</h3>
+                  <p className="text-[#55545C] text-sm leading-relaxed">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -174,16 +174,16 @@ export default function Founder() {
       </section>
 
       {/* Telecom & Systems — section dédiée */}
-      <section className="relative py-24 overflow-hidden" style={{ background: 'linear-gradient(160deg, #0A0810 0%, #0D0A18 50%, #080612 100%)' }}>
+      <section className="relative py-24 overflow-hidden" style={{ background: 'linear-gradient(160deg, #FFFFFF 0%, #F6F7F9 50%, #F6F7F9 100%)' }}>
         <div className="pointer-events-none absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-brand-orange/5 blur-[130px]" />
 
         <div className="container mx-auto px-4">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mb-12">
-            <p className="text-brand-orange text-sm font-semibold uppercase tracking-[0.2em] mb-4">Parcours Télécom</p>
-            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white leading-[0.95] tracking-tight mb-6">
-              Expertise <span className="text-brand-orange">Télécom & Billing</span>
+            <p className="text-[#A9540A] text-sm font-semibold uppercase tracking-[0.2em] mb-4">Parcours Télécom</p>
+            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6">
+              Expertise <span className="text-[#A9540A]">Télécom & Billing</span>
             </h2>
-            <p className="text-[#A0A0A0] text-base leading-relaxed max-w-2xl">
+            <p className="text-[#55545C] text-base leading-relaxed max-w-2xl">
               Mon parcours en ingénierie télécom m'a donné une compréhension profonde des systèmes complexes — de la facturation aux données, en passant par le support client et la gestion de services. Cette expertise me permet de comprendre non seulement la technologie, mais aussi les processus métier et les contraintes opérationnelles des entreprises.
             </p>
           </motion.div>
@@ -203,11 +203,11 @@ export default function Founder() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={viewportOnce}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 hover:bg-white/[0.06] transition-all duration-300"
+                className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-6 hover:bg-[#17161B]/[0.06] transition-all duration-300"
                 style={{ borderLeftColor: item.color, borderLeftWidth: 3 }}
               >
-                <h3 className="font-syne text-base font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-[#A0A0A0] text-sm leading-relaxed">{item.desc}</p>
+                <h3 className="font-syne text-base font-bold text-[#17161B] mb-2">{item.title}</h3>
+                <p className="text-[#55545C] text-sm leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -217,28 +217,28 @@ export default function Founder() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}
             transition={{ delay: 0.4 }}
-            className="mt-8 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 max-w-2xl"
+            className="mt-8 bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-6 max-w-2xl"
           >
-            <p className="text-[#A0A0A0] text-sm leading-relaxed">
-              <strong className="text-white">En résumé :</strong> Cette expérience dans les télécoms me permet de concevoir des solutions digitales qui ne sont pas seulement belles, mais qui comprennent la complexité des systèmes d'entreprise — de la base de données à l'interface utilisateur, en passant par les processus métier et les contraintes opérationnelles.
+            <p className="text-[#55545C] text-sm leading-relaxed">
+              <strong className="text-[#17161B]">En résumé :</strong> Cette expérience dans les télécoms me permet de concevoir des solutions digitales qui ne sont pas seulement belles, mais qui comprennent la complexité des systèmes d'entreprise — de la base de données à l'interface utilisateur, en passant par les processus métier et les contraintes opérationnelles.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Compétences techniques par catégorie */}
-      <section className="relative py-24 overflow-hidden" style={{ background: 'linear-gradient(180deg, #050509 0%, #0A0C15 100%)' }}>
+      <section className="relative py-24 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)' }}>
         <div className="container mx-auto px-4">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mb-12">
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">Compétences</p>
-            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white leading-[0.95] tracking-tight">
-              Technologies & <span className="text-brand-orange">expertise</span>
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">Compétences</p>
+            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight">
+              Technologies & <span className="text-[#A9540A]">expertise</span>
             </h2>
           </motion.div>
 
           {/* Télécom & Data */}
           <div className="mb-10">
-            <h3 className="font-syne text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <h3 className="font-syne text-lg font-bold text-[#17161B] mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-brand-orange" /> Télécom & Data
             </h3>
             <div className="flex flex-wrap gap-2.5">
@@ -260,7 +260,7 @@ export default function Founder() {
 
           {/* Digital & Développement */}
           <div className="mb-10">
-            <h3 className="font-syne text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <h3 className="font-syne text-lg font-bold text-[#17161B] mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-brand-blue" /> Développement & Digital
             </h3>
             <div className="flex flex-wrap gap-2.5">
@@ -282,7 +282,7 @@ export default function Founder() {
 
           {/* Design */}
           <div className="mb-10">
-            <h3 className="font-syne text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <h3 className="font-syne text-lg font-bold text-[#17161B] mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-brand-teal" /> Design & Créatif
             </h3>
             <div className="flex flex-wrap gap-2.5">
@@ -304,7 +304,7 @@ export default function Founder() {
 
           {/* IA */}
           <div>
-            <h3 className="font-syne text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <h3 className="font-syne text-lg font-bold text-[#17161B] mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-brand-purple" /> Intelligence Artificielle
             </h3>
             <div className="flex flex-wrap gap-2.5">

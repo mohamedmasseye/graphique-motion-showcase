@@ -21,14 +21,14 @@ function ProjectSkeleton() {
   return (
     <div className="min-h-[60vh]">
       <div className="container mx-auto px-4 pt-8">
-        <div className="h-4 bg-white/[0.06] rounded-full w-32 mb-8 animate-pulse" />
+        <div className="h-4 bg-[#17161B]/[0.06] rounded-full w-32 mb-8 animate-pulse" />
         <div className="max-w-4xl">
-          <div className="h-4 bg-white/[0.06] rounded-full w-24 mb-4 animate-pulse" />
-          <div className="h-12 bg-white/[0.06] rounded-full w-3/4 mb-6 animate-pulse" />
-          <div className="h-4 bg-white/[0.06] rounded-full w-full mb-2 animate-pulse" />
-          <div className="h-4 bg-white/[0.06] rounded-full w-2/3 animate-pulse" />
+          <div className="h-4 bg-[#17161B]/[0.06] rounded-full w-24 mb-4 animate-pulse" />
+          <div className="h-12 bg-[#17161B]/[0.06] rounded-full w-3/4 mb-6 animate-pulse" />
+          <div className="h-4 bg-[#17161B]/[0.06] rounded-full w-full mb-2 animate-pulse" />
+          <div className="h-4 bg-[#17161B]/[0.06] rounded-full w-2/3 animate-pulse" />
         </div>
-        <div className="mt-12 aspect-video bg-white/[0.04] rounded-2xl animate-pulse" />
+        <div className="mt-12 aspect-video bg-[#17161B]/[0.04] rounded-2xl animate-pulse" />
       </div>
     </div>
   );
@@ -39,11 +39,11 @@ function CaseStudySection({ label, title, content }: { label: string; title: str
   return (
     <motion.div variants={staggerItem} className="mb-12">
       <div className="flex items-center gap-3 mb-4">
-        <span className="text-brand-teal text-xs font-bold uppercase tracking-[0.15em]">{label}</span>
-        <div className="flex-1 h-px bg-white/10" />
+        <span className="text-[#007A75] text-xs font-bold uppercase tracking-[0.15em]">{label}</span>
+        <div className="flex-1 h-px bg-[#17161B]/10" />
       </div>
-      <h3 className="font-syne text-xl sm:text-2xl font-bold text-white mb-4">{title}</h3>
-      <p className="text-[#A0A0A0] text-sm leading-relaxed max-w-3xl whitespace-pre-line">{content}</p>
+      <h3 className="font-syne text-xl sm:text-2xl font-bold text-[#17161B] mb-4">{title}</h3>
+      <p className="text-[#55545C] text-sm leading-relaxed max-w-3xl whitespace-pre-line">{content}</p>
     </motion.div>
   );
 }
@@ -60,22 +60,22 @@ function SocialShare({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-white/55 text-xs mr-1">Partager</span>
+      <span className="text-[#55545C] text-xs mr-1">Partager</span>
       <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
         target="_blank" rel="noopener noreferrer"
-        className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-white/60 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white transition-all" aria-label="LinkedIn">
+        className="w-9 h-9 rounded-lg border border-[#17161B]/10 flex items-center justify-center text-[#55545C] hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-[#17161B] transition-all" aria-label="LinkedIn">
         <Linkedin size={14} />
       </a>
       <a href={getWhatsAppUrl(`Regarde ce projet : ${title} — ${url}`)}
         target="_blank" rel="noopener noreferrer"
-        className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-white/60 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-all" aria-label="WhatsApp">
+        className="w-9 h-9 rounded-lg border border-[#17161B]/10 flex items-center justify-center text-[#55545C] hover:bg-[#25D366] hover:border-[#25D366] hover:text-[#17161B] transition-all" aria-label="WhatsApp">
         <MessageCircle size={14} />
       </a>
       <button onClick={copyLink}
-        className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white transition-all" aria-label="Copy link">
+        className="w-9 h-9 rounded-lg border border-[#17161B]/10 flex items-center justify-center text-[#55545C] hover:bg-[#17161B]/10 hover:text-[#17161B] transition-all" aria-label="Copy link">
         <Copy size={14} />
       </button>
-      {copied && <span className="text-brand-teal text-xs font-medium">Copié !</span>}
+      {copied && <span className="text-[#007A75] text-xs font-medium">Copié !</span>}
     </div>
   );
 }
@@ -133,9 +133,9 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <p className="font-syne text-6xl font-black text-white/10 mb-4">404</p>
-        <h1 className="font-syne text-2xl font-black text-white mb-3">Project not found.</h1>
-        <p className="text-[#A0A0A0] text-sm mb-6">Ce projet a peut-être été supprimé ou n'existe pas.</p>
+        <p className="font-syne text-6xl font-black text-[#17161B]/10 mb-4">404</p>
+        <h1 className="font-syne text-2xl font-black text-[#17161B] mb-3">Project not found.</h1>
+        <p className="text-[#55545C] text-sm mb-6">Ce projet a peut-être été supprimé ou n'existe pas.</p>
         <Link to="/portfolio" className="inline-flex items-center gap-2 bg-brand-teal text-[#0A0A0F] font-bold py-3 px-6 rounded-full text-sm hover:bg-brand-teal/85 transition-all">
           <ArrowLeft size={14} /> Retour au portfolio
         </Link>
@@ -189,10 +189,10 @@ export default function ProjectDetail() {
       />
 
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative pt-8 pb-16 overflow-hidden" style={{ background: 'linear-gradient(180deg, #000000 0%, #05060F 100%)' }}>
+      <section className="relative pt-8 pb-16 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)' }}>
         <div className="container mx-auto px-4">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
-            <Link to="/portfolio" className="inline-flex items-center gap-2 text-white/60 text-sm hover:text-brand-teal transition-colors mb-8">
+            <Link to="/portfolio" className="inline-flex items-center gap-2 text-[#55545C] text-sm hover:text-[#007A75] transition-colors mb-8">
               <ArrowLeft size={14} /> Retour au portfolio
             </Link>
           </motion.div>
@@ -204,7 +204,7 @@ export default function ProjectDetail() {
                   {typeLabel}
                 </span>
                 {project.case_study && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-orange/20 text-brand-orange">Étude de cas</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-orange/20 text-[#A9540A]">Étude de cas</span>
                 )}
               </motion.div>
 
@@ -212,7 +212,7 @@ export default function ProjectDetail() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white leading-[0.95] tracking-tight mb-4"
+                className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-4"
               >
                 {project.title}
               </motion.h1>
@@ -222,7 +222,7 @@ export default function ProjectDetail() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="text-[#A0A0A0] text-base leading-relaxed"
+                  className="text-[#55545C] text-base leading-relaxed"
                 >
                   {project.short_description || project.description}
                 </motion.p>
@@ -242,8 +242,8 @@ export default function ProjectDetail() {
                   project.technologies?.length > 0 && { label: 'Technologies', value: project.technologies.join(', ') },
                 ].filter(Boolean).map((item: any) => (
                   <div key={item.label}>
-                    <p className="text-white/55 text-[10px] font-bold uppercase tracking-[0.15em] mb-1">{item.label}</p>
-                    <p className="text-white text-sm">{item.value}</p>
+                    <p className="text-[#55545C] text-[10px] font-bold uppercase tracking-[0.15em] mb-1">{item.label}</p>
+                    <p className="text-[#17161B] text-sm">{item.value}</p>
                   </div>
                 ))}
               </motion.div>
@@ -252,7 +252,7 @@ export default function ProjectDetail() {
               {project.tags && project.tags.length > 0 && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="flex flex-wrap gap-2 mt-6">
                   {project.tags.map((tag) => (
-                    <span key={tag} className="text-xs bg-white/[0.06] text-white/50 px-3 py-1.5 rounded-full border border-white/10">{tag}</span>
+                    <span key={tag} className="text-xs bg-[#17161B]/[0.06] text-[#55545C] px-3 py-1.5 rounded-full border border-[#17161B]/10">{tag}</span>
                   ))}
                 </motion.div>
               )}
@@ -267,7 +267,7 @@ export default function ProjectDetail() {
                 )}
                 <a href={getWhatsAppUrl(`Intéressé par un projet similaire à "${project.title}".`)}
                   target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white/5 border border-white/15 text-white font-semibold py-3 px-6 rounded-full text-sm hover:bg-white/10 transition-all">
+                  className="inline-flex items-center gap-2 bg-[#17161B]/5 border border-[#17161B]/15 text-[#17161B] font-semibold py-3 px-6 rounded-full text-sm hover:bg-[#17161B]/10 transition-all">
                   Démarrer un projet <ArrowRight size={14} />
                 </a>
               </motion.div>
@@ -283,7 +283,7 @@ export default function ProjectDetail() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="rounded-2xl overflow-hidden border border-white/10"
+              className="rounded-2xl overflow-hidden border border-[#17161B]/10"
             >
               <img src={optimizeImage(project.image, 1400)} alt={`${project.title} — ${typeLabel}`} className="w-full h-auto object-cover" />
             </motion.div>
@@ -293,12 +293,12 @@ export default function ProjectDetail() {
 
       {/* ── Long description ──────────────────────────────────── */}
       {project.long_description && (
-        <section className="relative py-16" style={{ background: '#05060F' }}>
+        <section className="relative py-16" style={{ background: '#F6F7F9' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-3xl">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={viewportOnce}>
-                <h2 className="font-syne text-2xl font-bold text-white mb-6">À propos du projet</h2>
-                <div className="text-[#A0A0A0] text-sm leading-relaxed whitespace-pre-line">{project.long_description}</div>
+                <h2 className="font-syne text-2xl font-bold text-[#17161B] mb-6">À propos du projet</h2>
+                <div className="text-[#55545C] text-sm leading-relaxed whitespace-pre-line">{project.long_description}</div>
               </motion.div>
             </div>
           </div>
@@ -307,12 +307,12 @@ export default function ProjectDetail() {
 
       {/* ── Gallery ───────────────────────────────────────────── */}
       {project.images && project.images.length > 0 && (
-        <section className="relative py-16" style={{ background: '#05060F' }}>
+        <section className="relative py-16" style={{ background: '#F6F7F9' }}>
           <div className="container mx-auto px-4">
-            <h2 className="font-syne text-2xl font-bold text-white mb-8">Galerie</h2>
+            <h2 className="font-syne text-2xl font-bold text-[#17161B] mb-8">Galerie</h2>
             <motion.div className="grid grid-cols-1 sm:grid-cols-2 gap-4" variants={staggerContainer} initial="hidden" whileInView="visible" viewport={viewportOnce}>
               {project.images.map((img, i) => (
-                <motion.div key={i} variants={staggerItem} className="rounded-xl overflow-hidden border border-white/10">
+                <motion.div key={i} variants={staggerItem} className="rounded-xl overflow-hidden border border-[#17161B]/10">
                   <img src={optimizeImage(img, 900)} alt={`${project.title} — Gallery ${i + 1}`} className="w-full h-auto object-cover" loading="lazy" />
                 </motion.div>
               ))}
@@ -323,11 +323,11 @@ export default function ProjectDetail() {
 
       {/* ── Case Study ────────────────────────────────────────── */}
       {hasCaseStudy && (
-        <section className="relative py-20" style={{ background: 'linear-gradient(180deg, #05060F 0%, #0A0C15 100%)' }}>
+        <section className="relative py-20" style={{ background: 'linear-gradient(180deg, #F6F7F9 0%, #F6F7F9 100%)' }}>
           <div className="container mx-auto px-4">
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewportOnce} className="mb-12">
-              <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-3">Étude de cas</p>
-              <h2 className="font-syne text-3xl sm:text-4xl font-black text-white leading-[0.95] tracking-tight">
+              <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Étude de cas</p>
+              <h2 className="font-syne text-3xl sm:text-4xl font-black text-[#17161B] leading-[0.95] tracking-tight">
                 {project.title}
               </h2>
             </motion.div>
@@ -342,9 +342,9 @@ export default function ProjectDetail() {
 
       {/* ── Related Projects ──────────────────────────────────── */}
       {related.length > 0 && (
-        <section className="relative py-20" style={{ background: '#0A0C15' }}>
+        <section className="relative py-20" style={{ background: '#F6F7F9' }}>
           <div className="container mx-auto px-4">
-            <h2 className="font-syne text-2xl font-bold text-white mb-8">Projets similaires</h2>
+            <h2 className="font-syne text-2xl font-bold text-[#17161B] mb-8">Projets similaires</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {related.map((r) => (
                 <ProjectCard key={r.id} project={r} />

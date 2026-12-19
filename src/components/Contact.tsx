@@ -64,10 +64,10 @@ export default function Contact() {
   }, []);
 
   const inputClass =
-    'w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 text-white placeholder:text-white/55 transition-all duration-200 text-sm';
+    'w-full px-4 py-3 bg-[#17161B]/5 border border-[#17161B]/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 text-[#17161B] placeholder:text-[#55545C] transition-all duration-200 text-sm';
 
   return (
-    <section id="contact" ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(140deg, #080508 0%, #0D0810 50%, #0A0608 100%)' }}>
+    <section id="contact" ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(140deg, #FFFFFF 0%, #FFFFFF 50%, #FFFFFF 100%)' }}>
       <div className="pointer-events-none absolute -top-32 left-0 w-[500px] h-[500px] rounded-full bg-brand-purple/5 blur-[130px]" />
       <div className="pointer-events-none absolute -bottom-32 right-0 w-[500px] h-[500px] rounded-full bg-brand-orange/7 blur-[130px]" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[200px] rounded-full bg-brand-teal/3 blur-[100px]" />
@@ -81,11 +81,11 @@ export default function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-3">Contact</p>
-          <h2 className="font-syne text-4xl md:text-6xl font-black text-white leading-none tracking-tight">
-            Parlons de votre <span className="text-brand-orange">projet</span>.
+          <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Contact</p>
+          <h2 className="font-syne text-4xl md:text-6xl font-black text-[#17161B] leading-none tracking-tight">
+            Parlons de votre <span className="text-[#A9540A]">projet</span>.
           </h2>
-          <p className="mt-5 text-[#A0A0A0] text-lg max-w-xl">
+          <p className="mt-5 text-[#55545C] text-lg max-w-xl">
             Une idée ? Une question ? On répond dans les 24h.
           </p>
         </motion.div>
@@ -99,7 +99,7 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-[#A0A0A0] leading-relaxed">
+            <p className="text-[#55545C] leading-relaxed">
               Disponibles pour discuter de vos projets et répondre à toutes vos questions. N'hésitez pas à nous écrire.
             </p>
 
@@ -110,15 +110,15 @@ export default function Contact() {
                 { icon: Phone,  label: 'Téléphone', value: '+221 77 564 44 78', href: 'tel:+221775644478' },
               ].map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-teal/10 flex items-center justify-center text-brand-teal shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-brand-teal/10 flex items-center justify-center text-[#007A75] shrink-0">
                     <Icon size={18} />
                   </div>
                   <div>
-                    <p className="text-xs text-[#A0A0A0] font-medium uppercase tracking-widest mb-0.5">{label}</p>
+                    <p className="text-xs text-[#55545C] font-medium uppercase tracking-widest mb-0.5">{label}</p>
                     {href ? (
-                      <a href={href} className="text-white text-sm hover:text-brand-teal transition-colors">{value}</a>
+                      <a href={href} className="text-[#17161B] text-sm hover:text-[#007A75] transition-colors">{value}</a>
                     ) : (
-                      <p className="text-white text-sm">{value}</p>
+                      <p className="text-[#17161B] text-sm">{value}</p>
                     )}
                   </div>
                 </div>
@@ -126,14 +126,14 @@ export default function Contact() {
             </div>
 
             <div>
-              <p className="text-xs text-[#A0A0A0] font-medium uppercase tracking-widest mb-4">Suivez-nous</p>
+              <p className="text-xs text-[#55545C] font-medium uppercase tracking-widest mb-4">Suivez-nous</p>
               <div className="flex gap-3">
                 <a href="https://www.facebook.com/share/18ZbMPjH39/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
-                  className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white/60 hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all duration-200 cursor-pointer">
+                  className="w-10 h-10 rounded-xl border border-[#17161B]/10 flex items-center justify-center text-[#55545C] hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all duration-200 cursor-pointer">
                   <Facebook size={16} />
                 </a>
                 <a href="https://www.instagram.com/graphiquemotion" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                  className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white/60 hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all duration-200 cursor-pointer">
+                  className="w-10 h-10 rounded-xl border border-[#17161B]/10 flex items-center justify-center text-[#55545C] hover:bg-brand-teal hover:border-brand-teal hover:text-[#0A0A0F] transition-all duration-200 cursor-pointer">
                   <Instagram size={16} />
                 </a>
               </div>
@@ -148,40 +148,40 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-8">
+            <div className="bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-2xl p-8">
               {status === 'success' ? (
                 <motion.div
                   className="flex flex-col items-center justify-center py-16 text-center"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                 >
-                  <CheckCircle size={48} className="text-brand-teal mb-4" />
-                  <h3 className="text-xl font-black text-white mb-2">Message envoyé !</h3>
-                  <p className="text-[#A0A0A0] text-sm">Nous vous répondrons dans les 24h.</p>
+                  <CheckCircle size={48} className="text-[#007A75] mb-4" />
+                  <h3 className="text-xl font-black text-[#17161B] mb-2">Message envoyé !</h3>
+                  <p className="text-[#55545C] text-sm">Nous vous répondrons dans les 24h.</p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                     <div>
-                      <label htmlFor="name" className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Nom complet</label>
+                      <label htmlFor="name" className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Nom complet</label>
                       <input type="text" id="name" name="name" value={formData.name} onChange={handleChange}
                         required className={inputClass} placeholder="Votre nom" />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Email</label>
+                      <label htmlFor="email" className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Email</label>
                       <input type="email" id="email" name="email" value={formData.email} onChange={handleChange}
                         required className={inputClass} placeholder="votre@email.com" />
                     </div>
                   </div>
 
                   <div className="mb-5">
-                    <label htmlFor="subject" className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Sujet</label>
+                    <label htmlFor="subject" className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Sujet</label>
                     <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange}
                       required className={inputClass} placeholder="Sujet de votre message" />
                   </div>
 
                   <div className="mb-6">
-                    <label htmlFor="message" className="block text-xs font-semibold text-[#A0A0A0] uppercase tracking-widest mb-2">Message</label>
+                    <label htmlFor="message" className="block text-xs font-semibold text-[#55545C] uppercase tracking-widest mb-2">Message</label>
                     <textarea id="message" name="message" value={formData.message} onChange={handleChange}
                       required rows={5} className={`${inputClass} resize-none`} placeholder="Décrivez votre projet..." />
                   </div>

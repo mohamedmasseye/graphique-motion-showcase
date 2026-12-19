@@ -12,16 +12,16 @@ export default function Process() {
       <Head title="Notre Processus" description="De l'idée au lancement — notre méthode de travail en 6 étapes pour transformer vos projets en réalités digitales." />
 
       {/* Hero */}
-      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(160deg, #070D1A 0%, #0A0C15 50%, #080A12 100%)' }}>
+      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(160deg, #F6F7F9 0%, #F6F7F9 50%, #F6F7F9 100%)' }}>
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-brand-teal/5 blur-[120px]" />
 
         <div className="container mx-auto px-4">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" className="max-w-3xl">
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">Processus</p>
-            <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[0.95] tracking-tight mb-6">
-              De l'idée au <span className="text-brand-teal">lancement</span>
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">Processus</p>
+            <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6">
+              De l'idée au <span className="text-[#007A75]">lancement</span>
             </h1>
-            <p className="text-[#A0A0A0] text-lg leading-relaxed max-w-xl">
+            <p className="text-[#55545C] text-lg leading-relaxed max-w-xl">
               Notre méthode en 6 étapes pour transformer vos projets en réalités digitales. Chaque étape est pensée pour minimiser les risques et maximiser les résultats.
             </p>
           </motion.div>
@@ -29,7 +29,7 @@ export default function Process() {
       </section>
 
       {/* Steps */}
-      <section className="relative py-24 overflow-hidden" style={{ background: '#050509' }}>
+      <section className="relative py-24 overflow-hidden" style={{ background: '#FFFFFF' }}>
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             {PROCESS_STEPS.map((step, i) => (
@@ -55,10 +55,10 @@ export default function Process() {
                   <p className="text-xs font-bold uppercase tracking-[0.15em] mb-1" style={{ color: STEP_COLORS[i] }}>
                     Étape {step.number}
                   </p>
-                  <h3 className="font-syne text-2xl font-bold text-white mb-2">
+                  <h3 className="font-syne text-2xl font-bold text-[#17161B] mb-2">
                     {step.title}
                   </h3>
-                  <p className="text-[#A0A0A0] text-sm leading-relaxed max-w-lg">
+                  <p className="text-[#55545C] text-sm leading-relaxed max-w-lg">
                     {step.description}
                   </p>
                 </div>

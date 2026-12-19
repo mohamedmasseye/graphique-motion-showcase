@@ -28,11 +28,11 @@ export default function Blog() {
   if (slug) {
     if (!article) {
       return (
-        <section className="relative py-24 overflow-hidden" style={{ background: '#070D1A' }}>
+        <section className="relative py-24 overflow-hidden" style={{ background: '#F6F7F9' }}>
           <div className="container mx-auto px-4 text-center">
             <Head title="Article introuvable" description="Cet article n'existe pas ou plus." />
-            <h1 className="font-syne text-2xl font-bold text-white mb-4">Article introuvable</h1>
-            <Link to="/blog" className="text-brand-teal text-sm inline-flex items-center gap-2">
+            <h1 className="font-syne text-2xl font-bold text-[#17161B] mb-4">Article introuvable</h1>
+            <Link to="/blog" className="text-[#007A75] text-sm inline-flex items-center gap-2">
               <ArrowLeft size={14} /> Retour au blog
             </Link>
           </div>
@@ -42,7 +42,7 @@ export default function Blog() {
 
     const color = categoryColors[article.category] || '#A0A0A0';
     return (
-      <section className="relative py-24 overflow-hidden" style={{ background: '#070D1A' }}>
+      <section className="relative py-24 overflow-hidden" style={{ background: '#F6F7F9' }}>
         <div className="container mx-auto px-4 max-w-2xl">
           <Head
             title={article.title}
@@ -61,41 +61,41 @@ export default function Blog() {
               mainEntityOfPage: `${SITE.url}/blog/${article.slug}`,
             }}
           />
-          <Link to="/blog" className="text-white/60 hover:text-white text-sm inline-flex items-center gap-2 mb-8 transition-colors">
+          <Link to="/blog" className="text-[#55545C] hover:text-[#17161B] text-sm inline-flex items-center gap-2 mb-8 transition-colors">
             <ArrowLeft size={14} /> Retour au blog
           </Link>
           <div className="flex items-center gap-3 mb-4">
             <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style={{ background: color + '18', color }}>
               {article.category}
             </span>
-            <span className="flex items-center gap-1 text-white/55 text-[10px]">
+            <span className="flex items-center gap-1 text-[#55545C] text-[10px]">
               <Calendar size={10} /> {article.date}
             </span>
-            <span className="text-white/55 text-[10px]">{article.readTime}</span>
+            <span className="text-[#55545C] text-[10px]">{article.readTime}</span>
           </div>
-          <h1 className="font-syne text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">{article.title}</h1>
-          <p className="text-[#A0A0A0] text-lg leading-relaxed mb-8">{article.excerpt}</p>
-          <p className="text-white/60 text-xs mb-10 pb-8 border-b border-white/10">Par {SITE.founder} · {SITE.name} · Dakar</p>
+          <h1 className="font-syne text-3xl md:text-4xl font-bold text-[#17161B] mb-6 leading-tight">{article.title}</h1>
+          <p className="text-[#55545C] text-lg leading-relaxed mb-8">{article.excerpt}</p>
+          <p className="text-[#55545C] text-xs mb-10 pb-8 border-b border-[#17161B]/10">Par {SITE.founder} · {SITE.name} · Dakar</p>
 
           <article>
             <ArticleBody blocks={article.body} />
           </article>
 
           <div className="mt-14 rounded-2xl border border-brand-teal/25 bg-brand-teal/[0.05] p-7 text-center">
-            <p className="font-syne text-xl font-bold text-white">Un projet en tête ?</p>
-            <p className="mt-2 text-[#A0A0A0] text-sm">Parlez-nous de votre activité, nous vous répondons sous 24 h avec un prix clair.</p>
+            <p className="font-syne text-xl font-bold text-[#17161B]">Un projet en tête ?</p>
+            <p className="mt-2 text-[#55545C] text-sm">Parlez-nous de votre activité, nous vous répondons sous 24 h avec un prix clair.</p>
             <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 bg-brand-teal text-black font-bold py-3 px-7 rounded-full text-sm">
               Écrire sur WhatsApp <ArrowRight size={14} />
             </a>
           </div>
 
           <div className="mt-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60 mb-4">À lire aussi</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#55545C] mb-4">À lire aussi</p>
             <ul className="space-y-3">
               {ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3).map((a) => (
                 <li key={a.slug}>
-                  <Link to={`/blog/${a.slug}`} className="group flex items-start gap-3 text-white/80 hover:text-brand-teal transition-colors">
-                    <ArrowRight size={16} className="mt-1 shrink-0 text-brand-teal" />
+                  <Link to={`/blog/${a.slug}`} className="group flex items-start gap-3 text-[#33323A] hover:text-[#007A75] transition-colors">
+                    <ArrowRight size={16} className="mt-1 shrink-0 text-[#007A75]" />
                     <span className="font-semibold">{a.title}</span>
                   </Link>
                 </li>
@@ -112,7 +112,7 @@ export default function Blog() {
       <Head title="Blog" description="Articles, conseils et insights sur le digital, le web design, la technologie et l'entrepreneuriat au Sénégal." />
 
       {/* Hero */}
-      <section className="relative pt-16 pb-16 overflow-hidden" style={{ background: 'linear-gradient(160deg, #070D1A 0%, #0A0C15 50%, #080A12 100%)' }}>
+      <section className="relative pt-16 pb-16 overflow-hidden" style={{ background: 'linear-gradient(160deg, #F6F7F9 0%, #F6F7F9 50%, #F6F7F9 100%)' }}>
         <div className="container mx-auto px-4">
           <SectionHeading
             eyebrow="Insights"
@@ -124,7 +124,7 @@ export default function Blog() {
       </section>
 
       {/* Articles */}
-      <section className="relative pb-24 overflow-hidden" style={{ background: '#070D1A' }}>
+      <section className="relative pb-24 overflow-hidden" style={{ background: '#F6F7F9' }}>
         <div className="container mx-auto px-4">
           <motion.div
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
@@ -140,7 +140,7 @@ export default function Blog() {
                   to={`/blog/${article.slug}`}
                   key={article.slug}
                   variants={staggerItem}
-                  className="group block bg-white/[0.04] border border-white/[0.08] rounded-2xl overflow-hidden hover:border-white/15 transition-all duration-300"
+                  className="group block bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl overflow-hidden hover:border-[#17161B]/15 transition-all duration-300"
                 >
                   {/* Placeholder image */}
                   <div className="aspect-video relative" style={{ background: `linear-gradient(135deg, ${color}08, ${color}03)` }}>
@@ -157,20 +157,20 @@ export default function Blog() {
                       >
                         {article.category}
                       </span>
-                      <span className="flex items-center gap-1 text-white/55 text-[10px]">
+                      <span className="flex items-center gap-1 text-[#55545C] text-[10px]">
                         <Calendar size={10} /> {article.date}
                       </span>
-                      <span className="text-white/55 text-[10px]">{article.readTime}</span>
+                      <span className="text-[#55545C] text-[10px]">{article.readTime}</span>
                     </div>
 
-                    <h3 className="font-syne text-base font-bold text-white mb-2 group-hover:text-brand-teal transition-colors leading-tight">
+                    <h3 className="font-syne text-base font-bold text-[#17161B] mb-2 group-hover:text-[#007A75] transition-colors leading-tight">
                       {article.title}
                     </h3>
-                    <p className="text-[#A0A0A0] text-sm leading-relaxed line-clamp-2">
+                    <p className="text-[#55545C] text-sm leading-relaxed line-clamp-2">
                       {article.excerpt}
                     </p>
 
-                    <div className="flex items-center gap-2 mt-4 text-white/55 text-xs group-hover:text-brand-teal transition-colors">
+                    <div className="flex items-center gap-2 mt-4 text-[#55545C] text-xs group-hover:text-[#007A75] transition-colors">
                       Lire l'article <ArrowRight size={12} />
                     </div>
                   </div>

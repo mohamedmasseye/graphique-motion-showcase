@@ -86,7 +86,7 @@ const cardVariant = {
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(160deg, #070D1A 0%, #0A0C15 50%, #080A12 100%)' }}>
+    <section id="about" className="relative py-24 md:py-32 overflow-hidden" style={{ background: 'linear-gradient(160deg, #F6F7F9 0%, #F6F7F9 50%, #F6F7F9 100%)' }}>
       {/* Atmospheric lighting */}
       <div className="pointer-events-none absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-brand-teal/6 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-brand-orange/4 blur-[120px]" />
@@ -111,8 +111,8 @@ export default function About() {
 
               {/* Photo frame */}
               <motion.div
-                className="relative w-[300px] h-[380px] sm:w-[360px] sm:h-[440px] md:w-[400px] md:h-[500px] lg:w-[440px] lg:h-[540px] rounded-3xl overflow-hidden border-2 border-white/10"
-                style={{ boxShadow: '0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06)' }}
+                className="relative w-[300px] h-[380px] sm:w-[360px] sm:h-[440px] md:w-[400px] md:h-[500px] lg:w-[440px] lg:h-[540px] rounded-3xl overflow-hidden border-2 border-[#17161B]/10"
+                style={{ boxShadow: '0 30px 60px rgba(23,22,27,0.12), 0 0 0 1px rgba(23,22,27,0.06)' }}
                 whileHover={{ scale: 1.02, transition: { duration: 0.3 } }}
               >
                 <img
@@ -124,8 +124,8 @@ export default function About() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 {/* Name overlay */}
                 <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-8">
-                  <p className="text-brand-teal text-xs font-semibold uppercase tracking-[0.2em] mb-1">Fondateur</p>
-                  <h3 className="font-syne text-lg sm:text-xl md:text-2xl font-black text-white leading-tight">Mohamed Masseye<br/>DIOP</h3>
+                  <p className="text-[#007A75] text-xs font-semibold uppercase tracking-[0.2em] mb-1">Fondateur</p>
+                  <h3 className="font-syne text-lg sm:text-xl md:text-2xl font-black text-[#17161B] leading-tight">Mohamed Masseye<br/>DIOP</h3>
                 </div>
               </motion.div>
 
@@ -147,7 +147,7 @@ export default function About() {
                   animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
                   transition={{ duration: 1.8, repeat: Infinity }}
                 />
-                <span className="text-white text-xs font-semibold">Depuis 2014</span>
+                <span className="text-[#17161B] text-xs font-semibold">Depuis 2014</span>
               </motion.div>
 
               {/* Floating badge — Passion */}
@@ -164,7 +164,7 @@ export default function About() {
                 transition={{ delay: 0.65, duration: 0.5 }}
               >
                 <span className="text-sm">🎨</span>
-                <span className="text-white text-xs font-semibold">Passionné du design</span>
+                <span className="text-[#17161B] text-xs font-semibold">Passionné du design</span>
               </motion.div>
             </div>
           </motion.div>
@@ -176,24 +176,24 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">
               À propos
             </p>
-            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[0.95] tracking-tight mb-6">
+            <h2 className="font-syne text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6">
               La passion du<br />
-              <span className="text-brand-teal">design visuel</span><br />
+              <span className="text-[#007A75]">design visuel</span><br />
               depuis 2014.
             </h2>
 
-            <p className="text-[#A0A0A0] text-base sm:text-lg leading-relaxed mb-4 max-w-lg">
-              <strong className="text-white">Fondateur de GRAPHIQUE&MOTION</strong>, je suis passionné par la
+            <p className="text-[#55545C] text-base sm:text-lg leading-relaxed mb-4 max-w-lg">
+              <strong className="text-[#17161B]">Fondateur de GRAPHIQUE&MOTION</strong>, je suis passionné par la
               création visuelle sous toutes ses formes. Depuis plus de 10 ans, je mets ma créativité et mon expertise
               technique au service de clients variés, des startups aux grandes entreprises.
             </p>
-            <p className="text-[#A0A0A0] text-base leading-relaxed mb-8 max-w-lg">
-              Mon approche allie <strong className="text-white">créativité</strong>,{' '}
-              <strong className="text-white">stratégie</strong> et{' '}
-              <strong className="text-white">précision technique</strong> pour donner vie à des projets visuels
+            <p className="text-[#55545C] text-base leading-relaxed mb-8 max-w-lg">
+              Mon approche allie <strong className="text-[#17161B]">créativité</strong>,{' '}
+              <strong className="text-[#17161B]">stratégie</strong> et{' '}
+              <strong className="text-[#17161B]">précision technique</strong> pour donner vie à des projets visuels
               qui se démarquent et atteignent leurs objectifs.
             </p>
 
@@ -221,7 +221,7 @@ export default function About() {
 
         {/* ═══ SECTION 2 — STATS ═══ */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/8 rounded-2xl overflow-hidden mb-16"
+          className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#17161B]/8 rounded-2xl overflow-hidden mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -230,7 +230,7 @@ export default function About() {
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
-              className="bg-[#070D1A] px-4 py-6 sm:px-6 sm:py-8 flex flex-col items-center text-center"
+              className="bg-[#F6F7F9] px-4 py-6 sm:px-6 sm:py-8 flex flex-col items-center text-center"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -242,7 +242,7 @@ export default function About() {
               >
                 <Counter to={s.value} suffix={s.suffix} />
               </span>
-              <span className="text-[#A0A0A0] text-sm">{s.label}</span>
+              <span className="text-[#55545C] text-sm">{s.label}</span>
             </motion.div>
           ))}
         </motion.div>
@@ -255,11 +255,11 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-3">Mes Expertises</p>
-          <h2 className="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[0.95] tracking-tight">
-            Une gamme complète de <span className="text-brand-orange">services créatifs</span>.
+          <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Mes Expertises</p>
+          <h2 className="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight">
+            Une gamme complète de <span className="text-[#A9540A]">services créatifs</span>.
           </h2>
-          <p className="mt-4 text-[#A0A0A0] text-lg max-w-2xl">
+          <p className="mt-4 text-[#55545C] text-lg max-w-2xl">
             Pour répondre à tous vos besoins en communication visuelle.
           </p>
         </motion.div>
@@ -275,10 +275,10 @@ export default function About() {
             <motion.div
               key={e.title}
               variants={cardVariant}
-              className="relative bg-white/[0.05] border border-white/10 rounded-2xl p-4 sm:p-6 group overflow-hidden"
+              className="relative bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-2xl p-4 sm:p-6 group overflow-hidden"
               style={{ borderTopColor: e.color, borderTopWidth: 2 }}
               whileHover={{
-                backgroundColor: 'rgba(255,255,255,0.055)',
+                backgroundColor: 'rgba(23,22,27,0.055)',
                 y: -4,
                 transition: { duration: 0.25, ease: 'easeOut' },
               }}
@@ -293,8 +293,8 @@ export default function About() {
                 <e.icon size={18} style={{ color: e.color }} />
               </motion.div>
 
-              <h3 className="font-syne text-base font-bold text-white mb-2">{e.title}</h3>
-              <p className="text-[#A0A0A0] text-sm leading-relaxed">{e.desc}</p>
+              <h3 className="font-syne text-base font-bold text-[#17161B] mb-2">{e.title}</h3>
+              <p className="text-[#55545C] text-sm leading-relaxed">{e.desc}</p>
 
               {/* Animated corner glow on hover */}
               <motion.div
@@ -324,9 +324,9 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-3">Pourquoi nous</p>
-          <h2 className="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[0.95] tracking-tight">
-            Ce qui nous <span className="text-brand-teal">distingue</span>.
+          <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Pourquoi nous</p>
+          <h2 className="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight">
+            Ce qui nous <span className="text-[#007A75]">distingue</span>.
           </h2>
         </motion.div>
 
@@ -342,10 +342,10 @@ export default function About() {
             <motion.div
               key={p.title}
               variants={cardVariant}
-              className={`relative bg-white/[0.05] border border-white/10 rounded-2xl p-8 group overflow-hidden ${p.span}`}
+              className={`relative bg-[#17161B]/[0.05] border border-[#17161B]/10 rounded-2xl p-8 group overflow-hidden ${p.span}`}
               style={{ borderLeftColor: p.color, borderLeftWidth: 3 }}
               whileHover={{
-                backgroundColor: 'rgba(255,255,255,0.055)',
+                backgroundColor: 'rgba(23,22,27,0.055)',
                 y: -4,
                 transition: { duration: 0.25, ease: 'easeOut' },
               }}
@@ -360,8 +360,8 @@ export default function About() {
                 <p.icon size={20} style={{ color: p.color }} />
               </motion.div>
 
-              <h3 className="font-syne text-xl font-bold text-white mb-2">{p.title}</h3>
-              <p className="text-[#A0A0A0] text-sm leading-relaxed">{p.desc}</p>
+              <h3 className="font-syne text-xl font-bold text-[#17161B] mb-2">{p.title}</h3>
+              <p className="text-[#55545C] text-sm leading-relaxed">{p.desc}</p>
 
               {/* Animated corner glow on hover */}
               <motion.div
@@ -391,7 +391,7 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
         >
-          <p className="text-[#A0A0A0] mb-4 text-sm">Prêt à donner vie à votre projet ?</p>
+          <p className="text-[#55545C] mb-4 text-sm">Prêt à donner vie à votre projet ?</p>
           <a
             href="#contact"
             className="inline-block bg-brand-teal hover:bg-brand-teal/85 text-[#0A0A0F] font-bold py-3 px-6 sm:px-8 rounded-full transition-all duration-200 text-sm cursor-pointer"

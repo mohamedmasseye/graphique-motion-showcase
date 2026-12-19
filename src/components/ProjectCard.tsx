@@ -22,7 +22,7 @@ export default function ProjectCard({ project, variant = 'default', className = 
     return (
       <Link
         to={`/portfolio/${project.slug}`}
-        className={`group relative block overflow-hidden rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/15 transition-all duration-500 ${className}`}
+        className={`group relative block overflow-hidden rounded-2xl bg-[#17161B]/[0.03] border border-[#17161B]/[0.06] hover:border-[#17161B]/15 transition-all duration-500 ${className}`}
       >
         <div className="aspect-[16/10] overflow-hidden">
           <img
@@ -39,27 +39,27 @@ export default function ProjectCard({ project, variant = 'default', className = 
               {typeLabel}
             </span>
             {project.client_name && (
-              <span className="text-white/60 text-[10px] font-medium">{project.client_name}</span>
+              <span className="text-[#55545C] text-[10px] font-medium">{project.client_name}</span>
             )}
           </div>
-          <h3 className="font-syne text-xl sm:text-2xl font-black text-white mb-2 leading-tight">
+          <h3 className="font-syne text-xl sm:text-2xl font-black text-[#17161B] mb-2 leading-tight">
             {project.title}
           </h3>
           {(project.short_description || project.description) && (
-            <p className="text-white/50 text-sm line-clamp-2 max-w-lg">
+            <p className="text-[#55545C] text-sm line-clamp-2 max-w-lg">
               {project.short_description || project.description}
             </p>
           )}
           {project.tags && project.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-3">
               {project.tags.slice(0, 4).map((tag) => (
-                <span key={tag} className="text-[9px] bg-white/10 text-white/50 px-2 py-0.5 rounded-full">
+                <span key={tag} className="text-[9px] bg-[#17161B]/10 text-[#55545C] px-2 py-0.5 rounded-full">
                   {tag}
                 </span>
               ))}
             </div>
           )}
-          <div className="flex items-center gap-2 mt-4 text-white/55 text-xs group-hover:text-brand-teal transition-colors">
+          <div className="flex items-center gap-2 mt-4 text-[#55545C] text-xs group-hover:text-[#007A75] transition-colors">
             Voir le projet <ArrowUpRight size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </div>
         </div>
@@ -71,16 +71,16 @@ export default function ProjectCard({ project, variant = 'default', className = 
     return (
       <Link
         to={`/portfolio/${project.slug}`}
-        className={`group flex items-center gap-4 bg-white/[0.03] border border-white/[0.06] rounded-xl p-3 hover:border-white/15 transition-all ${className}`}
+        className={`group flex items-center gap-4 bg-[#17161B]/[0.03] border border-[#17161B]/[0.06] rounded-xl p-3 hover:border-[#17161B]/15 transition-all ${className}`}
       >
         <div className="w-16 h-16 rounded-lg overflow-hidden shrink-0">
           <img src={optimizeImage(project.image, 800)} alt={project.title} className="w-full h-full object-cover" loading="lazy" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-white text-sm font-bold truncate group-hover:text-brand-teal transition-colors">{project.title}</p>
-          <p className="text-white/60 text-xs truncate">{typeLabel}</p>
+          <p className="text-[#17161B] text-sm font-bold truncate group-hover:text-[#007A75] transition-colors">{project.title}</p>
+          <p className="text-[#55545C] text-xs truncate">{typeLabel}</p>
         </div>
-        <ArrowUpRight size={14} className="text-white/55 group-hover:text-brand-teal shrink-0 transition-colors" />
+        <ArrowUpRight size={14} className="text-[#55545C] group-hover:text-[#007A75] shrink-0 transition-colors" />
       </Link>
     );
   }
@@ -89,7 +89,7 @@ export default function ProjectCard({ project, variant = 'default', className = 
   return (
     <Link
       to={`/portfolio/${project.slug}`}
-      className={`group block overflow-hidden rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/15 transition-all duration-300 ${className}`}
+      className={`group block overflow-hidden rounded-2xl bg-[#17161B]/[0.03] border border-[#17161B]/[0.06] hover:border-[#17161B]/15 transition-all duration-300 ${className}`}
     >
       <div className="aspect-video overflow-hidden relative">
         <img
@@ -107,7 +107,7 @@ export default function ProjectCard({ project, variant = 'default', className = 
             {typeLabel}
           </span>
           {project.case_study && (
-            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange">
+            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-orange/20 text-[#A9540A]">
               Étude de cas
             </span>
           )}
@@ -115,22 +115,22 @@ export default function ProjectCard({ project, variant = 'default', className = 
       </div>
       <div className="p-5">
         <div className="flex items-start justify-between gap-2 mb-1">
-          <h3 className="font-syne text-base font-bold text-white group-hover:text-brand-teal transition-colors leading-tight">
+          <h3 className="font-syne text-base font-bold text-[#17161B] group-hover:text-[#007A75] transition-colors leading-tight">
             {project.title}
           </h3>
           {project.year && (
-            <span className="text-white/55 text-xs shrink-0">{project.year}</span>
+            <span className="text-[#55545C] text-xs shrink-0">{project.year}</span>
           )}
         </div>
         {(project.short_description || project.description) && (
-          <p className="text-[#A0A0A0] text-sm line-clamp-2 mt-1">
+          <p className="text-[#55545C] text-sm line-clamp-2 mt-1">
             {project.short_description || project.description}
           </p>
         )}
         {project.tags && project.tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-3">
             {project.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="text-[10px] bg-white/[0.06] text-white/60 px-2 py-0.5 rounded-full">
+              <span key={tag} className="text-[10px] bg-[#17161B]/[0.06] text-[#55545C] px-2 py-0.5 rounded-full">
                 {tag}
               </span>
             ))}

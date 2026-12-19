@@ -15,7 +15,7 @@ export default function NotFound() {
         className="relative min-h-[80vh] flex items-center justify-center overflow-hidden"
         style={{
           background:
-            'linear-gradient(135deg, #050509 0%, #0A0C15 50%, #060810 100%)',
+            'linear-gradient(135deg, #FFFFFF 0%, #F6F7F9 50%, #F6F7F9 100%)',
         }}
       >
         {/* Atmospheric glow */}
@@ -40,7 +40,7 @@ export default function NotFound() {
         >
           {/* 404 number */}
           <motion.div
-            className="font-syne text-[10rem] sm:text-[14rem] md:text-[18rem] font-black leading-none tracking-tight text-white/[0.04] select-none pointer-events-none"
+            className="font-syne text-[10rem] sm:text-[14rem] md:text-[18rem] font-black leading-none tracking-tight text-[#17161B]/[0.04] select-none pointer-events-none"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -50,13 +50,13 @@ export default function NotFound() {
 
           {/* Content over the number */}
           <div className="relative -mt-24 sm:-mt-32 md:-mt-40">
-            <p className="text-brand-teal text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+            <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-4">
               Erreur
             </p>
-            <h1 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-white leading-[0.95] tracking-tight mb-6">
+            <h1 className="font-syne text-3xl sm:text-4xl md:text-5xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6">
               Cette page s'est échappée.
             </h1>
-            <p className="text-[#A0A0A0] text-lg max-w-md mx-auto mb-10 leading-relaxed">
+            <p className="text-[#55545C] text-lg max-w-md mx-auto mb-10 leading-relaxed">
               Elle n'existe plus ou a été déplacée. Pas de panique, on peut vous remettre sur la bonne route.
             </p>
 
@@ -70,7 +70,7 @@ export default function NotFound() {
               </Link>
               <Link
                 to="/portfolio"
-                className="group inline-flex items-center gap-2 bg-white/5 border border-white/15 text-white font-semibold py-3.5 px-8 rounded-full text-sm hover:bg-white/10 hover:border-white/30 transition-all"
+                className="group inline-flex items-center gap-2 bg-[#17161B]/5 border border-[#17161B]/15 text-[#17161B] font-semibold py-3.5 px-8 rounded-full text-sm hover:bg-[#17161B]/10 hover:border-[#17161B]/30 transition-all"
               >
                 Voir nos réalisations
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

@@ -67,7 +67,7 @@ export default function ProductDetail() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-black pt-24 flex items-center justify-center">
+        <div className="min-h-screen bg-white pt-24 flex items-center justify-center">
           <div className="w-8 h-8 border-2 border-brand-teal border-t-transparent rounded-full animate-spin" />
         </div>
       </>
@@ -78,10 +78,10 @@ export default function ProductDetail() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-black pt-24 flex flex-col items-center justify-center text-center px-4">
-          <Package size={48} className="text-white/10 mb-4" />
-          <h1 className="text-white text-xl font-bold mb-2">Produit introuvable</h1>
-          <Link to="/boutique" className="text-brand-teal text-sm hover:underline">Retour à la boutique</Link>
+        <div className="min-h-screen bg-white pt-24 flex flex-col items-center justify-center text-center px-4">
+          <Package size={48} className="text-[#17161B]/10 mb-4" />
+          <h1 className="text-[#17161B] text-xl font-bold mb-2">Produit introuvable</h1>
+          <Link to="/boutique" className="text-[#007A75] text-sm hover:underline">Retour à la boutique</Link>
         </div>
       </>
     );
@@ -111,30 +111,30 @@ export default function ProductDetail() {
       <Navbar />
       <CartDrawer />
 
-      <main className="min-h-screen bg-black pt-24 pb-16">
+      <main className="min-h-screen bg-white pt-24 pb-16">
         <div className="container mx-auto px-4">
           {/* Breadcrumb */}
           <motion.div
-            className="flex items-center gap-2 text-sm text-white/60 mb-8"
+            className="flex items-center gap-2 text-sm text-[#55545C] mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <Link to="/" className="hover:text-white/60 transition-colors">Accueil</Link>
+            <Link to="/" className="hover:text-[#55545C] transition-colors">Accueil</Link>
             <ChevronRight size={14} />
-            <Link to="/boutique" className="hover:text-white/60 transition-colors">Boutique</Link>
+            <Link to="/boutique" className="hover:text-[#55545C] transition-colors">Boutique</Link>
             {product.category && (
               <>
                 <ChevronRight size={14} />
                 <Link
                   to={`/boutique?cat=${product.category.slug}`}
-                  className="hover:text-white/60 transition-colors"
+                  className="hover:text-[#55545C] transition-colors"
                 >
                   {product.category.name}
                 </Link>
               </>
             )}
             <ChevronRight size={14} />
-            <span className="text-white/60 truncate">{product.name}</span>
+            <span className="text-[#55545C] truncate">{product.name}</span>
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-10 xl:gap-16">
@@ -144,7 +144,7 @@ export default function ProductDetail() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="aspect-square rounded-2xl overflow-hidden bg-white/[0.04] border border-white/[0.08] mb-4">
+              <div className="aspect-square rounded-2xl overflow-hidden bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] mb-4">
                 {images?.[selectedImage] ? (
                   <img
                     src={images[selectedImage]}
@@ -153,7 +153,7 @@ export default function ProductDetail() {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <Package size={64} className="text-white/10" />
+                    <Package size={64} className="text-[#17161B]/10" />
                   </div>
                 )}
               </div>
@@ -165,7 +165,7 @@ export default function ProductDetail() {
                       key={i}
                       onClick={() => setSelectedImage(i)}
                       className={`shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
-                        i === selectedImage ? 'border-brand-teal' : 'border-white/10 hover:border-white/20'
+                        i === selectedImage ? 'border-brand-teal' : 'border-[#17161B]/10 hover:border-[#17161B]/20'
                       }`}
                     >
                       <img src={img} alt="" className="w-full h-full object-cover" />
@@ -183,10 +183,10 @@ export default function ProductDetail() {
               className="flex flex-col"
             >
               {product.brand && (
-                <p className="text-brand-teal text-xs font-semibold uppercase tracking-[0.2em] mb-2">{product.brand}</p>
+                <p className="text-[#007A75] text-xs font-semibold uppercase tracking-[0.2em] mb-2">{product.brand}</p>
               )}
 
-              <h1 className="font-syne text-2xl md:text-3xl font-black text-white leading-tight">{product.name}</h1>
+              <h1 className="font-syne text-2xl md:text-3xl font-black text-[#17161B] leading-tight">{product.name}</h1>
 
               {/* Rating */}
               {avgRating && (
@@ -196,30 +196,30 @@ export default function ProductDetail() {
                       <Star
                         key={i}
                         size={14}
-                        className={i <= Math.round(avgRating) ? 'text-brand-orange fill-brand-orange' : 'text-white/15'}
+                        className={i <= Math.round(avgRating) ? 'text-[#A9540A] fill-brand-orange' : 'text-[#17161B]/15'}
                       />
                     ))}
                   </div>
-                  <span className="text-white/60 text-sm">{avgRating.toFixed(1)} ({product.reviews!.length} avis)</span>
+                  <span className="text-[#55545C] text-sm">{avgRating.toFixed(1)} ({product.reviews!.length} avis)</span>
                 </div>
               )}
 
               {/* Price */}
               <div className="flex items-baseline gap-3 mt-5">
-                <span className="text-brand-teal font-black text-3xl">{formatPrice(currentPrice)}</span>
+                <span className="text-[#007A75] font-black text-3xl">{formatPrice(currentPrice)}</span>
                 {hasDiscount && (
-                  <span className="text-white/55 text-lg line-through">{formatPrice(currentComparePrice!)}</span>
+                  <span className="text-[#55545C] text-lg line-through">{formatPrice(currentComparePrice!)}</span>
                 )}
               </div>
 
               {product.short_description && (
-                <p className="text-[#A0A0A0] text-sm mt-4 leading-relaxed">{product.short_description}</p>
+                <p className="text-[#55545C] text-sm mt-4 leading-relaxed">{product.short_description}</p>
               )}
 
               {/* Variants */}
               {product.has_variants && product.variants && product.variants.length > 0 && (
                 <div className="mt-6">
-                  <p className="text-white/60 text-xs font-semibold uppercase tracking-widest mb-3">Variante</p>
+                  <p className="text-[#55545C] text-xs font-semibold uppercase tracking-widest mb-3">Variante</p>
                   <div className="flex flex-wrap gap-2">
                     {product.variants
                       .sort((a, b) => a.sort_order - b.sort_order)
@@ -233,16 +233,16 @@ export default function ProductDetail() {
                           disabled={v.stock === 0}
                           className={`relative px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                             selectedVariant?.id === v.id
-                              ? 'bg-brand-teal/15 border-brand-teal text-brand-teal border'
+                              ? 'bg-brand-teal/15 border-brand-teal text-[#007A75] border'
                               : v.stock === 0
-                                ? 'bg-white/[0.03] border border-white/[0.06] text-white/55 cursor-not-allowed'
-                                : 'bg-white/[0.06] border border-white/10 text-white/70 hover:border-white/20'
+                                ? 'bg-[#17161B]/[0.03] border border-[#17161B]/[0.06] text-[#55545C] cursor-not-allowed'
+                                : 'bg-[#17161B]/[0.06] border border-[#17161B]/10 text-[#33323A] hover:border-[#17161B]/20'
                           }`}
                         >
                           {selectedVariant?.id === v.id && <Check size={12} className="inline mr-1.5" />}
                           {v.name}
                           {v.price !== product.price && (
-                            <span className="text-white/55 text-xs ml-1.5">{formatPrice(v.price)}</span>
+                            <span className="text-[#55545C] text-xs ml-1.5">{formatPrice(v.price)}</span>
                           )}
                           {v.stock === 0 && <span className="text-[10px] block text-red-400/60">Épuisé</span>}
                         </button>
@@ -253,17 +253,17 @@ export default function ProductDetail() {
 
               {/* Quantity + Add to cart */}
               <div className="flex items-center gap-4 mt-8">
-                <div className="flex items-center bg-white/[0.06] border border-white/10 rounded-xl">
+                <div className="flex items-center bg-[#17161B]/[0.06] border border-[#17161B]/10 rounded-xl">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="px-3 py-3 text-white/50 hover:text-white transition-colors text-lg"
+                    className="px-3 py-3 text-[#55545C] hover:text-[#17161B] transition-colors text-lg"
                   >
                     −
                   </button>
-                  <span className="w-10 text-center text-white font-bold text-sm">{quantity}</span>
+                  <span className="w-10 text-center text-[#17161B] font-bold text-sm">{quantity}</span>
                   <button
                     onClick={() => setQuantity(Math.min(currentStock, quantity + 1))}
-                    className="px-3 py-3 text-white/50 hover:text-white transition-colors text-lg"
+                    className="px-3 py-3 text-[#55545C] hover:text-[#17161B] transition-colors text-lg"
                   >
                     +
                   </button>
@@ -272,7 +272,7 @@ export default function ProductDetail() {
                 <button
                   onClick={handleAddToCart}
                   disabled={currentStock === 0}
-                  className="flex-1 flex items-center justify-center gap-2 bg-brand-teal hover:bg-brand-teal/85 disabled:bg-white/10 disabled:text-white/55 disabled:cursor-not-allowed text-[#0A0A0F] font-bold py-3.5 px-6 rounded-xl transition-all text-sm"
+                  className="flex-1 flex items-center justify-center gap-2 bg-brand-teal hover:bg-brand-teal/85 disabled:bg-[#17161B]/10 disabled:text-white/55 disabled:cursor-not-allowed text-[#0A0A0F] font-bold py-3.5 px-6 rounded-xl transition-all text-sm"
                 >
                   <ShoppingCart size={16} />
                   {currentStock === 0 ? 'Rupture de stock' : 'Ajouter au panier'}
@@ -281,24 +281,24 @@ export default function ProductDetail() {
 
               {/* Stock indicator */}
               {currentStock > 0 && currentStock <= 5 && (
-                <p className="text-brand-orange text-xs font-semibold mt-3">
+                <p className="text-[#A9540A] text-xs font-semibold mt-3">
                   ⚠ Plus que {currentStock} en stock
                 </p>
               )}
 
               {/* Trust badges */}
-              <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/[0.08]">
+              <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-[#17161B]/[0.08]">
                 <div className="flex flex-col items-center text-center gap-1.5">
-                  <Truck size={18} className="text-brand-teal" />
-                  <span className="text-white/50 text-[10px] font-semibold">Livraison Dakar</span>
+                  <Truck size={18} className="text-[#007A75]" />
+                  <span className="text-[#55545C] text-[10px] font-semibold">Livraison Dakar</span>
                 </div>
                 <div className="flex flex-col items-center text-center gap-1.5">
-                  <Shield size={18} className="text-brand-teal" />
-                  <span className="text-white/50 text-[10px] font-semibold">{product.warranty ?? 'Garanti'}</span>
+                  <Shield size={18} className="text-[#007A75]" />
+                  <span className="text-[#55545C] text-[10px] font-semibold">{product.warranty ?? 'Garanti'}</span>
                 </div>
                 <div className="flex flex-col items-center text-center gap-1.5">
-                  <Package size={18} className="text-brand-teal" />
-                  <span className="text-white/50 text-[10px] font-semibold">Emballage soigné</span>
+                  <Package size={18} className="text-[#007A75]" />
+                  <span className="text-[#55545C] text-[10px] font-semibold">Emballage soigné</span>
                 </div>
               </div>
             </motion.div>
@@ -308,8 +308,8 @@ export default function ProductDetail() {
           <div className="grid lg:grid-cols-2 gap-10 mt-16">
             {product.description && (
               <div>
-                <h2 className="text-white font-bold text-lg mb-4">Description</h2>
-                <div className="text-[#A0A0A0] text-sm leading-relaxed whitespace-pre-line">
+                <h2 className="text-[#17161B] font-bold text-lg mb-4">Description</h2>
+                <div className="text-[#55545C] text-sm leading-relaxed whitespace-pre-line">
                   {product.description}
                 </div>
               </div>
@@ -317,17 +317,17 @@ export default function ProductDetail() {
 
             {specs.length > 0 && (
               <div>
-                <h2 className="text-white font-bold text-lg mb-4">Caractéristiques</h2>
-                <div className="bg-white/[0.04] border border-white/[0.08] rounded-xl overflow-hidden">
+                <h2 className="text-[#17161B] font-bold text-lg mb-4">Caractéristiques</h2>
+                <div className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-xl overflow-hidden">
                   {specs.map(([key, value], i) => (
                     <div
                       key={key}
                       className={`flex items-center justify-between px-4 py-3 text-sm ${
-                        i < specs.length - 1 ? 'border-b border-white/[0.06]' : ''
+                        i < specs.length - 1 ? 'border-b border-[#17161B]/[0.06]' : ''
                       }`}
                     >
-                      <span className="text-white/50">{key}</span>
-                      <span className="text-white font-semibold">{value as string}</span>
+                      <span className="text-[#55545C]">{key}</span>
+                      <span className="text-[#17161B] font-semibold">{value as string}</span>
                     </div>
                   ))}
                 </div>
@@ -338,29 +338,29 @@ export default function ProductDetail() {
           {/* Reviews */}
           {product.reviews && product.reviews.length > 0 && (
             <div className="mt-16">
-              <h2 className="text-white font-bold text-lg mb-6">
+              <h2 className="text-[#17161B] font-bold text-lg mb-6">
                 Avis clients ({product.reviews.length})
               </h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {product.reviews.map((review) => (
                   <div
                     key={review.id}
-                    className="bg-white/[0.04] border border-white/[0.08] rounded-xl p-5"
+                    className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-xl p-5"
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-white font-semibold text-sm">{review.author_name}</span>
+                      <span className="text-[#17161B] font-semibold text-sm">{review.author_name}</span>
                       <div className="flex gap-0.5">
                         {[1, 2, 3, 4, 5].map((i) => (
                           <Star
                             key={i}
                             size={12}
-                            className={i <= review.rating ? 'text-brand-orange fill-brand-orange' : 'text-white/15'}
+                            className={i <= review.rating ? 'text-[#A9540A] fill-brand-orange' : 'text-[#17161B]/15'}
                           />
                         ))}
                       </div>
                     </div>
                     {review.comment && (
-                      <p className="text-white/50 text-sm leading-relaxed">{review.comment}</p>
+                      <p className="text-[#55545C] text-sm leading-relaxed">{review.comment}</p>
                     )}
                   </div>
                 ))}

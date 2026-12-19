@@ -5,12 +5,12 @@ import { ArrowRight, CheckCircle } from 'lucide-react';
 const chips = ['Sites Web', 'Apps Mobiles', 'Branding', 'Motion Design'];
 
 const titleWords = [
-  { text: 'Votre', color: 'text-white' },
-  { text: 'présence', color: 'text-white' },
+  { text: 'Votre', color: 'text-[#17161B]' },
+  { text: 'présence', color: 'text-[#17161B]' },
   { text: 'digitale,', gradient: true },
-  { text: 'livrée', color: 'text-white' },
-  { text: 'en', color: 'text-white' },
-  { text: '7 jours.', color: 'text-brand-orange' },
+  { text: 'livrée', color: 'text-[#17161B]' },
+  { text: 'en', color: 'text-[#17161B]' },
+  { text: '7 jours.', color: 'text-[#A9540A]' },
 ];
 
 const containerVariants = {
@@ -57,20 +57,20 @@ function HeroMockup() {
 
       {/* ── Browser mockup ── */}
       <motion.div
-        className="relative w-full max-w-[420px] bg-[#0C1018] border border-white/10 rounded-2xl overflow-hidden shadow-2xl"
+        className="relative w-full max-w-[420px] bg-[#F6F7F9] border border-[#17161B]/10 rounded-2xl overflow-hidden shadow-2xl"
         initial={{ opacity: 0, y: 50, rotateY: -8 }}
         animate={{ opacity: 1, y: 0, rotateY: 0 }}
         transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        style={{ perspective: 1200, transformStyle: 'preserve-3d', boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)' }}
+        style={{ perspective: 1200, transformStyle: 'preserve-3d', boxShadow: '0 40px 80px rgba(23,22,27,0.15), 0 0 0 1px rgba(23,22,27,0.06)' }}
       >
         {/* Browser chrome */}
-        <div className="flex items-center gap-2 px-4 py-3 bg-[#13181F] border-b border-white/[0.07]">
+        <div className="flex items-center gap-2 px-4 py-3 bg-[#F6F7F9] border-b border-[#17161B]/[0.07]">
           <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-          <div className="ml-3 flex-1 bg-white/[0.06] rounded-full h-5 flex items-center px-3 gap-1.5">
+          <div className="ml-3 flex-1 bg-[#17161B]/[0.06] rounded-full h-5 flex items-center px-3 gap-1.5">
             <div className="w-1.5 h-1.5 rounded-full bg-brand-teal/60" />
-            <span className="text-white/55 text-[9px] font-mono tracking-wide">graphiquemotion.com</span>
+            <span className="text-[#55545C] text-[9px] font-mono tracking-wide">graphiquemotion.com</span>
           </div>
         </div>
 
@@ -84,7 +84,7 @@ function HeroMockup() {
             </div>
             <div className="flex gap-2.5">
               {[40, 32, 24].map((w, i) => (
-                <div key={i} className="h-1.5 bg-white/[0.12] rounded-full" style={{ width: w }} />
+                <div key={i} className="h-1.5 bg-[#17161B]/[0.12] rounded-full" style={{ width: w }} />
               ))}
               <div className="w-16 h-5 bg-brand-teal/30 rounded-full" />
             </div>
@@ -96,14 +96,14 @@ function HeroMockup() {
             style={{ background: 'linear-gradient(135deg, rgba(0,178,170,0.08) 0%, rgba(55,138,221,0.05) 100%)', border: '1px solid rgba(0,178,170,0.12)' }}
           >
             <div className="space-y-2 mb-4">
-              <div className="w-4/5 h-4 bg-white/25 rounded-full" />
+              <div className="w-4/5 h-4 bg-[#17161B]/25 rounded-full" />
               <div className="w-3/5 h-4 bg-brand-teal/50 rounded-full" />
-              <div className="w-2/3 h-2.5 bg-white/[0.1] rounded-full mt-3" />
-              <div className="w-1/2 h-2.5 bg-white/[0.07] rounded-full" />
+              <div className="w-2/3 h-2.5 bg-[#17161B]/[0.1] rounded-full mt-3" />
+              <div className="w-1/2 h-2.5 bg-[#17161B]/[0.07] rounded-full" />
             </div>
             <div className="flex gap-2">
               <div className="w-24 h-7 bg-brand-teal/70 rounded-full" />
-              <div className="w-20 h-7 bg-white/[0.08] border border-white/10 rounded-full" />
+              <div className="w-20 h-7 bg-[#17161B]/[0.08] border border-[#17161B]/10 rounded-full" />
             </div>
             {/* Decorative dot grid */}
             <div
@@ -128,7 +128,7 @@ function HeroMockup() {
                 style={{ background: color + '12', border: `1px solid ${color}25` }}
               >
                 <span className="text-xs font-black font-montserrat" style={{ color }}>{val}</span>
-                <span className="text-[9px] text-white/55 mt-0.5">{label}</span>
+                <span className="text-[9px] text-[#55545C] mt-0.5">{label}</span>
               </div>
             ))}
           </div>
@@ -145,25 +145,25 @@ function HeroMockup() {
                 style={{ background: color + '0D', border: `1px solid ${color}20` }}
               >
                 <span className="text-sm">{icon}</span>
-                <span className="text-[9px] font-semibold text-white/60">{title}</span>
+                <span className="text-[9px] font-semibold text-[#55545C]">{title}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Bottom status bar */}
-        <div className="px-5 py-2.5 bg-[#13181F] border-t border-white/[0.05] flex items-center justify-between">
+        <div className="px-5 py-2.5 bg-[#F6F7F9] border-t border-[#17161B]/[0.05] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <div className="w-1.5 h-1.5 rounded-full bg-[#28C840]" />
-            <span className="text-[9px] text-white/55">En ligne</span>
+            <span className="text-[9px] text-[#55545C]">En ligne</span>
           </div>
-          <span className="text-[9px] text-white/55">PageSpeed 98/100</span>
+          <span className="text-[9px] text-[#55545C]">PageSpeed 98/100</span>
         </div>
       </motion.div>
 
       {/* ── Floating phone mockup ── */}
       <motion.div
-        className="absolute -right-10 top-1/2 -translate-y-1/2 w-[72px] bg-[#0C1018] border border-white/10 rounded-[18px] overflow-hidden shadow-xl hidden xl:block"
+        className="absolute -right-10 top-1/2 -translate-y-1/2 w-[72px] bg-[#F6F7F9] border border-[#17161B]/10 rounded-[18px] overflow-hidden shadow-xl hidden xl:block"
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0, y: ['-52%', '-58%', '-52%'] }}
         transition={{
@@ -171,23 +171,23 @@ function HeroMockup() {
           x: { delay: 0.9, duration: 0.6 },
           y: { delay: 1.5, duration: 4, repeat: Infinity, ease: 'easeInOut' },
         }}
-        style={{ boxShadow: '0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06)' }}
+        style={{ boxShadow: '0 20px 40px rgba(23,22,27,0.12), 0 0 0 1px rgba(23,22,27,0.06)' }}
       >
         {/* Phone status bar */}
-        <div className="h-3 bg-[#13181F] flex items-center justify-center">
-          <div className="w-6 h-1 bg-white/20 rounded-full" />
+        <div className="h-3 bg-[#F6F7F9] flex items-center justify-center">
+          <div className="w-6 h-1 bg-[#17161B]/20 rounded-full" />
         </div>
         {/* Phone screen */}
         <div className="p-2 space-y-1.5">
           <div className="w-full h-10 rounded-lg" style={{ background: 'linear-gradient(135deg, rgba(0,178,170,0.2), rgba(55,138,221,0.1))' }} />
           {[1, 2, 3].map(i => (
-            <div key={i} className="w-full h-2 bg-white/10 rounded-full" style={{ width: `${80 - i * 10}%` }} />
+            <div key={i} className="w-full h-2 bg-[#17161B]/10 rounded-full" style={{ width: `${80 - i * 10}%` }} />
           ))}
           <div className="w-full h-5 bg-brand-teal/30 rounded-lg mt-2" />
         </div>
         {/* Home indicator */}
-        <div className="h-3 bg-[#13181F] flex items-center justify-center">
-          <div className="w-5 h-1 bg-white/20 rounded-full" />
+        <div className="h-3 bg-[#F6F7F9] flex items-center justify-center">
+          <div className="w-5 h-1 bg-[#17161B]/20 rounded-full" />
         </div>
       </motion.div>
 
@@ -208,7 +208,7 @@ function HeroMockup() {
           animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
           transition={{ duration: 1.8, repeat: Infinity }}
         />
-        <span className="text-white text-xs font-semibold">Livré en 7 jours</span>
+        <span className="text-[#17161B] text-xs font-semibold">Livré en 7 jours</span>
       </motion.div>
 
       {/* ── Floating badge: Projets ── */}
@@ -225,14 +225,14 @@ function HeroMockup() {
       >
         <div className="flex -space-x-1.5">
           {['#00B2AA', '#F5821F', '#378ADD'].map((c, i) => (
-            <div key={i} className="w-5 h-5 rounded-full border border-black/60 flex items-center justify-center text-[7px] font-bold text-white" style={{ background: c }}>
+            <div key={i} className="w-5 h-5 rounded-full border border-black/60 flex items-center justify-center text-[7px] font-bold text-[#17161B]" style={{ background: c }}>
               {['MD', 'AB', 'CK'][i]}
             </div>
           ))}
         </div>
         <div>
-          <div className="text-white text-xs font-bold">50+ projets</div>
-          <div className="text-white/60 text-[10px]">Clients satisfaits</div>
+          <div className="text-[#17161B] text-xs font-bold">50+ projets</div>
+          <div className="text-[#55545C] text-[10px]">Clients satisfaits</div>
         </div>
       </motion.div>
 
@@ -250,9 +250,9 @@ function HeroMockup() {
       >
         <CheckCircle size={13} className="text-[#7F77DD]" />
         <div>
-          <div className="text-white text-[10px] font-bold">Qualité garantie</div>
+          <div className="text-[#17161B] text-[10px] font-bold">Qualité garantie</div>
           <div className="flex gap-0.5 mt-0.5">
-            {[1,2,3,4,5].map(i => <div key={i} className="w-1.5 h-1.5 rounded-full" style={{ background: i <= 5 ? '#F5821F' : 'rgba(255,255,255,0.15)' }} />)}
+            {[1,2,3,4,5].map(i => <div key={i} className="w-1.5 h-1.5 rounded-full" style={{ background: i <= 5 ? '#F5821F' : 'rgba(23,22,27,0.15)' }} />)}
           </div>
         </div>
       </motion.div>
@@ -273,7 +273,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-black"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-white"
     >
       {/* Dot grid */}
       <div
@@ -349,14 +349,14 @@ export default function Hero() {
 
             {/* Subtitle */}
             <motion.p
-              className="text-[#A0A0A0] text-lg md:text-xl max-w-lg mb-10 leading-relaxed"
+              className="text-[#55545C] text-lg md:text-xl max-w-lg mb-10 leading-relaxed"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
             >
               On crée des sites qui vendent, des apps qui convertissent.
               <br />
-              <span className="text-white/50 text-base">Livré en 7 jours. Sans jargon, sans mauvaises surprises.</span>
+              <span className="text-[#55545C] text-base">Livré en 7 jours. Sans jargon, sans mauvaises surprises.</span>
             </motion.p>
 
             {/* Service chips */}
@@ -368,7 +368,7 @@ export default function Hero() {
                   variants={chipVariants}
                   initial="hidden"
                   animate="visible"
-                  className="text-xs font-semibold px-4 py-2 rounded-full border border-brand-teal/30 text-brand-teal bg-brand-teal/8 cursor-default"
+                  className="text-xs font-semibold px-4 py-2 rounded-full border border-brand-teal/30 text-[#007A75] bg-brand-teal/8 cursor-default"
                   whileHover={{ scale: 1.05, backgroundColor: 'rgba(0,178,170,0.15)' }}
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                 >
@@ -402,8 +402,8 @@ export default function Hero() {
 
               <motion.a
                 href="#contact"
-                className="inline-flex items-center justify-center bg-white/5 border border-white/15 text-white font-semibold py-4 px-8 rounded-full text-sm cursor-pointer"
-                whileHover={{ scale: 1.04, backgroundColor: 'rgba(255,255,255,0.1)', borderColor: 'rgba(255,255,255,0.3)' }}
+                className="inline-flex items-center justify-center bg-[#17161B]/5 border border-[#17161B]/15 text-[#17161B] font-semibold py-4 px-8 rounded-full text-sm cursor-pointer"
+                whileHover={{ scale: 1.04, backgroundColor: 'rgba(23,22,27,0.1)', borderColor: 'rgba(23,22,27,0.3)' }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               >
@@ -434,7 +434,7 @@ export default function Hero() {
                   >
                     {s.value}
                   </motion.span>
-                  <span className="text-[#A0A0A0] text-sm mt-1.5">{s.label}</span>
+                  <span className="text-[#55545C] text-sm mt-1.5">{s.label}</span>
                 </motion.div>
               ))}
             </div>
@@ -467,7 +467,7 @@ export default function Hero() {
             />
           </defs>
           <text
-            style={{ fontSize: '9.5px', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, letterSpacing: '0.22em', fill: 'rgba(255,255,255,0.55)' }}
+            style={{ fontSize: '9.5px', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, letterSpacing: '0.22em', fill: 'rgba(23,22,27,0.55)' }}
           >
             <textPath href="#circle-path">
               GRAPHIQUE&MOTION • PREMIUM • DIGITAL •
@@ -481,7 +481,7 @@ export default function Hero() {
             animate={{ scale: [1, 1.08, 1] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-brand-teal" stroke="currentColor" strokeWidth={2}>
+            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-[#007A75]" stroke="currentColor" strokeWidth={2}>
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </motion.div>
