@@ -107,7 +107,7 @@ export default function AdminTirage() {
     const c = confettis.current; if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     c.width = window.innerWidth; c.height = window.innerHeight;
     const g = c.getContext('2d')!;
-    const ps = Array.from({ length: 220 }, () => ({
+    const ps = Array.from({ length: 420 }, () => ({
       x: c.width / 2 + (Math.random() - 0.5) * 120, y: c.height * 0.55,
       vx: (Math.random() - 0.5) * 17, vy: -Math.random() * 19 - 5, r: Math.random() * 6.3,
       s: 8 + Math.random() * 9, col: PALETTE[Math.floor(Math.random() * PALETTE.length)],
@@ -115,7 +115,7 @@ export default function AdminTirage() {
     const t0 = performance.now();
     const pas = (t: number) => {
       g.clearRect(0, 0, c.width, c.height);
-      if (t - t0 > 4000) return;
+      if (t - t0 > 5000) return;
       for (const p of ps) {
         p.vy += 0.34; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += 0.18;
         g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.col; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore();
@@ -138,8 +138,8 @@ export default function AdminTirage() {
     let ticket = aleatoire(total), index = 0;
     while (ticket >= liste[index].poids) { ticket -= liste[index].poids; index++; }
 
-    // défilé : des noms en désordre, puis le nom tiré à l'arrivée
-    const fin = 90;
+    // défilé : des noms en désordre qui accélèrent, le nom tiré n'apparaît qu'à l'explosion
+    const fin = 110;
     const suite: string[] = [];
     for (let i = 0; i < fin + 3; i++) {
       let n = liste[aleatoire(liste.length)].nom;
@@ -150,28 +150,29 @@ export default function AdminTirage() {
     setBande(suite);
     placer(2);
 
-    const t0 = performance.now(), duree = 11000;
+    const t0 = performance.now(), duree = 7000;
     let dernier = 2;
     const pas = (t: number) => {
       const k = Math.min(1, Math.max(0, (t - t0) / duree));
-      placer(2 + (fin - 2) * (1 - Math.pow(1 - k, 4)));
-      const cran = Math.round(position.current);
-      if (cran !== dernier) { dernier = cran; son(500 + 500 * k, 0.05, 0.05 + 0.05 * k); }
-      if (k < 1) { requestAnimationFrame(pas); return; }
-      // un temps de silence avant l'annonce
-      window.setTimeout(() => {
-        const nom = liste[index].nom, rang = resultats.length;
-        const heure = new Date().toLocaleString('fr-FR');
-        setEtat((e) => ({
-          ...e,
-          resultats: { ...e.resultats, [lot]: [...e.resultats[lot], nom] },
-          journal: [...e.journal, `${heure} · ${infoLot.nom} · ${RANGS[rang]} : ${nom} (${liste.length} participants, ${total} chances)`],
-        }));
-        setAnnonce({ nom, rang });
-        setBoom(true);
-        setTourne(false);
-        feter();
-      }, 1200);
+      if (k < 1) {
+        placer(2 + (fin - 3) * (0.5 * k + 0.5 * k * k));
+        const cran = Math.round(position.current);
+        if (cran !== dernier) { dernier = cran; son(350 + 900 * k * k, 0.05, 0.04 + 0.12 * k); }
+        requestAnimationFrame(pas);
+        return;
+      }
+      placer(fin);
+      const nom = liste[index].nom, rang = resultats.length;
+      const heure = new Date().toLocaleString('fr-FR');
+      setEtat((e) => ({
+        ...e,
+        resultats: { ...e.resultats, [lot]: [...e.resultats[lot], nom] },
+        journal: [...e.journal, `${heure} · ${infoLot.nom} · ${RANGS[rang]} : ${nom} (${liste.length} participants, ${total} chances)`],
+      }));
+      setAnnonce({ nom, rang });
+      setBoom(true);
+      setTourne(false);
+      feter();
     };
     requestAnimationFrame(pas);
   }
@@ -238,7 +239,7 @@ export default function AdminTirage() {
   );
 
   const explosion = boom && annonce && (
-    <button type="button" onClick={() => setBoom(false)} className="fixed inset-0 z-[110] flex items-center justify-center bg-white/95 p-6 animate-in fade-in zoom-in-50 duration-500">
+    <button type="button" onClick={() => setBoom(false)} className="fixed inset-0 z-[110] flex items-center justify-center bg-white/95 p-6 animate-in fade-in zoom-in-50 duration-150">
       <span className="block max-w-full text-center">
         <span className="block text-6xl">🎉</span>
         <span className="mt-3 block text-sm font-black uppercase tracking-[0.25em]" style={{ color: infoLot.couleur }}>{RANGS[annonce.rang]} · Lot {infoLot.nom}</span>
@@ -287,23 +288,67 @@ export default function AdminTirage() {
 
   const toile = <canvas ref={confettis} className="pointer-events-none fixed inset-0 z-[120]" aria-hidden />;
 
+  const logo = (
+    <div className="relative mx-auto h-[92px] w-[162px] overflow-hidden">
+      <img src="/concours/logo-gm.jpg" alt="Graphique & Motion" className="absolute max-w-none mix-blend-multiply" style={{ width: 225, left: -31.5, top: -53 }} />
+    </div>
+  );
+
+  const decor = (
+    <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
+      <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-brand-teal/20 blur-3xl" />
+      <div className="absolute -right-40 top-1/4 h-[480px] w-[480px] rounded-full bg-brand-orange/20 blur-3xl" />
+      <div className="absolute -bottom-48 left-1/3 h-[480px] w-[480px] rounded-full bg-[#378ADD]/20 blur-3xl" />
+      {Array.from({ length: 46 }, (_, i) => (
+        <span key={i} className="absolute rounded-sm motion-safe:animate-pulse"
+          style={{
+            left: `${(i * 37 + 3) % 100}%`, top: `${(i * 61 + 7) % 100}%`, width: 8 + (i % 4) * 4, height: 5 + (i % 3) * 3,
+            background: PALETTE[i % PALETTE.length], opacity: 0.55, transform: `rotate(${(i * 47) % 360}deg)`,
+            animationDelay: `${(i % 7) * 0.3}s`,
+          }} />
+      ))}
+    </div>
+  );
+
   if (direct) {
     return (
-      <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#FAFAFC]">
+      <div className="fixed inset-0 z-[100] overflow-y-auto bg-white">
+        {decor}
         {toile}
         {explosion}
-        <div className="min-h-full flex flex-col justify-center gap-5 p-4 max-w-2xl mx-auto">
-          <button onClick={() => setDirect(false)} disabled={tourne} className="absolute top-3 right-3 p-2 text-black/30 hover:text-black" aria-label="Quitter le mode direct">
-            <Minimize2 size={20} />
-          </button>
-          <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-teal">Graphique & Motion</p>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#16161B]">Tirage au sort : gagnez votre site web</h1>
+        <button onClick={() => setDirect(false)} disabled={tourne} className="fixed top-3 right-3 z-10 p-2 text-black/30 hover:text-black" aria-label="Quitter le mode direct">
+          <Minimize2 size={20} />
+        </button>
+        <div className="relative min-h-full mx-auto grid max-w-[1500px] items-center gap-8 p-4 lg:grid-cols-[1fr_minmax(0,576px)_1fr]">
+          <div className="hidden lg:block">
+            <img src="/concours/affiche-jeu-concours.jpg" alt="Affiche du jeu concours"
+              className="mx-auto w-full max-w-[360px] -rotate-3 rounded-3xl border-8 border-white shadow-[0_30px_70px_-25px_rgba(0,0,0,0.45)]" />
           </div>
-          {onglets}
-          {defile}
-          {bouton}
-          {podium}
+          <div className="space-y-4">
+            <div className="text-center">
+              {logo}
+              <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#E5233D] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white">
+                <span className="h-2 w-2 rounded-full bg-white motion-safe:animate-pulse" /> En direct
+              </p>
+              <h1 className="mt-2 text-2xl sm:text-3xl font-black text-[#16161B]">Gagnez votre <span className="bg-gradient-to-r from-brand-teal to-[#378ADD] bg-clip-text text-transparent">site web</span></h1>
+            </div>
+            {onglets}
+            <div className={tourne ? 'scale-[1.04] transition-transform duration-[7000ms] ease-in' : 'transition-transform duration-150'}>{defile}</div>
+            {bouton}
+          </div>
+          <div className="space-y-4">
+            {LOTS.map((l, i) => (
+              <div key={l.id} className="rounded-3xl bg-white/90 p-5 shadow-[0_20px_50px_-28px_rgba(0,0,0,0.4)] border-l-[6px]" style={{ borderColor: l.couleur }}>
+                <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: l.couleur }}>Lot {i + 1} · {l.nom}</p>
+                <p className="mt-1 font-black text-[#16161B]">{l.id === 'creation' ? 'Un site web neuf' : 'Votre site entièrement refait'}</p>
+                <p className="mt-1 text-sm text-gray-500">Domaine, hébergement et maintenance compris pendant 1 an</p>
+                {etat.resultats[l.id][0] && (
+                  <p className="mt-3 flex items-center gap-2 font-black text-[#16161B] break-all"><Trophy size={16} className="shrink-0 text-[#F5A623]" /> {etat.resultats[l.id][0]}</p>
+                )}
+              </div>
+            ))}
+            {podium}
+          </div>
         </div>
       </div>
     );
