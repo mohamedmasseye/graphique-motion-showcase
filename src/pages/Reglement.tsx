@@ -124,6 +124,7 @@ export default function Reglement() {
               ))}
 
               <p className="pt-6 border-t border-[#17161B]/10 text-[#55545C] text-sm">Fait à Dakar, le {CONCOURS.reglementVersion}.</p>
+              <p className="-mt-6 text-[#6B6A72] text-xs">Article 4 mis à jour le 21 décembre 2026.</p>
 
               <div className="rounded-2xl border border-[#17161B]/10 bg-[#17161B]/[0.02] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
                 <div>

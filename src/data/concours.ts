@@ -12,7 +12,7 @@ export const CONCOURS = {
   tiktok: 'https://www.tiktok.com/@graphiquemotion',
   path: '/concours',
   reglementPath: '/concours/reglement',
-  reglementVersion: '14 décembre 2026',
+  reglementVersion: '21 décembre 2026',
 };
 
 /** Gagnants tirés au sort en direct le 19 décembre 2026. */
