@@ -22,7 +22,7 @@ const du = (id: string, vues: string[], plus: Partial<Vitrine> = {}): Vitrine =>
 
 /* L'ordre des lignes est l'ordre d'affichage. */
 export const VITRINE: Record<string, Vitrine> = {
-  'siate-web-agriuni': du('agriuni', ['agriuni_3', 'agriuni_2', 'ag_carte', 'ag_ouvert']),
+  'siate-web-agriuni': du('agriuni', ['agriuni_3', 'agriuni_2', 'ag_carte', 'ag_cartes']),
   'dakar-store-express': du('dakar', ['dakar_2', 'dakar_3'], { sansOutils: true }),
   'gt-sup-academy': du('sup', ['sup_2']),
   'nfp-sea-food': du('nfp', ['nfp_3', 'nfp_2'], { horsLigne: true, sansOutils: true }),
@@ -35,6 +35,12 @@ export const VITRINE: Record<string, Vitrine> = {
 export const REGROUPES: Record<string, string> = {
   'daara-serigne-mor-diop-site': 'daara-serigne-mor-diop-app',
   'daara-serigne-mor-diop-webapp': 'daara-serigne-mor-diop-app',
+};
+
+/* Visuels corrigés : coordonnées des clients masquées, captures d'un autre projet retirées. */
+const CORRIGES: Record<string, Partial<PortfolioProject>> = {
+  'affiche-caravane': { image: '/gm/caravane.webp', images: [] },
+  'platform-manko-gungue-gainde-yi': { images: ['/gm/manko_2.webp'], og_image: null },
 };
 
 const SUP = PROJETS.find((p) => p.id === 'sup')!;
@@ -58,9 +64,12 @@ function rang(p: PortfolioProject): number {
   return c === 'logo' || c === 'branding' ? 100 : c === 'event' ? 300 : 200;
 }
 
+/* Ces fichiers sont gardés un an par les navigateurs : le numéro force la version aux coordonnées masquées. */
+const frais = (u: string) => (u?.startsWith('/lovable-uploads/') ? `${u}?v=2` : u);
+
 /** Projets à afficher : les plus beaux sites d'abord, Manko Gungué Gaïndé Yi en dernier. */
 export function ranger(liste: PortfolioProject[]): PortfolioProject[] {
-  const base = liste.filter((p) => !REGROUPES[p.slug]);
+  const base = liste.filter((p) => !REGROUPES[p.slug]).map((p) => ({ ...p, image: frais(p.image), ...CORRIGES[p.slug] }));
   if (base.length && !base.some((p) => p.slug === GT_SUP.slug)) base.push(GT_SUP);
   return base.sort((a, b) => rang(a) - rang(b) || a.sort_order - b.sort_order);
 }

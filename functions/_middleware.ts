@@ -63,6 +63,7 @@ async function loadProject(env: Env, slug: string): Promise<Project | null | 'er
     if (!r.ok) return 'error';
     const rows = (await r.json()) as Project[];
     if (!rows.length) return null;
+    if (slug === 'affiche-caravane') return { ...rows[0], og_image: '/gm/caravane.webp' };  // numéros masqués
     return APERCUS[slug] ? { ...rows[0], og_image: `/gm/${APERCUS[slug]}_pc.webp` } : rows[0];
   } catch { return 'error'; }
 }
@@ -72,6 +73,7 @@ function projectHtml(shell: string, pr: Project, url: string): string {
   const title = t.includes(NAME) ? t : `${t} | ${NAME}`;
   const desc = (pr.seo_description || pr.short_description || pr.description || `${pr.title} — ${NAME}`).slice(0, 300);
   let img = pr.og_image || pr.image || `${SITE}/og-image.png`;
+  if (img.startsWith('/lovable-uploads/')) img += '?v=2';  // version aux coordonnées masquées
   if (img.startsWith('/')) img = SITE + img;
   let h = withCanonical(shell, url);
   h = setTag(h, /<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
