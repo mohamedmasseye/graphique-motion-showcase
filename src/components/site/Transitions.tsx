@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Bars from './Bars';
-import { bars, clearBars } from '@/lib/bars';
+import { bars, calm, clearBars } from '@/lib/bars';
 
 const HORS = /^\/(admin|checkout|paiement|gm-studio|oauth)/;
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -46,6 +46,11 @@ export default function Transitions() {
       if (HORS.test(a.pathname) || HORS.test(location.pathname) || /\.\w{2,5}$/.test(a.pathname)) return;
       e.preventDefault();
       if (occupe) return;
+      if (a.pathname === location.pathname && a.hash && a.closest('#page')) {
+        history.replaceState(history.state, '', a.hash);
+        document.getElementById(decodeURIComponent(a.hash.slice(1)))?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+        return;
+      }
       const vers = a.pathname + a.search + a.hash;
       const meme = a.pathname === location.pathname;
       const menu = a.closest('#mm');

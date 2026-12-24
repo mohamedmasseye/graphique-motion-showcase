@@ -18,7 +18,6 @@ const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const About = lazy(() => import('./pages/About'));
 const Founder = lazy(() => import('./pages/Founder'));
 const Process = lazy(() => import('./pages/Process'));
-const PricingPage = lazy(() => import('./pages/PricingPage'));
 const Blog = lazy(() => import('./pages/Blog'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -112,18 +111,19 @@ const App = () => (
               <Route path="/a-propos" element={<About />} />
               <Route path="/a-propos/mohamed-diop" element={<Founder />} />
               <Route path="/processus" element={<Process />} />
-              <Route path="/tarifs" element={<PricingPage />} />
+              <Route path="/tarifs" element={<Navigate to="/services" replace />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<Blog />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/concours" element={<Concours />} />
               <Route path="/concours/reglement" element={<Reglement />} />
+              <Route path="/boutique" element={<Boutique />} />
+              <Route path="/boutique/:slug" element={<ProductDetail />} />
+              <Route path="*" element={<NotFound />} />
               <Route path="/reglement" element={<Navigate to="/concours/reglement" replace />} />
             </Route>
 
-            {/* ═══ Boutique (standalone layout) ═══ */}
-            <Route path="/boutique" element={<Boutique />} />
-            <Route path="/boutique/:slug" element={<ProductDetail />} />
+            {/* ═══ Paiement (plein écran) ═══ */}
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/paiement" element={<PaymentReturn />} />
 
@@ -150,7 +150,6 @@ const App = () => (
             </Route>
 
             {/* 404 */}
-            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

@@ -2,11 +2,9 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal, ShoppingBag, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import PageTop from '@/components/site/PageTop';
 import ProductCard from '@/components/ProductCard';
 import CartDrawer from '@/components/CartDrawer';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import { useProducts, useCategories } from '@/hooks/useProducts';
 import { useCartStore } from '@/store/cartStore';
 
@@ -33,34 +31,15 @@ export default function Boutique() {
 
   return (
     <>
-      <Navbar />
       <CartDrawer />
 
-      <main className="min-h-screen bg-white pt-24 pb-16">
-        {/* Hero Banner */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,178,170,0.08)_0%,transparent_60%)]" />
-          <div className="container mx-auto px-4 py-12 md:py-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="text-[#007A75] text-sm font-semibold uppercase tracking-[0.2em] mb-3">Boutique</p>
-              <h1 className="font-syne text-4xl md:text-6xl font-black text-[#17161B] leading-none tracking-tight">
-                Équipement <span className="text-[#A9540A]">pro</span> pour créateurs.
-              </h1>
-              <p className="mt-4 text-[#55545C] text-lg max-w-xl">
-                Caméras, micros, éclairages, trépieds — tout ce qu'il faut pour vos vidéos, lives TikTok et productions.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+      <div className="shop">
+        <PageTop lignes={['Le matériel', 'des créateurs.']} texte="Caméras, micros, éclairages et trépieds pour vos vidéos, vos lives et vos productions." fond="#E6E1D5" encre="#0B2B2E" />
 
         <div className="container mx-auto px-4">
           {/* Filters Bar */}
           <motion.div
-            className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-8 sticky top-20 z-30 bg-white/90 backdrop-blur-xl py-4 -mx-4 px-4 border-b border-[#17161B]/[0.06]"
+            className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-8 barre"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
@@ -70,7 +49,7 @@ export default function Boutique() {
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#55545C]" />
               <input
                 type="text"
-                placeholder="Rechercher un produit..."
+                aria-label="Rechercher un produit" placeholder="Rechercher un produit"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 bg-[#17161B]/[0.06] border border-[#17161B]/10 rounded-xl text-[#17161B] text-sm placeholder:text-[#55545C] focus:outline-none focus:ring-2 focus:ring-brand-teal/40 focus:border-brand-teal/40 transition-all"
@@ -108,6 +87,7 @@ export default function Boutique() {
               {/* Sort */}
               <div className="relative">
                 <select
+                  aria-label="Trier les produits"
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortOption)}
                   className="appearance-none bg-[#17161B]/[0.06] border border-[#17161B]/10 rounded-xl text-[#17161B] text-xs font-semibold pl-3 pr-8 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-teal/40 cursor-pointer"
@@ -123,6 +103,7 @@ export default function Boutique() {
               {/* Cart button */}
               <button
                 onClick={openCart}
+                aria-label={`Ouvrir le panier (${cartItemCount})`}
                 className="relative p-2.5 bg-[#17161B]/[0.06] border border-[#17161B]/10 rounded-xl hover:bg-[#17161B]/[0.1] transition-colors"
               >
                 <ShoppingBag size={18} className="text-[#55545C]" />
@@ -178,10 +159,8 @@ export default function Boutique() {
             </>
           )}
         </div>
-      </main>
+      </div>
 
-      <Footer />
-      <WhatsAppButton />
     </>
   );
 }

@@ -16,15 +16,16 @@ export interface PoleSite {
   texte: string;
   points: string[];
   image: string;
+  services: string[];
 }
 
 export const POLES_SITE: PoleSite[] = [
-  { id: 'branding', icon: 'pen', titre: 'Branding & identité visuelle', court: 'Branding', bref: 'Logo, charte, rebranding', texte: 'Construire, clarifier et faire évoluer l’identité de votre marque.', points: ['Logos et identités visuelles', 'Chartes graphiques', 'Rebranding'], image: 'globalmarket' },
-  { id: 'reseaux', icon: 'share', titre: 'Digital & community management', court: 'Réseaux', bref: 'Vos réseaux, animés et suivis', texte: 'Développer et animer votre présence sur les réseaux sociaux.', points: ['Stratégie et calendrier', 'Création et publication', 'Bilan et recommandations'], image: 'reseaux' },
-  { id: 'video', icon: 'video', titre: 'Production audiovisuelle', court: 'Vidéo', bref: 'Photo, vidéo, motion design', texte: 'Des photos et des vidéos adaptées à chaque plateforme.', points: ['Shooting photo et vidéo', 'Reels, TikTok, formats courts', 'Montage et motion design'], image: 'video' },
-  { id: 'evenements', icon: 'cal', titre: 'Communication événementielle', court: 'Événements', bref: 'Avant, pendant et après', texte: 'La communication avant, pendant et après votre événement.', points: ['Identité et supports', 'Couverture photo et vidéo', 'Contenus en direct'], image: 'manko_affiche' },
-  { id: 'print', icon: 'print', titre: 'Print & supports', court: 'Print', bref: 'Conçus, imprimés, livrés', texte: 'Vos supports physiques conçus, produits et livrés.', points: ['Cartes, flyers, catalogues', 'Bâches et signalétique', 'Goodies et textiles'], image: 'ag_carte' },
-  { id: 'web', icon: 'globe', titre: 'Digital solutions & web', court: 'Sites web', bref: 'Sites, boutiques, applications', texte: 'Des outils numériques qui améliorent votre visibilité et vos ventes.', points: ['Sites vitrines et e-commerce', 'Applications web et mobiles', 'Automatisation et maintenance'], image: 'dakar_pc' },
+  { id: 'branding', icon: 'pen', titre: 'Branding & identité visuelle', court: 'Branding', bref: 'Logo, charte, rebranding', texte: 'Construire, clarifier et faire évoluer l’identité de votre marque.', points: ['Logos et identités visuelles', 'Chartes graphiques', 'Rebranding'], image: 'globalmarket', services: ['branding-identite'] },
+  { id: 'reseaux', icon: 'share', titre: 'Digital & community management', court: 'Réseaux', bref: 'Vos réseaux, animés et suivis', texte: 'Développer et animer votre présence sur les réseaux sociaux.', points: ['Stratégie et calendrier', 'Création et publication', 'Bilan et recommandations'], image: 'reseaux', services: [] },
+  { id: 'video', icon: 'video', titre: 'Production audiovisuelle', court: 'Vidéo', bref: 'Photo, vidéo, motion design', texte: 'Des photos et des vidéos adaptées à chaque plateforme.', points: ['Shooting photo et vidéo', 'Reels, TikTok, formats courts', 'Montage et motion design'], image: 'video', services: [] },
+  { id: 'evenements', icon: 'cal', titre: 'Communication événementielle', court: 'Événements', bref: 'Avant, pendant et après', texte: 'La communication avant, pendant et après votre événement.', points: ['Identité et supports', 'Couverture photo et vidéo', 'Contenus en direct'], image: 'manko_affiche', services: [] },
+  { id: 'print', icon: 'print', titre: 'Print & supports', court: 'Print', bref: 'Conçus, imprimés, livrés', texte: 'Vos supports physiques conçus, produits et livrés.', points: ['Cartes, flyers, catalogues', 'Bâches et signalétique', 'Goodies et textiles'], image: 'ag_carte', services: ['design-graphique'] },
+  { id: 'web', icon: 'globe', titre: 'Digital solutions & web', court: 'Sites web', bref: 'Sites, boutiques, applications', texte: 'Des outils numériques qui améliorent votre visibilité et vos ventes.', points: ['Sites vitrines et e-commerce', 'Applications web et mobiles', 'Automatisation et maintenance'], image: 'dakar_pc', services: ['creation-site-web', 'ecommerce', 'developpement-web', 'solutions-digitales', 'ia-automatisation'] },
 ];
 
 export interface ProjetSite {
@@ -35,16 +36,18 @@ export interface ProjetSite {
   fond: string;
   encre?: string;
   alt: string;
+  fiche?: string;
+  lien?: string;
 }
 
 export const PROJETS: ProjetSite[] = [
-  { id: 'agriuni', type: 'Plateforme web et supports imprimés', nom: 'AgriUni', texte: 'Le marché agricole sénégalais en ligne : boutique, météo, guides de culture. Avec sa carte, son dépliant et ses autocollants.', fond: '#0E4A2C', alt: 'Accueil du site AgriUni' },
-  { id: 'dakar', type: 'Refonte de boutique en ligne', nom: 'Dakar Store Express', texte: 'Une boutique high-tech repensée : catalogue par catégories, panier et commande par WhatsApp.', fond: '#F6EDE8', encre: '#1A0E0A', alt: 'Accueil de Dakar Store Express' },
-  { id: 'daara', type: 'Refonte du site et de l’application', nom: 'Daara Serigne Mor Diop', texte: 'Une application pour le web, Android et iPhone : agenda, podcasts, livres, heures de prières et boutique.', fond: '#F3EDE2', encre: '#06302A', alt: 'Application Daara Serigne Mor Diop' },
-  { id: 'nfp', type: 'Refonte de site vitrine', nom: 'NFP Sea Food', texte: 'Import et export de produits de la mer : un site en français et en anglais, avec catalogue et demande de devis.', fond: '#1C1B57', alt: 'Accueil du site NFP Sea Food' },
-  { id: 'sup', type: 'Site institutionnel et administration', nom: 'GT Sup Academy', texte: 'Un institut supérieur à Dakar : catalogue des formations, inscriptions en ligne et actualités.', fond: '#E8EDF5', encre: '#071F45', alt: 'Accueil du site GT Sup Academy' },
-  { id: 'blackie', type: 'Site, réservation et application', nom: 'BlackieFit', texte: 'Le coaching sportif féminin en ligne : programmes, réservation des séances et application installable.', fond: '#2B0B22', alt: 'Accueil du site BlackieFit' },
-  { id: 'manko', type: 'Logo, affiche et site web', nom: 'Manko Gungué Gaïndé Yi', texte: 'Une caravane de supporters vers la CAN 2025. La même image partout, du logo jusqu’au site.', fond: '#0B2B2E', alt: 'Site de la caravane Manko Gungué Gaïndé Yi' },
+  { id: 'agriuni', fiche: 'siate-web-agriuni', type: 'Plateforme web et supports imprimés', nom: 'AgriUni', texte: 'Le marché agricole sénégalais en ligne : boutique, météo, guides de culture. Avec sa carte, son dépliant et ses autocollants.', fond: '#0E4A2C', alt: 'Accueil du site AgriUni' },
+  { id: 'dakar', fiche: 'dakar-store-express', type: 'Refonte de boutique en ligne', nom: 'Dakar Store Express', texte: 'Une boutique high-tech repensée : catalogue par catégories, panier et commande par WhatsApp.', fond: '#F6EDE8', encre: '#1A0E0A', alt: 'Accueil de Dakar Store Express' },
+  { id: 'daara', fiche: 'daara-serigne-mor-diop-app', type: 'Refonte du site et de l’application', nom: 'Daara Serigne Mor Diop', texte: 'Une application pour le web, Android et iPhone : agenda, podcasts, livres, heures de prières et boutique.', fond: '#F3EDE2', encre: '#06302A', alt: 'Application Daara Serigne Mor Diop' },
+  { id: 'nfp', fiche: 'nfp-sea-food', type: 'Refonte de site vitrine', nom: 'NFP Sea Food', texte: 'Import et export de produits de la mer : un site en français et en anglais, avec catalogue et demande de devis.', fond: '#1C1B57', alt: 'Accueil du site NFP Sea Food' },
+  { id: 'sup', lien: 'https://www.sup-aca.com', type: 'Site institutionnel et administration', nom: 'GT Sup Academy', texte: 'Un institut supérieur à Dakar : catalogue des formations, inscriptions en ligne et actualités.', fond: '#E8EDF5', encre: '#071F45', alt: 'Accueil du site GT Sup Academy' },
+  { id: 'blackie', fiche: 'blackiefit', type: 'Site, réservation et application', nom: 'BlackieFit', texte: 'Le coaching sportif féminin en ligne : programmes, réservation des séances et application installable.', fond: '#2B0B22', alt: 'Accueil du site BlackieFit' },
+  { id: 'manko', fiche: 'platform-manko-gungue-gainde-yi', type: 'Logo, affiche et site web', nom: 'Manko Gungué Gaïndé Yi', texte: 'Une caravane de supporters vers la CAN 2025. La même image partout, du logo jusqu’au site.', fond: '#0B2B2E', alt: 'Site de la caravane Manko Gungué Gaïndé Yi' },
 ];
 
 export const LOGOS = ['globalmarket', 'parisdakar', 'mcs', 'ecoleaf', 'expertise', 'mynadoo', 'diobass', 'manko_logo'];

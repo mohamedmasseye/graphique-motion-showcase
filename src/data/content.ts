@@ -22,7 +22,6 @@ export const SITE = {
 export const NAV_LINKS = [
   { name: 'Réalisations', href: '/portfolio' },
   { name: 'Services', href: '/services' },
-  { name: 'Tarifs', href: '/tarifs' },
   { name: 'À propos', href: '/a-propos' },
   { name: 'Processus', href: '/processus' },
   { name: 'Boutique', href: '/boutique' },
@@ -85,7 +84,7 @@ export const SERVICES: Service[] = [
     description:
       "Communication visuelle pour marques, campagnes, réseaux sociaux et marketing.",
     longDescription:
-      "Du flyer à la affiche, du kit réseaux sociaux à la charte éditoriale — nous concevons des supports visuels qui captent l'attention et renforcent votre image de marque.",
+      "Du flyer à l’affiche, du kit réseaux sociaux à la charte éditoriale — nous concevons des supports visuels qui captent l'attention et renforcent votre image de marque.",
     icon: 'PenTool',
     color: '#F5821F',
     deliverables: [
@@ -102,7 +101,7 @@ export const SERVICES: Service[] = [
       'Adaptés à chaque canal',
     ],
     problem:
-      'Des supports visuels médiocres affaiblissent votre communication et réduisent votre impact.',
+      'Des visuels sans lien entre eux brouillent votre message et font moins professionnel.',
     solution:
       "Nous concevons chaque support avec soin pour qu'il serve votre stratégie de communication.",
     seoTitle: 'Design graphique professionnel à Dakar | Graphique & Motion',
@@ -129,16 +128,16 @@ export const SERVICES: Service[] = [
     benefits: [
       'Première impression professionnelle',
       'Accessible 24h/24, 7j/7',
-      'Génère des leads automatiquement',
+      'Reçoit vos demandes de clients',
       'Optimisé pour Google',
     ],
     problem:
-      "Sans site web, 75% de vos prospects potentiels ne vous trouvent même pas.",
+      "Sans site web, les clients qui vous cherchent en ligne ne vous trouvent pas et vont voir ailleurs.",
     solution:
       'Nous créons un site rapide, magnifique et optimisé pour transformer les visiteurs en clients.',
     seoTitle: 'Création de site web professionnel au Sénégal | Graphique & Motion',
     seoDescription:
-      "Création de site web au Sénégal — site vitrine, corporate, responsive, optimisé SEO. Livraison en 7 jours.",
+      "Création de site web au Sénégal — site vitrine, corporate, responsive, optimisé SEO.",
   },
   {
     slug: 'developpement-web',
@@ -267,56 +266,15 @@ export const SERVICES: Service[] = [
 ];
 
 /* ── Process steps ─────────────────────────────────────────────── */
-export interface ProcessStep {
-  number: string;
-  title: string;
-  titleEn: string;
-  description: string;
-}
+export interface ProcessStep { number: string; title: string; description: string }
 
 export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    number: '01',
-    title: 'Découvrir',
-    titleEn: 'Discover',
-    description:
-      "Comprendre votre entreprise, votre audience et vos objectifs pour définir le cadre du projet.",
-  },
-  {
-    number: '02',
-    title: 'Stratégiser',
-    titleEn: 'Strategize',
-    description:
-      "Définir la direction digitale optimale — choix technologiques, architecture, parcours utilisateur.",
-  },
-  {
-    number: '03',
-    title: 'Designer',
-    titleEn: 'Design',
-    description:
-      "Créer l'expérience visuelle et fonctionnelle — maquettes, prototypes, design system.",
-  },
-  {
-    number: '04',
-    title: 'Développer',
-    titleEn: 'Build',
-    description:
-      "Construire la solution avec les technologies adaptées — code propre, performant, maintenable.",
-  },
-  {
-    number: '05',
-    title: 'Lancer',
-    titleEn: 'Launch',
-    description:
-      "Déployer en production, tester, optimiser et former votre équipe à l'utilisation.",
-  },
-  {
-    number: '06',
-    title: 'Évoluer',
-    titleEn: 'Grow',
-    description:
-      "Améliorer, maintenir et faire évoluer votre solution avec le temps. Un projet n'est jamais fini.",
-  },
+  { number: '01', title: 'Comprendre', description: 'Votre activité, vos clients et votre objectif, pour partir dans la bonne direction.' },
+  { number: '02', title: 'Cadrer', description: 'Le contenu, les supports, le calendrier et le devis sont fixés avant de commencer.' },
+  { number: '03', title: 'Créer', description: 'Les maquettes et les premières propositions. Vous donnez votre avis à cette étape.' },
+  { number: '04', title: 'Réaliser', description: 'Développement, tournage, montage ou préparation à l’impression, selon votre projet.' },
+  { number: '05', title: 'Livrer', description: 'Vérifications, mise en ligne ou impression, puis prise en main avec vous.' },
+  { number: '06', title: 'Suivre', description: 'Corrections, mises à jour et nouvelles étapes quand votre activité évolue.' },
 ];
 
 /* ── Social links ──────────────────────────────────────────────── */
@@ -383,11 +341,6 @@ export const SEO: Record<string, SeoMeta> = {
     description:
       "De l'idée au lancement — notre méthode de travail en 6 étapes pour transformer vos projets en réalités digitales.",
   },
-  pricing: {
-    title: 'Nos Offres & Tarifs | Graphique & Motion — Dakar',
-    description:
-      'Offres de création web, branding et solutions digitales au Sénégal. Packs clairs, prix transparents, livraison rapide.',
-  },
   blog: {
     title: 'Blog — Insights Digitals | Graphique & Motion',
     description:
@@ -399,16 +352,6 @@ export const SEO: Record<string, SeoMeta> = {
       'Contactez Graphique & Motion pour votre projet digital. Réponse sous 24h. WhatsApp, email ou formulaire.',
   },
 };
-
-/* ── Budget options for contact form ───────────────────────────── */
-export const BUDGET_OPTIONS = [
-  { value: '<100k', label: 'Moins de 100 000 FCFA' },
-  { value: '100k-250k', label: '100 000 – 250 000 FCFA' },
-  { value: '250k-500k', label: '250 000 – 500 000 FCFA' },
-  { value: '500k-1m', label: '500 000 – 1 000 000 FCFA' },
-  { value: '1m+', label: 'Plus de 1 000 000 FCFA' },
-  { value: 'discuss', label: 'À discuter' },
-] as const;
 
 /* ── WhatsApp URL helpers ──────────────────────────────────────── */
 export function getWhatsAppUrl(text?: string): string {

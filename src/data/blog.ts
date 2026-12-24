@@ -1,6 +1,5 @@
 /* Articles du blog. Syntaxe des liens dans les textes : [texte](/chemin) ; gras : **texte**.
-   Règle éditoriale : aucun chiffre, résultat ou statistique inventé. Les seuls montants cités sont les tarifs
-   affichés sur la page /tarifs (src/data/pricing.json). */
+   Règle éditoriale : aucun chiffre, résultat ou statistique inventé. Aucun prix : tout est sur devis. */
 
 export type Block = { h2: string } | { p: string } | { ul: string[] };
 
@@ -75,7 +74,7 @@ export const ARTICLES: Article[] = [
     excerpt: 'Les facteurs qui influencent le prix d’un site web et comment budgétiser votre projet digital.',
     category: 'Business', date: '25 novembre 2026', published: '2026-11-25', readTime: '6 min',
     body: [
-      { p: 'C’est la première question que se posent presque tous les entrepreneurs, et la réponse honnête est : cela dépend de ce que vous voulez que le site fasse. Voici ce qui fait varier le prix, nos tarifs affichés, et les questions à poser avant de signer avec n’importe quel prestataire.' },
+      { p: 'C’est la première question que se posent presque tous les entrepreneurs, et la réponse honnête est : cela dépend de ce que vous voulez que le site fasse. Voici ce qui fait varier le prix, ce que contiennent nos offres, et les questions à poser avant de signer avec n’importe quel prestataire.' },
       { h2: 'Ce qui fait varier le prix d’un site' },
       { ul: [
         '**Le type de site** : une vitrine, une boutique en ligne et une application n’ont pas la même complexité.',
@@ -86,17 +85,17 @@ export const ARTICLES: Article[] = [
         '**Le délai** : un projet urgent mobilise plus de ressources en peu de temps.',
         '**Ce qui est inclus après la livraison** : hébergement, domaine, maintenance, support.',
       ] },
-      { h2: 'Nos tarifs affichés' },
-      { p: 'Chez Graphique & Motion, nous affichons nos prix. Voici nos offres au moment où nous écrivons cet article (elles peuvent évoluer ; la page [Tarifs](/tarifs) fait toujours foi) :' },
+      { h2: 'Ce que contiennent nos offres' },
+      { p: 'Chez Graphique & Motion, chaque projet est chiffré sur devis, gratuitement. Voici ce que comprennent nos demandes les plus fréquentes :' },
       { ul: [
-        '**Pack Starter, 200 000 FCFA** : logo professionnel (2 propositions et 2 révisions), charte couleurs et typographie, kit réseaux sociaux. Délai annoncé : 5 jours.',
-        '**Pack Vitrine, 450 000 FCFA** : site de 5 pages adapté mobile et ordinateur, formulaire de contact, hébergement et domaine inclus pendant 1 an, SEO de base. Délai annoncé : 10 jours.',
-        '**Pack Pro, 750 000 FCFA** : site jusqu’à 10 pages, application web installable (PWA), identité visuelle complète, 1 mois de support technique, SEO avancé. Délai annoncé : 21 jours.',
-        '**Application native, dès 1 500 000 FCFA** : applications Android et iOS, design sur mesure, notifications, publication sur les stores. Délai selon cahier des charges.',
-        '**Refonte Lifting, 250 000 FCFA** et **Refonte Complète, 500 000 FCFA** si vous avez déjà un site à moderniser ou à reconstruire.',
+        '**Un logo et les bases de votre image** : 2 propositions et 2 révisions, couleurs et typographie, formats pour les réseaux sociaux. Délai annoncé : 5 jours.',
+        '**Un site vitrine de 5 pages** : adapté mobile et ordinateur, formulaire de contact, hébergement et domaine inclus pendant 1 an, SEO de base. Délai annoncé : 10 jours.',
+        '**Un site et une application installable** : site jusqu’à 10 pages, identité visuelle complète, 1 mois de support technique, SEO avancé. Délai annoncé : 21 jours.',
+        '**Une application Android et iPhone** : design sur mesure, notifications, publication sur les stores. Délai selon cahier des charges.',
+        '**Une refonte**, si vous avez déjà un site à moderniser ou à reconstruire.',
       ] },
       { h2: 'Les coûts qu’on oublie' },
-      { p: 'Un site a des frais qui reviennent. Dans nos packs, le domaine et l’hébergement sont inclus la première année. Après cette période, leur renouvellement, ainsi que les nouvelles fonctionnalités, font l’objet d’un accord séparé. C’est vrai chez la plupart des prestataires : demandez toujours ce que coûtera la deuxième année.' },
+      { p: 'Un site a des frais qui reviennent. Dans nos offres, le domaine et l’hébergement sont inclus la première année. Après cette période, leur renouvellement, ainsi que les nouvelles fonctionnalités, font l’objet d’un accord séparé. C’est vrai chez la plupart des prestataires : demandez toujours ce que coûtera la deuxième année.' },
       { h2: 'Les questions à poser avant de signer' },
       { ul: [
         'Que comprend exactement le prix : nombre de pages, révisions, domaine, hébergement ?',
@@ -138,7 +137,7 @@ export const ARTICLES: Article[] = [
       { p: 'Beaucoup de sites sont mis en ligne puis oubliés : aucune mesure des visites, aucun suivi des demandes reçues. **Comment corriger :** mettez en place des statistiques simples, notez d’où viennent vos messages et ajustez le site en fonction de ce que vous constatez.' },
       { h2: 'Comment savoir si votre site a ces problèmes ?' },
       { p: 'Ouvrez votre site sur votre téléphone, comme un client, et demandez-vous : est-ce rapide ? Comprend-on ce que je vends ? Peut-on me joindre en un geste ? Si vous répondez non à l’une de ces questions, vous savez par où commencer.' },
-      { p: 'Notre équipe peut analyser votre site et vous dire ce qui mérite d’être refait ou simplement amélioré. Découvrez nos offres de [refonte](/tarifs) ou [contactez-nous](/contact).' },
+      { p: 'Notre équipe peut analyser votre site et vous dire ce qui mérite d’être refait ou simplement amélioré. Découvrez notre service de [création et refonte de site](/services/creation-site-web) ou [contactez-nous](/contact).' },
     ],
   },
 
@@ -182,7 +181,7 @@ export const ARTICLES: Article[] = [
         'ne pas conserver les fichiers sources.',
       ] },
       { h2: 'Combien de temps et que prévoir ?' },
-      { p: 'Notre Pack Starter (200 000 FCFA) comprend un logo professionnel avec 2 propositions et 2 révisions, une charte couleurs et typographie, et un kit réseaux sociaux prêt à l’emploi, avec un délai annoncé de 5 jours. Pour une identité complète, voir aussi notre service de [branding et identité](/services/branding-identite).' },
+      { p: 'Notre offre logo comprend un logo professionnel avec 2 propositions et 2 révisions, une charte couleurs et typographie, et un kit réseaux sociaux prêt à l’emploi, avec un délai annoncé de 5 jours. Pour une identité complète, voir aussi notre service de [branding et identité](/services/branding-identite).' },
       { p: 'Une identité forte sert ensuite de base à votre site : voir [comment créer un site web professionnel](/blog/creer-site-web-professionnel-senegal). Besoin d’aide ? [Parlons de votre projet](/contact).' },
     ],
   },

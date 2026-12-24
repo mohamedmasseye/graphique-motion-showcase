@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Printer, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import PageTop from '@/components/site/PageTop';
 import Head from '@/components/Head';
 import { REGLEMENT, type Bloc } from '@/data/reglement';
 import { CONCOURS } from '@/data/concours';
@@ -55,35 +55,11 @@ export default function Reglement() {
         description="Règlement complet du jeu concours « Gagnez votre site web » organisé par Graphique & Motion, du 30 novembre au 17 décembre 2026."
       />
 
-      <section className="relative bg-white overflow-hidden print:bg-white">
-        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-brand-teal/[0.08] blur-[130px] print:hidden" />
-
-        <div className="container mx-auto px-4 relative pt-10 md:pt-16 pb-24">
-          {/* En-tête */}
-          <div className="max-w-5xl mx-auto">
-            <Link to={CONCOURS.path} className="inline-flex items-center gap-2 text-sm text-[#55545C] hover:text-[#007A75] transition-colors print:hidden">
-              <ArrowLeft size={15} /> Retour au concours
-            </Link>
-
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="mt-10 pb-10 border-b border-[#17161B]/10">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#007A75]">Jeu concours · Graphique & Motion</p>
-              <h1 className="mt-4 font-syne font-black tracking-tight text-[#17161B] text-4xl sm:text-5xl md:text-6xl leading-[1]">
-                Règlement du jeu concours
-              </h1>
-              <p className="mt-4 font-syne text-xl sm:text-2xl font-bold text-[#33323A]">« Gagnez votre site web »</p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <span className="text-xs text-[#6B6A72] px-3 py-1.5 rounded-full border border-[#17161B]/10">Du 30 novembre au 17 décembre 2026</span>
-                <span className="text-xs text-[#6B6A72] px-3 py-1.5 rounded-full border border-[#17161B]/10">Version du {CONCOURS.reglementVersion}</span>
-                <button
-                  onClick={() => window.print()}
-                  className="ml-auto inline-flex items-center gap-2 text-xs font-semibold text-[#33323A] hover:text-[#17161B] px-4 py-2 rounded-full border border-[#17161B]/15 hover:border-[#17161B]/30 transition-colors print:hidden"
-                >
-                  <Printer size={14} /> Imprimer / PDF
-                </button>
-              </div>
-            </motion.div>
-          </div>
-
+      <PageTop lignes={['Règlement', 'du jeu concours']} texte={`« Gagnez votre site web », du 30 novembre au 17 décembre 2026. Version du ${CONCOURS.reglementVersion}.`} retour={{ to: CONCOURS.path, nom: 'Le jeu concours' }}>
+        <button type="button" className="lnk print:hidden" onClick={() => window.print()}>Imprimer ou enregistrer en PDF</button>
+      </PageTop>
+      <section className="reg">
+        <div className="container mx-auto px-4 relative">
           {/* Corps */}
           <div className="max-w-5xl mx-auto mt-12 grid lg:grid-cols-[220px_1fr] gap-12">
             {/* Sommaire */}

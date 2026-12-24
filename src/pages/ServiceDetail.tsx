@@ -1,185 +1,58 @@
-import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle, ArrowLeft, HelpCircle } from 'lucide-react';
-import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
-import { SERVICES, getWhatsAppUrl } from '@/data/content';
-import SectionHeading from '@/components/SectionHeading';
-import CTASection from '@/components/CTASection';
+import { Link, useParams } from 'react-router-dom';
 import Head from '@/components/Head';
+import PageTop from '@/components/site/PageTop';
+import ContactBand from '@/components/site/ContactBand';
+import { SERVICES } from '@/data/content';
+import { POLES_SITE, img, waUrl } from '@/data/site';
 
-const SERVICE_FAQS: Record<string, { q: string; a: string }[]> = {
-  default: [
-    { q: 'Combien de temps prend un projet ?', a: 'Chaque projet est unique. Un site vitrine prend généralement 5-10 jours. Un projet complexe peut nécessiter plusieurs semaines. On définit un calendrier clair dès le début.' },
-    { q: 'Je peux payer en plusieurs fois ?', a: 'Oui, nous proposons des facilités de paiement. Discutons-en selon la nature de votre projet.' },
-    { q: 'Vous travaillez avec des clients internationaux ?', a: 'Absolument. Nous sommes basés à Dakar mais travaillons avec des clients partout dans le monde. La communication se fait en français et en anglais.' },
-    { q: 'Incluez-vous la maintenance ?', a: 'Nous offrons un support post-lancement. Pour la maintenance continue, nous avons des offres dédiées.' },
-  ],
+const IMAGES: Record<string, [string, boolean]> = {
+  'branding-identite': ['globalmarket', false], 'design-graphique': ['ag_carte', false], 'creation-site-web': ['agriuni_pc', true],
+  'developpement-web': ['blackie_pc', true], ecommerce: ['dakar_pc', true], 'solutions-digitales': ['applis', false], 'ia-automatisation': ['sup_pc', true],
 };
+const FAQ = [
+  ['Combien de temps prend un projet ?', 'Cela dépend de son contenu. Un site de 5 pages est livré en 10 jours. Pour un projet plus grand, le délai est écrit dans le devis avant de commencer.'],
+  ['Puis-je payer en plusieurs fois ?', 'Oui. Les étapes de paiement sont fixées avec vous dans le devis.'],
+  ['Travaillez-vous avec des clients hors du Sénégal ?', 'Oui. Nous sommes basés à Dakar et nous échangeons à distance, en français et en anglais.'],
+  ['Et après la livraison ?', 'Nous restons disponibles pour vous accompagner. La maintenance régulière fait l’objet d’une offre à part.'],
+];
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const service = SERVICES.find((s) => s.slug === slug);
-
-  if (!service) {
+  const s = SERVICES.find((x) => x.slug === slug);
+  if (!s) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <h1 className="font-syne text-3xl font-black text-[#17161B] mb-4">Service introuvable</h1>
-        <Link to="/services" className="text-[#007A75] hover:underline">Voir tous nos services</Link>
-      </div>
+      <>
+        <Head title="Service introuvable" description="Ce service n'existe pas ou a été déplacé." />
+        <PageTop lignes={['Ce service', 'est introuvable.']}><Link className="btn" to="/services">Voir nos six pôles</Link></PageTop>
+      </>
     );
   }
-
-  const faqs = SERVICE_FAQS[service.slug] || SERVICE_FAQS.default;
-
+  const [image, fenetre] = IMAGES[s.slug] ?? ['applis', false];
+  const pole = POLES_SITE.find((p) => p.services.includes(s.slug));
+  const voisins = SERVICES.filter((x) => x.slug !== s.slug);
   return (
     <>
-      <Head title={service.seoTitle} description={service.seoDescription} />
-
-      {/* Hero */}
-      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F6F7F9 40%, #FFFFFF 100%)' }}>
-        <div className="pointer-events-none absolute top-0 right-0 w-[400px] h-[400px] rounded-full blur-[120px]" style={{ background: service.color + '08' }} />
-
-        <div className="container mx-auto px-4">
-          <motion.div variants={fadeUp} initial="hidden" animate="visible">
-            <Link to="/services" className="inline-flex items-center gap-2 text-[#55545C] text-sm hover:text-[#007A75] transition-colors mb-8">
-              <ArrowLeft size={14} /> Tous les services
-            </Link>
-          </motion.div>
-
-          <div className="max-w-3xl">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
-              style={{ color: service.color }}
-            >
-              Service
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="font-syne text-4xl sm:text-5xl md:text-6xl font-black text-[#17161B] leading-[0.95] tracking-tight mb-6"
-            >
-              {service.title}
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-[#55545C] text-lg leading-relaxed max-w-2xl"
-            >
-              {service.longDescription}
-            </motion.p>
-          </div>
-        </div>
+      <Head title={s.seoTitle} description={s.seoDescription} />
+      <PageTop lignes={[s.title]} texte={s.description} fond="#045F61" image={img(image)} fenetre={fenetre} retour={{ to: pole ? `/services#${pole.id}` : '/services', nom: pole ? pole.titre : 'Nos six pôles' }}>
+        <a className="btn" href={waUrl(`Bonjour Graphique & Motion, je souhaite un devis pour : ${s.title}.`)} target="_blank" rel="noopener">Demander un devis</a>
+      </PageTop>
+      <section className="sec duo">
+        <h2 className="up">{s.solution}</h2>
+        <div className="lire"><p>{s.longDescription}</p><p>{s.problem}</p></div>
       </section>
-
-      {/* Problem / Solution */}
-      <section className="relative py-20 overflow-hidden" style={{ background: '#FFFFFF' }}>
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={viewportOnce}
-              className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-8"
-              style={{ borderLeftColor: '#EF4444', borderLeftWidth: 4 }}
-            >
-              <h3 className="font-syne text-lg font-bold text-[#17161B] mb-3">Le problème</h3>
-              <p className="text-[#55545C] text-sm leading-relaxed">{service.problem}</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={viewportOnce}
-              className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-8"
-              style={{ borderLeftColor: service.color, borderLeftWidth: 4 }}
-            >
-              <h3 className="font-syne text-lg font-bold text-[#17161B] mb-3">Notre solution</h3>
-              <p className="text-[#55545C] text-sm leading-relaxed">{service.solution}</p>
-            </motion.div>
-          </div>
-        </div>
+      <section className="sec ink duo">
+        <div><h2 className="up">Ce que vous recevez</h2><ul className="pts gr">{s.deliverables.map((x) => <li key={x}>{x.trim()}</li>)}</ul></div>
+        <div><h2 className="up">Ce que ça change</h2><ul className="pts gr">{s.benefits.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </section>
-
-      {/* Deliverables */}
-      <section className="relative py-20 overflow-hidden" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)' }}>
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-16 items-start">
-            <div>
-              <SectionHeading eyebrow="Livrables" title="Ce que vous " highlight="obtenez" />
-              <motion.ul
-                className="space-y-4"
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportOnce}
-              >
-                {service.deliverables.map((d) => (
-                  <motion.li key={d} variants={staggerItem} className="flex items-start gap-3">
-                    <CheckCircle size={18} className="mt-0.5 shrink-0" style={{ color: service.color }} />
-                    <span className="text-[#55545C] text-sm">{d}</span>
-                  </motion.li>
-                ))}
-              </motion.ul>
-            </div>
-
-            <div>
-              <SectionHeading eyebrow="Bénéfices" title="Pourquoi " highlight="ça marche" />
-              <motion.ul
-                className="space-y-4"
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportOnce}
-              >
-                {service.benefits.map((b) => (
-                  <motion.li key={b} variants={staggerItem} className="flex items-start gap-3">
-                    <CheckCircle size={18} className="mt-0.5 shrink-0 text-[#007A75]" />
-                    <span className="text-[#55545C] text-sm">{b}</span>
-                  </motion.li>
-                ))}
-              </motion.ul>
-            </div>
-          </div>
-        </div>
+      <section className="sec duo">
+        <h2 className="up">Vos questions</h2>
+        <div className="faq">{FAQ.map(([q, r]) => <details key={q}><summary>{q}</summary><p>{r}</p></details>)}</div>
       </section>
-
-      {/* FAQ */}
-      <section className="relative py-20 overflow-hidden" style={{ background: '#F6F7F9' }}>
-        <div className="container mx-auto px-4">
-          <SectionHeading eyebrow="FAQ" title="Questions " highlight="fréquentes" />
-
-          <div className="max-w-2xl space-y-4">
-            {faqs.map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={viewportOnce}
-                transition={{ delay: i * 0.08 }}
-                className="bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-6"
-              >
-                <div className="flex items-start gap-3">
-                  <HelpCircle size={18} className="text-[#007A75] mt-0.5 shrink-0" />
-                  <div>
-                    <h3 className="font-syne text-sm font-bold text-[#17161B] mb-2">{faq.q}</h3>
-                    <p className="text-[#55545C] text-sm leading-relaxed">{faq.a}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+      <section className="sec pale">
+        <h2 className="up">Nos autres services</h2>
+        <ul className="lst">{voisins.map((x) => <li key={x.slug}><Link to={`/services/${x.slug}`}>{x.title}</Link></li>)}</ul>
       </section>
-
-      <CTASection
-        headline={`Prêt pour ${service.shortTitle.toLowerCase()} ?`}
-        description="Discutons de votre projet et trouvons la meilleure approche."
-        primaryLabel="Démarrer un projet"
-      />
+      <ContactBand />
     </>
   );
 }

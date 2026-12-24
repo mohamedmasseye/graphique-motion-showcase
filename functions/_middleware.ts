@@ -19,7 +19,7 @@ interface Env {
 const SITE = 'https://graphiquemotion.com';
 const NAME = 'Graphique & Motion';
 const STATIC_PAGES = new Set([
-  '/', '/services', '/portfolio', '/tarifs', '/a-propos', '/a-propos/mohamed-diop', '/processus', '/blog', '/contact',
+  '/', '/services', '/portfolio', '/a-propos', '/a-propos/mohamed-diop', '/processus', '/blog', '/contact',
   '/concours', '/concours/reglement', '/boutique',
 ]);
 const REDIRECT_ONLY = new Set(['/reglement', '/realisations']);
@@ -72,7 +72,7 @@ function projectHtml(shell: string, pr: Project, url: string): string {
   h = meta(h, 'name', 'twitter:title', title);
   h = meta(h, 'name', 'twitter:description', desc);
   h = meta(h, 'name', 'twitter:image', img);
-  const body = `<div id="seo-static" style="min-height:100vh;background:#0A0A0F;color:#fff;font-family:Montserrat,system-ui,sans-serif;text-align:center;padding:96px 20px">` +
+  const body = `<div id="seo-static" style="min-height:100vh;background:#fff;color:#0B2B2E;font-family:Montserrat,system-ui,sans-serif;text-align:center;padding:96px 20px">` +
     `<nav style="margin-bottom:48px"><a href="/" style="color:#00B2AA;margin:0 10px">Accueil</a><a href="/portfolio" style="color:#00B2AA;margin:0 10px">Réalisations</a><a href="/services" style="color:#00B2AA;margin:0 10px">Services</a><a href="/contact" style="color:#00B2AA;margin:0 10px">Contact</a></nav>` +
     `<main><h1 style="font-size:34px;line-height:1.15;margin:0 auto 16px;max-width:760px">${esc(pr.title)}</h1>` +
     (pr.category ? `<p style="color:#00B2AA;margin:0 0 16px">${esc(pr.category)}</p>` : '') +
@@ -102,6 +102,9 @@ export const onRequest: PagesFunction<Env> = async ({ request, next, env }) => {
       }
       return res;
     }
+
+    // Les prix ne sont plus affichés : l'ancienne page Tarifs mène aux services
+    if (p === '/tarifs') return Response.redirect(`${SITE}/services`, 301);
 
     // fichiers (assets, images, favicon, sitemap…) et API : on ne touche à rien
     if (PASS_THROUGH.test(p) || p.startsWith('/api/') || /\.[a-z0-9]{1,8}$/i.test(p)) return next();

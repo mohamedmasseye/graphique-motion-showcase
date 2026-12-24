@@ -1,0 +1,30 @@
+/* Ouverture des pages intérieures : grand titre animé sur fond de couleur, image inclinée à droite. */
+import type { CSSProperties, ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import Icon from './Icon';
+
+interface Props {
+  lignes: string[];
+  texte?: ReactNode;
+  fond?: string;
+  encre?: string;
+  image?: string;
+  alt?: string;
+  fenetre?: boolean;
+  retour?: { to: string; nom: string };
+  children?: ReactNode;
+}
+
+export default function PageTop({ lignes, texte, fond = '#0B2B2E', encre, image, alt = '', fenetre, retour, children }: Props) {
+  return (
+    <section className={`top${image ? ' img' : ''}`} style={{ '--c': fond, ...(encre && { '--t': encre }) } as CSSProperties}>
+      <div className="tt">
+        {retour && <Link className="ret" to={retour.to}><Icon n="prev" />{retour.nom}</Link>}
+        <h1>{lignes.map((l, i) => <span className="w" key={l}><span style={{ '--i': i } as CSSProperties}>{l}</span></span>)}</h1>
+        {texte && <p>{texte}</p>}
+        {children}
+      </div>
+      {image && <div className={fenetre ? 'vis win' : 'vis'}><img src={image} alt={alt} /></div>}
+    </section>
+  );
+}

@@ -2,10 +2,7 @@ import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ShoppingCart, Star, Truck, Shield, Package, ChevronRight, Check } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import { useProduct } from '@/hooks/useProducts';
 import { useCartStore } from '@/store/cartStore';
 import { formatPrice } from '@/lib/formatPrice';
@@ -66,7 +63,6 @@ export default function ProductDetail() {
   if (isLoading) {
     return (
       <>
-        <Navbar />
         <div className="min-h-screen bg-white pt-24 flex items-center justify-center">
           <div className="w-8 h-8 border-2 border-brand-teal border-t-transparent rounded-full animate-spin" />
         </div>
@@ -77,7 +73,6 @@ export default function ProductDetail() {
   if (error || !product) {
     return (
       <>
-        <Navbar />
         <div className="min-h-screen bg-white pt-24 flex flex-col items-center justify-center text-center px-4">
           <Package size={48} className="text-[#17161B]/10 mb-4" />
           <h1 className="text-[#17161B] text-xl font-bold mb-2">Produit introuvable</h1>
@@ -108,10 +103,9 @@ export default function ProductDetail() {
 
   return (
     <>
-      <Navbar />
       <CartDrawer />
 
-      <main className="min-h-screen bg-white pt-24 pb-16">
+      <div className="shop fp">
         <div className="container mx-auto px-4">
           {/* Breadcrumb */}
           <motion.div
@@ -368,10 +362,8 @@ export default function ProductDetail() {
             </div>
           )}
         </div>
-      </main>
+      </div>
 
-      <Footer />
-      <WhatsAppButton />
     </>
   );
 }

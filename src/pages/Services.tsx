@@ -1,92 +1,40 @@
-import { motion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Palette, Globe, Code, Smartphone, Brain, ShoppingBag } from 'lucide-react';
-import { staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
-import { SERVICES } from '@/data/content';
-import SectionHeading from '@/components/SectionHeading';
-import CTASection from '@/components/CTASection';
 import Head from '@/components/Head';
+import Icon from '@/components/site/Icon';
+import PageTop from '@/components/site/PageTop';
+import ContactBand from '@/components/site/ContactBand';
+import { SERVICES } from '@/data/content';
+import { POLES_SITE, img, waUrl } from '@/data/site';
 
-const serviceIcons: Record<string, React.ElementType> = {
-  Palette, Globe, Code, Smartphone, Brain, ShoppingBag,
-};
+const FONDS = ['#fff', '#0B2B2E', '#fff', '#045F61', '#fff', '#0B2B2E'];
 
 export default function Services() {
   return (
     <>
-      <Head
-        title="Nos Services"
-        description="Branding, design graphique, création de sites web, développement d'applications, e-commerce, solutions IA. Services digitaux complets à Dakar."
-      />
-
-      {/* Hero */}
-      <section className="relative pt-16 pb-24 overflow-hidden" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F6F7F9 40%, #FFFFFF 100%)' }}>
-        <div className="pointer-events-none absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-brand-orange/5 blur-[130px]" />
-        <div className="pointer-events-none absolute -bottom-40 -left-20 w-[500px] h-[500px] rounded-full bg-brand-teal/5 blur-[110px]" />
-
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            eyebrow="Services"
-            title="Nos "
-            highlight="expertises"
-            description="Du branding à l'IA — une gamme complète de services pour construire et développer votre présence digitale."
-          />
-        </div>
-      </section>
-
-      {/* Services grid */}
-      <section className="relative pb-24 overflow-hidden" style={{ background: '#FFFFFF' }}>
-        <div className="container mx-auto px-4">
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-          >
-            {SERVICES.map((service) => {
-              const Icon = serviceIcons[service.icon] || Globe;
-              return (
-                <motion.div key={service.slug} variants={staggerItem}>
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="group relative block bg-[#17161B]/[0.04] border border-[#17161B]/[0.08] rounded-2xl p-8 sm:p-10 hover:bg-[#17161B]/[0.06] hover:border-[#17161B]/15 transition-all duration-300 h-full"
-                    style={{ borderLeftColor: service.color, borderLeftWidth: 4 }}
-                  >
-                    <div className="flex items-start gap-5">
-                      <div
-                        className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
-                        style={{ background: service.color + '12' }}
-                      >
-                        <Icon size={24} style={{ color: service.color }} />
-                      </div>
-                      <div>
-                        <h3 className="font-syne text-xl font-bold text-[#17161B] mb-2 group-hover:text-[#007A75] transition-colors">
-                          {service.title}
-                        </h3>
-                        <p className="text-[#55545C] text-sm leading-relaxed mb-4">
-                          {service.description}
-                        </p>
-                        <span
-                          className="inline-flex items-center gap-2 text-xs font-semibold"
-                          style={{ color: service.color }}
-                        >
-                          En savoir plus <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
-      <CTASection
-        headline="Un projet en tête ?"
-        description="Discutons de vos objectifs et trouvons la meilleure solution digitale."
-      />
+      <Head title="Nos six pôles de communication" description="Identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications : les six pôles de Graphique & Motion, agence de communication à Dakar." />
+      <PageTop lignes={['Six pôles,', 'une seule', 'agence.']} texte="Prenez un seul pôle ou confiez-nous l’ensemble : votre image reste la même partout." image={img('reseaux')} alt="Visuels pour les réseaux sociaux">
+        <ul className="som">{POLES_SITE.map((p) => <li key={p.id}><a href={`#${p.id}`}><Icon n={p.icon} />{p.court}</a></li>)}</ul>
+      </PageTop>
+      {POLES_SITE.map((p, i) => (
+        <section key={p.id} id={p.id} className={`pole${i % 2 ? ' inv' : ''}`} style={{ '--c': FONDS[i], '--t': FONDS[i] === '#fff' ? '#0B2B2E' : '#fff' } as CSSProperties}>
+          <div className="tx up">
+            <Icon n={p.icon} />
+            <h2>{p.titre}</h2>
+            <p>{p.texte}</p>
+            <ul className="pts">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            {p.services.length > 0 && (
+              <p className="det">En détail : {p.services.map((s, k) => {
+                const sv = SERVICES.find((x) => x.slug === s)!;
+                return <span key={s}>{k > 0 && ', '}<Link to={`/services/${s}`}>{sv.title}</Link></span>;
+              })}</p>
+            )}
+            <a className="btn" href={waUrl(`Bonjour Graphique & Motion, je souhaite un devis pour : ${p.titre}.`)} target="_blank" rel="noopener">Demander un devis</a>
+          </div>
+          <div className="im"><img className={p.id === 'branding' ? 'c' : undefined} src={img(p.image)} alt="" loading="lazy" /></div>
+        </section>
+      ))}
+      <ContactBand titre="Par quoi commence-t-on ?" />
     </>
   );
 }

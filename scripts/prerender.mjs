@@ -23,7 +23,7 @@ const set = (html, re, value) => (re.test(html) ? html.replace(re, value) : html
 const meta = (html, attr, key, content) =>
   set(html, new RegExp(`<meta ${attr}="${key}" content="[^"]*"\\s*/?>`), `<meta ${attr}="${key}" content="${esc(content)}" />`);
 
-const NAV = [['/', 'Accueil'], ['/services', 'Services'], ['/portfolio', 'Réalisations'], ['/tarifs', 'Tarifs'], ['/concours', 'Jeu concours'], ['/blog', 'Blog'], ['/contact', 'Contact']];
+const NAV = [['/', 'Accueil'], ['/services', 'Nos pôles'], ['/portfolio', 'Réalisations'], ['/a-propos', 'L’agence'], ['/boutique', 'Boutique'], ['/concours', 'Jeu concours'], ['/blog', 'Blog'], ['/contact', 'Contact']];
 
 const md = (t) =>
   esc(t)
