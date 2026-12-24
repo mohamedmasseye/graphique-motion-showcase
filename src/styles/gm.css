@@ -279,7 +279,7 @@
 .shop{padding-bottom:170px}.shop.fp{padding-top:140px}.shop .barre{padding:clamp(40px,4vw,60px) 0 16px;border-bottom:2px solid var(--line);flex-wrap:wrap}.shop .barre>div:first-child{min-width:260px}.shop .container{max-width:none;padding-left:var(--pad);padding-right:var(--pad)}
 @media(max-width:1180px){.pol6,.val{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.som{grid-template-columns:repeat(2,auto)}}
 @media(max-width:860px){
-.top,.top.img{grid-template-columns:1fr;min-height:0;padding-top:140px;padding-bottom:80px;gap:36px}.top h1,.top.img h1{font-size:clamp(2.4rem,11.4vw,4.4rem)}.top .vis img{max-height:300px}
+.top,.top.img{grid-template-columns:1fr;min-height:0;padding-top:140px;padding-bottom:80px;gap:36px}.top h1,.top.img h1{font-size:clamp(2.4rem,11.4vw,4.4rem)}.top .vis img{max-height:300px}.top .vis img[src*="mohamed"]{max-height:420px;object-position:50% 0}.inf>div{grid-template-columns:84px 1fr;gap:10px}.inf dd{font-size:.94rem}
 .duo,.pole,.une article,.une article:nth-child(even),.gag,.pol6,.val{grid-template-columns:minmax(0,1fr)}
 .une article,.une article:nth-child(even){padding:100px var(--pad) 80px;gap:36px}.une article:nth-child(even) .tx{order:0}.vu .win,.une article:nth-child(even) .vu .win{width:108%;margin-left:0}.une article:nth-child(even) .vu .mob{right:auto;left:-3%}.vu .mob{height:88%;border-radius:18px;padding:4px}.vu .mob img{border-radius:14px}
 .pole{min-height:0}.pole .tx,.pole.inv .tx{order:0;padding:110px var(--pad) 40px}.pole .im{height:74vw}
