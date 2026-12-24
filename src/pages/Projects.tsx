@@ -6,6 +6,7 @@ import PageTop from '@/components/site/PageTop';
 import ContactBand from '@/components/site/ContactBand';
 import Fiche from '@/components/site/Fiche';
 import { PROJETS, img } from '@/data/site';
+import { ranger } from '@/data/vitrine';
 import type { PortfolioProject } from '@/types/database';
 
 const FILTRES: { id: string; nom: string; cat: string[] }[] = [
@@ -24,7 +25,7 @@ export default function Projects() {
 
   useEffect(() => {
     supabase.from('portfolio').select('*').eq('published', true).order('sort_order').then(({ data, error }) => {
-      if (data) setListe(data as PortfolioProject[]);
+      if (data) setListe(ranger(data as PortfolioProject[]));
       setEtat(error ? 'erreur' : 'ok');
     });
   }, []);
@@ -37,7 +38,7 @@ export default function Projects() {
   return (
     <>
       <Head title="Nos Réalisations" description="Sites web, applications, identités visuelles, supports imprimés et événements : les projets réalisés par Graphique & Motion à Dakar, au Sénégal." />
-      <PageTop lignes={['Ce que', 'nous avons', 'créé.']} texte="Sites, applications, logos, supports imprimés et événements conçus par notre équipe." fond="#045F61" image={img('agriuni_pc')} alt="Site AgriUni" fenetre />
+      <PageTop lignes={['Ce que', 'nous avons', 'créé.']} texte="Sites et applications conçus et développés de A à Z, logos, supports imprimés et événements." fond="#045F61" image={img('dakar_pc')} tel={img('dakar_tel')} alt="Boutique Dakar Store Express" />
 
       <section className="une" aria-label="Projets à la une">
         {PROJETS.map((p) => (

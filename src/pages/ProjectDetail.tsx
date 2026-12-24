@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { optimizeImage } from '@/lib/img';
 import { SITE } from '@/data/content';
-import { waUrl } from '@/data/site';
+import { img, waUrl } from '@/data/site';
+import { REGROUPES, VITRINE, ranger } from '@/data/vitrine';
 import Head from '@/components/Head';
 import PageTop from '@/components/site/PageTop';
 import ContactBand from '@/components/site/ContactBand';
@@ -26,7 +27,7 @@ export default function ProjectDetail() {
     setCharge(true);
     supabase.from('portfolio').select('*').eq('published', true).order('sort_order').then(({ data }) => {
       if (!vivant) return;
-      const tous = (data ?? []) as PortfolioProject[];
+      const tous = ranger((data ?? []) as PortfolioProject[]);
       const x = tous.find((q) => q.slug === slug) ?? null;
       setP(x);
       if (x) {
@@ -38,6 +39,7 @@ export default function ProjectDetail() {
     return () => { vivant = false; };
   }, [slug]);
 
+  if (slug && REGROUPES[slug]) return <Navigate to={`/portfolio/${REGROUPES[slug]}`} replace />;
   if (charge) return <div data-chargement className="top" />;
   if (!p) {
     return (
@@ -48,10 +50,13 @@ export default function ProjectDetail() {
     );
   }
 
+  const v = VITRINE[p.slug];
+  const vues = v ? v.vues.map(img) : (p.images ?? []);
+  const lien = v?.horsLigne ? null : p.link;
   const nom = nomProjet(p);
   const url = `${SITE.url}/portfolio/${p.slug}`;
   const intro = p.short_description || p.description;
-  const infos = [['Client', p.client_name], ['Secteur', p.industry], ['Année', p.year], ['Réalisation', typeProjet(p)], ['Outils', p.technologies?.join(', ')]].filter(([, v]) => v);
+  const infos = [['Client', p.client_name], ['Secteur', p.industry], ['Année', p.year], ['Réalisation', typeProjet(p)], ['Outils', v?.sansOutils ? null : p.technologies?.join(', ')]].filter(([, v]) => v);
   const parties = p.case_study ? PARTIES.filter(([k]) => p[k]) : [];
 
   return (
@@ -59,7 +64,7 @@ export default function ProjectDetail() {
       <Head
         title={p.seo_title || p.title}
         description={p.seo_description || intro || `${p.title} — Graphique & Motion`}
-        image={p.og_image || p.image}
+        image={v ? SITE.url + img(`${v.id}_pc`) : p.og_image || p.image}
         jsonLd={[
           { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: intro, url, image: p.image, author: { '@type': 'Organization', name: SITE.name }, dateCreated: p.created_at, dateModified: p.updated_at },
           { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -69,9 +74,9 @@ export default function ProjectDetail() {
           ] },
         ]}
       />
-      <PageTop lignes={[nom]} texte={intro} image={optimizeImage(p.image, 1200)} alt={p.title} retour={{ to: '/portfolio', nom: 'Toutes les réalisations' }}>
+      <PageTop lignes={[nom]} texte={intro} fond={v?.fond} encre={v?.encre} image={v ? img(`${v.id}_pc`) : optimizeImage(p.image, 1200)} tel={v && img(`${v.id}_tel`)} alt={p.title} retour={{ to: '/portfolio', nom: 'Toutes les réalisations' }}>
         <div className="act">
-          {p.link && <a className="btn" href={p.link} target="_blank" rel="noopener">Voir en ligne</a>}
+          {lien && <a className="btn" href={lien} target="_blank" rel="noopener">Voir en ligne</a>}
           <a className="lnk" href={waUrl(`Bonjour Graphique & Motion, je souhaite un projet similaire à « ${p.title} ».`)} target="_blank" rel="noopener">Je veux un projet similaire</a>
         </div>
       </PageTop>
@@ -85,9 +90,9 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {p.images?.length > 0 && (
+      {vues.length > 0 && (
         <section className="sec sans" aria-label="Galerie">
-          <div className="mur">{p.images.map((x, i) => <img key={x} src={optimizeImage(x, 1000)} alt={`${nom}, vue ${i + 1}`} loading="lazy" />)}</div>
+          <div className="mur">{vues.map((x, i) => <img key={x} src={optimizeImage(x, 1000)} alt={`${nom}, vue ${i + 1}`} loading="lazy" />)}</div>
         </section>
       )}
 

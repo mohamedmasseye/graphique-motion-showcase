@@ -43,8 +43,18 @@ interface Project {
   description?: string | null; image?: string | null; og_image?: string | null; category?: string | null;
 }
 
+/** Projet présenté sur le site mais absent de Supabase (voir src/data/vitrine.ts). */
+const LOCAUX: Record<string, Project> = {
+  'gt-sup-academy': { title: 'GT Sup Academy', description: 'Un institut supérieur à Dakar : catalogue des formations, inscriptions en ligne et actualités.', image: '/gm/sup_pc.webp', category: 'web' },
+};
+/** Captures des designs actuels, pour les aperçus de partage. */
+const APERCUS: Record<string, string> = {
+  'siate-web-agriuni': 'agriuni', 'dakar-store-express': 'dakar', 'nfp-sea-food': 'nfp', 'daara-serigne-mor-diop-app': 'daara', blackiefit: 'blackie', 'platform-bulk-sms': 'sms',
+};
+
 /** 'error' = Supabase injoignable (on sert le gabarit normal) ; null = projet absent/non publié ; sinon le projet */
 async function loadProject(env: Env, slug: string): Promise<Project | null | 'error'> {
+  if (LOCAUX[slug]) return LOCAUX[slug];
   const key = env.SUPABASE_SERVICE_KEY || env.SUPABASE_SERVICE_ROLE_KEY || '';
   if (!env.SUPABASE_URL || !key) return 'error';
   try {
@@ -52,7 +62,8 @@ async function loadProject(env: Env, slug: string): Promise<Project | null | 'er
     const r = await fetch(`${env.SUPABASE_URL}/rest/v1/portfolio?${q}`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
     if (!r.ok) return 'error';
     const rows = (await r.json()) as Project[];
-    return rows.length ? rows[0] : null;
+    if (!rows.length) return null;
+    return APERCUS[slug] ? { ...rows[0], og_image: `/gm/${APERCUS[slug]}_pc.webp` } : rows[0];
   } catch { return 'error'; }
 }
 
