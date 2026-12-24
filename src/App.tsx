@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import SiteLayout from '@/components/SiteLayout';
+import Transitions from '@/components/site/Transitions';
 
 /* ── Lazy-loaded page imports ──────────────────────────────────── */
 const Home = lazy(() => import('./pages/Home'));
@@ -58,7 +59,7 @@ function ThemeAdmin() {
 /* ── Loading fallback ──────────────────────────────────────────── */
 function PageLoader() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center">
+    <div data-chargement className="min-h-screen flex items-center justify-center">
       <div className="w-8 h-8 border-2 border-brand-teal border-t-transparent rounded-full animate-spin" />
     </div>
   );
@@ -96,6 +97,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ThemeAdmin />
+        <Transitions />
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* ═══ Public site with shared layout ═══ */}

@@ -109,9 +109,23 @@
       }
     }
     </script>
+    <!-- Écran de chargement (barres du logo), retiré par src/components/site/Transitions.tsx -->
+    <style>
+      #gm-splash{position:fixed;inset:0;z-index:99;overflow:hidden}
+      #gm-splash i{position:absolute;top:-20%;height:140%;width:20.3%;background:#0B2B2E}
+      #gm-splash i:nth-of-type(1){left:0;clip-path:polygon(0 0,100% 3.2%,100% 100%,0 100%)}
+      #gm-splash i:nth-of-type(2){left:20%;clip-path:polygon(0 3.2%,100% 6.4%,100% 100%,0 100%)}
+      #gm-splash i:nth-of-type(3){left:40%;clip-path:polygon(0 6.4%,100% 9.6%,100% 100%,0 100%)}
+      #gm-splash i:nth-of-type(4){left:60%;clip-path:polygon(0 9.6%,100% 12.8%,100% 100%,0 100%)}
+      #gm-splash i:nth-of-type(5){left:80%;clip-path:polygon(0 11%,100% 0,100% 100%,0 100%)}
+      #gm-splash img{position:absolute;left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);transition:opacity .2s}
+      #gm-splash.fin img{opacity:0}
+    </style>
+    <noscript><style>#gm-splash{display:none}</style></noscript>
   </head>
 
   <body>
+    <div id="gm-splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><img src="/gm/logo-blanc.webp" alt="" width="190" height="190" /></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
