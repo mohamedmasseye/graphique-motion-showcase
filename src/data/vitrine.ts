@@ -64,12 +64,12 @@ function rang(p: PortfolioProject): number {
   return c === 'logo' || c === 'branding' ? 100 : c === 'event' ? 300 : 200;
 }
 
-/* Ces fichiers sont gardés un an par les navigateurs : le numéro force la version aux coordonnées masquées. */
-const frais = (u: string) => (u?.startsWith('/lovable-uploads/') ? `${u}?v=2` : u);
+/* Anciennes images du dépôt : version WebP légère, aux coordonnées masquées (public/gm/p). */
+const legere = (u: string) => (u?.startsWith('/lovable-uploads/') ? u.replace('/lovable-uploads/', '/gm/p/').replace(/\.png$/, '.webp') : u);
 
 /** Projets à afficher : les plus beaux sites d'abord, Manko Gungué Gaïndé Yi en dernier. */
 export function ranger(liste: PortfolioProject[]): PortfolioProject[] {
-  const base = liste.filter((p) => !REGROUPES[p.slug]).map((p) => ({ ...p, image: frais(p.image), ...CORRIGES[p.slug] }));
+  const base = liste.filter((p) => !REGROUPES[p.slug]).map((p) => ({ ...p, image: legere(p.image), ...CORRIGES[p.slug] }));
   if (base.length && !base.some((p) => p.slug === GT_SUP.slug)) base.push(GT_SUP);
   return base.sort((a, b) => rang(a) - rang(b) || a.sort_order - b.sort_order);
 }
