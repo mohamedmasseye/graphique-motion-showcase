@@ -10,6 +10,8 @@ export interface Vitrine {
   encre?: string;
   vues: string[];
   sansOutils?: boolean;  // outils notés dans Supabase dépassés
+  texte?: string;        // remplace la présentation de Supabase quand elle est dépassée
+  detail?: string;       // texte long qui va avec
   horsLigne?: boolean;   // site pas encore en ligne : pas de bouton « Voir en ligne »
 }
 
@@ -24,7 +26,7 @@ export const VITRINE: Record<string, Vitrine> = {
   'dakar-store-express': du('dakar', ['dakar_2', 'dakar_3'], { sansOutils: true }),
   'gt-sup-academy': du('sup', ['sup_2']),
   'nfp-sea-food': du('nfp', ['nfp_3', 'nfp_2'], { horsLigne: true, sansOutils: true }),
-  'daara-serigne-mor-diop-app': du('daara', ['daara_2', 'daara_3']),
+  'daara-serigne-mor-diop-app': du('daara', ['daara_4', 'daara_5', 'daara_2', 'daara_3'], { texte: 'Un site internet et une application pour suivre le Daara, où que l’on soit.', detail: 'Le site présente le Daara, son histoire, le village de Daya Diop et le Gamou.\n\nL’application, disponible sur le web, Android et iPhone, réunit l’agenda, les podcasts, les livres, les heures de prières et la boutique.' }),
   blackiefit: du('blackie', ['blackie_2']),
   'platform-bulk-sms': { id: 'sms', type: 'Plateforme web', fond: '#DDEBF3', encre: '#0B2233', vues: [] },
 };

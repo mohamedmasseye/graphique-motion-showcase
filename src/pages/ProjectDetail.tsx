@@ -55,7 +55,7 @@ export default function ProjectDetail() {
   const lien = v?.horsLigne ? null : p.link;
   const nom = nomProjet(p);
   const url = `${SITE.url}/portfolio/${p.slug}`;
-  const intro = p.short_description || p.description;
+  const intro = v?.texte || p.short_description || p.description;
   const infos = [['Client', p.client_name], ['Secteur', p.industry], ['Année', p.year], ['Réalisation', typeProjet(p)], ['Outils', v?.sansOutils ? null : p.technologies?.join(', ')]].filter(([, v]) => v);
   const parties = p.case_study ? PARTIES.filter(([k]) => p[k]) : [];
 
@@ -84,9 +84,10 @@ export default function ProjectDetail() {
       <section className="sec duo">
         <dl className="inf">{infos.map(([k, v]) => <div key={String(k)}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div className="lire">
-          {p.long_description && <p className="pre">{p.long_description}</p>}
+          {v?.detail && <p className="pre">{v.detail}</p>}
+          {!v?.texte && p.long_description && <p className="pre">{p.long_description}</p>}
           {parties.map(([k, t]) => <div key={k}><h2>{t}</h2><p className="pre">{p[k]}</p></div>)}
-          {!p.long_description && !parties.length && intro && <p>{p.description || intro}</p>}
+          {!v?.texte && !p.long_description && !parties.length && intro && <p>{p.description || intro}</p>}
         </div>
       </section>
 
