@@ -62,7 +62,7 @@ const STATIC: SeoRoute[] = [
   {
     path: '/solutions', priority: 0.8, changefreq: 'monthly',
     title: full('Solutions prêtes pour restaurants et boutiques'),
-    description: 'Des plateformes déjà construites, installées à votre nom : Dalal pour les restaurants, Dellusil pour la fidélité, Global Market pour la vente. Graphique & Motion, Dakar.',
+    description: 'Des plateformes installées à votre nom : Dalal, le site de restaurant avec commande en ligne, Dellusil pour la fidélité, Global Market pour la vente. Graphique & Motion, Dakar.',
     h1: 'Des solutions déjà prêtes',
     intro: 'Pas besoin de partir de zéro : choisissez la plateforme, nous l’installons à votre nom.',
   },

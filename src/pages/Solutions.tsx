@@ -1,4 +1,4 @@
-/* Solutions prêtes : nos plateformes installées au nom du client. Aucun prix affiché. */
+/* Solutions prêtes : nos plateformes installées au nom du client. Seul Dellusil affiche son prix (choix de Mohamed, 30/12/2026). */
 import type { CSSProperties } from 'react';
 import Head from '@/components/Head';
 import Icon, { type IconName } from '@/components/site/Icon';
@@ -14,6 +14,7 @@ interface Solution {
   titre: string;
   texte: string;
   points: string[];
+  prix?: { montant: string; detail: string };
   fond: string;
   images: { n: string; alt: string }[];
   demo?: { url: string; nom: string };
@@ -21,38 +22,38 @@ interface Solution {
 
 const SOLUTIONS: Solution[] = [
   {
-    id: 'dalal', icon: 'gift', nom: 'Dalal', pour: 'Restaurants', titre: 'Faites revenir vos clients',
-    texte: 'La carte de votre restaurant sur téléphone et une carte de fidélité sans carton, à vos couleurs. Vos clients n’ont aucune application à installer.',
+    id: 'dalal', icon: 'bag', nom: 'Dalal', pour: 'Restaurants', titre: 'Votre restaurant prend ses commandes en ligne',
+    texte: 'Un site à votre nom, avec votre carte en photos. Vos clients commandent à emporter ou en livraison, et votre équipe suit chaque commande jusqu’à la cuisine.',
     points: [
+      'Site internet à votre nom et à vos couleurs',
       'Carte en photos : vous changez un prix ou signalez un plat épuisé vous-même',
-      'Plaques QR pour vos tables',
-      'Carte de fidélité à tampons dans Apple Wallet et Google Wallet',
-      'Notifications à vos clients fidèles',
-      'Bouton « Laisser un avis Google »',
-      'Un site internet à votre nom',
-      'Commandes à emporter et en livraison, suivies avec WhatsApp',
+      'Commandes à emporter et en livraison, avec un lien de suivi pour le client',
+      'Écrans pour la caisse, la salle et la cuisine',
+      'Plaques QR sur vos tables pour voir la carte et appeler le serveur',
+      'Carte de fidélité comprise',
     ],
     fond: '#0B2B2E',
     images: [
-      { n: 'sol_dalal_accueil', alt: 'Accueil de la démonstration Dalal sur téléphone' },
-      { n: 'sol_dalal_table', alt: 'Page de table avec la carte de fidélité' },
+      { n: 'sol_dalal_carte', alt: 'La carte en photos de la démonstration Dalal, avec le bouton pour commander' },
+      { n: 'sol_dalal_commandes', alt: 'Les commandes en ligne à valider dans l’espace du restaurant' },
     ],
     demo: { url: 'https://dalal-demo-six.vercel.app/fr', nom: 'Voir la démonstration' },
   },
   {
-    id: 'dellusil', icon: 'gift', nom: 'Dellusil', pour: 'Salons, instituts et boutiques', titre: 'La fidélité, sans carton',
-    texte: 'Une carte de fidélité dans le téléphone de vos clients et une plaque QR sur votre comptoir. Pensée pour les salons de coiffure, les barbiers, les instituts, les boutiques et les petits restaurants.',
+    id: 'dellusil', icon: 'gift', nom: 'Dellusil', pour: 'Restaurants, salons et boutiques', titre: 'Faites revenir vos clients',
+    texte: 'Une plaque QR sur votre comptoir, une carte de fidélité dans le téléphone de vos clients. Ils n’ont aucune application à installer.',
     points: [
       'Plaque QR à votre nom sur le comptoir',
       'Carte de fidélité à tampons dans Apple Wallet et Google Wallet',
-      'Vos prestations et vos prix sur une page',
-      'Notifications à vos clients fidèles',
+      'Messages aux clients qui ont la carte, et souhait d’anniversaire automatique',
+      'Votre carte ou vos prestations sur une page',
       'Bouton « Laisser un avis Google » et message pour le gérant',
     ],
+    prix: { montant: '25 000 F par mois', detail: 'Mise en place : 100 000 F. Offre de lancement à 50 000 F pour les 10 premiers commerces qui acceptent d’être cités et filmés.' },
     fond: '#35102F',
     images: [
-      { n: 'sol_dellusil_coiffure', alt: 'Exemple Dellusil pour un salon de coiffure' },
-      { n: 'sol_dellusil_institut', alt: 'Exemple Dellusil pour un institut de beauté' },
+      { n: 'sol_dellusil_restaurant', alt: 'Exemple Dellusil pour un restaurant' },
+      { n: 'sol_dellusil_salon', alt: 'Exemple Dellusil pour un salon de coiffure' },
     ],
   },
   {
@@ -77,13 +78,13 @@ const SOLUTIONS: Solution[] = [
 const ETAPES = [
   ['À votre nom', 'La plateforme porte votre nom, votre logo et vos couleurs.'],
   ['Installée et expliquée', 'Nous mettons la solution en place, faisons les réglages et formons votre équipe.'],
-  ['Un abonnement', 'Des frais d’installation puis une mensualité pour l’hébergement et l’assistance. Le montant figure sur votre devis.'],
+  ['Un abonnement', 'Des frais d’installation puis une mensualité pour l’hébergement et l’assistance. Le montant de Dalal et de Global Market figure sur votre devis.'],
 ];
 
 export default function Solutions() {
   return (
     <>
-      <Head title="Solutions prêtes pour restaurants et boutiques" description="Des plateformes déjà construites, installées à votre nom : Dalal pour les restaurants, Dellusil pour la fidélité, Global Market pour la vente. Graphique & Motion, Dakar." />
+      <Head title="Solutions prêtes pour restaurants et boutiques" description="Des plateformes installées à votre nom : Dalal, le site de restaurant avec commande en ligne, Dellusil pour la fidélité, Global Market pour la vente. Graphique & Motion, Dakar." />
       <PageTop lignes={['Des solutions', 'déjà prêtes.']} texte="Pas besoin de partir de zéro : choisissez la plateforme, nous l’installons à votre nom." image={img('sol_dalal_pc')} tel={img('sol_dalal_accueil')} alt="Démonstration Dalal sur ordinateur et sur téléphone">
         <ul className="som">{SOLUTIONS.map((s) => <li key={s.id}><a href={`#${s.id}`}><Icon n={s.icon} />{s.nom}</a></li>)}</ul>
       </PageTop>
@@ -96,8 +97,9 @@ export default function Solutions() {
             <h2>{s.titre}</h2>
             <p>{s.texte}</p>
             <ul className="pts">{s.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            {s.prix && <p className="sol-prix"><strong>{s.prix.montant}</strong>{s.prix.detail}</p>}
             <div className="sol-actions">
-              <a className="btn" href={waUrl(`Bonjour Graphique & Motion, je souhaite un devis pour ${s.nom}.`)} target="_blank" rel="noopener">Demander un devis</a>
+              <a className="btn" href={waUrl(`Bonjour Graphique & Motion, je souhaite ${s.prix ? 'une démonstration de' : 'un devis pour'} ${s.nom}.`)} target="_blank" rel="noopener">{s.prix ? 'Demander une démonstration' : 'Demander un devis'}</a>
               {s.demo && <a className="lnk" href={s.demo.url} target="_blank" rel="noopener">{s.demo.nom}</a>}
             </div>
           </div>

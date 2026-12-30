@@ -298,6 +298,7 @@
 /* Solutions prêtes */
 @media(min-width:1181px) and (max-width:1320px){.gm .cap nav>a,.gm .sub>a{padding:0 10px}.gm .cap nav{margin-right:4px}.gm .hd0 .logo{flex-shrink:0}}
 .pole .tx>p.sol-nom{margin-bottom:12px;line-height:1.35}
+.pole .tx>p.sol-prix{border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);padding-top:20px;margin-bottom:26px;line-height:1.5}.sol-prix strong{display:block;font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:6px}
 .sol-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}.sol-actions .lnk{font-weight:700;text-decoration:underline;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
 .pole .im.tels{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,28px);padding:110px 24px 70px}.pole .im.tels img{width:min(44%,300px);height:auto;border-radius:28px;border:8px solid #fff;box-shadow:0 30px 60px rgba(3,20,22,.35)}.pole .im.tels img+img{transform:translateY(40px)}
 .gm .pole .im.tels.duo{position:relative;gap:0;padding:110px 24px 70px}.gm .pole .im.tels.duo img:first-child{width:92%;max-width:620px;border-radius:16px}.gm .pole .im.tels.duo img+img{position:absolute;width:30%;max-width:200px;right:6%;bottom:40px;transform:none;border-width:6px;border-radius:24px}
