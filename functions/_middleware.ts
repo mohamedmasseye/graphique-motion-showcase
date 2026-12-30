@@ -2,12 +2,16 @@
    - www.graphiquemotion.com                 -> 301 vers graphiquemotion.com
    - Page pré-rendue ou fichier statique     -> servi tel quel (next)
    - /portfolio/:slug                        -> gabarit + titre, description, image, canonical et h1 du projet (Supabase) ;
-                                                projet inexistant ou non publié -> vrai 404
+                                                projet inexistant ou non publié -> vrai 404 ; fiches regroupées -> 301
+   - /portfolio                              -> page pré-rendue + liste des projets publiés
    - /boutique/:slug                         -> gabarit avec son propre canonical
    - Autres routes de l'app (paiement, admin…) -> gabarit neutre (200)
    - Tout le reste                           -> gabarit avec statut 404 + noindex
    En cas d'erreur, on laisse passer la requête : le site ne doit jamais tomber à cause de ce fichier. */
-import { SERVICE_SLUGS, ARTICLE_SLUGS } from '../src/data/seoRoutes';
+import { NAV_STATIQUE, SEO_PATHS } from '../src/data/seoRoutes';
+import { titrePage } from '../src/data/content';
+import { GT_SUP, REGROUPES, TYPES, VITRINE, ranger } from '../src/data/vitrine';
+import type { PortfolioProject } from '../src/types/database';
 
 interface Env {
   ASSETS: { fetch: (r: Request | string) => Promise<Response> };
@@ -18,10 +22,6 @@ interface Env {
 
 const SITE = 'https://graphiquemotion.com';
 const NAME = 'Graphique & Motion';
-const STATIC_PAGES = new Set([
-  '/', '/services', '/solutions', '/portfolio', '/a-propos', '/a-propos/mohamed-diop', '/processus', '/blog', '/contact',
-  '/concours', '/concours/reglement', '/boutique',
-]);
 const REDIRECT_ONLY = new Set(['/reglement', '/realisations']);
 const SLUGGED = /^\/(boutique|portfolio|realisations)\/[^/]+$/;
 const APP_ONLY = /^\/(checkout|paiement|admin(\/.*)?|oauth(\/.*)?)$/;
@@ -34,45 +34,50 @@ const meta = (html: string, attr: string, key: string, content: string) =>
 
 function withCanonical(html: string, canonical: string): string {
   let h = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}" />`);
-  h = meta(h, 'property', 'og:url', canonical);
-  return h;
+  h = h.replace(/<link rel="alternate" hreflang="(fr|x-default)" href="[^"]*"\s*\/?>/g, (_, l) => `<link rel="alternate" hreflang="${l}" href="${canonical}" />`);
+  return meta(h, 'property', 'og:url', canonical);
 }
 
 interface Project {
-  title: string; seo_title?: string | null; seo_description?: string | null; short_description?: string | null;
-  description?: string | null; image?: string | null; og_image?: string | null; category?: string | null;
+  slug: string; title: string; category: string; seo_title?: string | null; seo_description?: string | null; short_description?: string | null;
+  description?: string | null; long_description?: string | null; image?: string | null; og_image?: string | null; client_name?: string | null;
+  industry?: string | null; year?: string | number | null; case_study?: boolean | null; challenge?: string | null; strategy?: string | null;
+  solution?: string | null; development?: string | null; outcome?: string | null;
 }
-
-/** Projet présenté sur le site mais absent de Supabase (voir src/data/vitrine.ts). */
-const LOCAUX: Record<string, Project> = {
-  'gt-sup-academy': { title: 'GT Sup Academy', description: 'Un institut supérieur à Dakar : catalogue des formations, inscriptions en ligne et actualités.', image: '/gm/sup_pc.webp', category: 'web' },
+const COLONNES = 'slug,title,category,seo_title,seo_description,short_description,description,long_description,image,og_image,client_name,industry,year,case_study,challenge,strategy,solution,development,outcome';
+/** Mêmes titres que src/pages/ProjectDetail.tsx */
+const PARTIES = [['challenge', 'Le défi'], ['strategy', 'Notre stratégie'], ['solution', 'La solution'], ['development', 'La réalisation'], ['outcome', 'Le résultat']] as const;
+/** Page de service liée à chaque type de projet. */
+const SERVICE_LIE: Record<string, [string, string]> = {
+  logo: ['branding-identite', 'Création de logo et identité visuelle'], branding: ['branding-identite', 'Création de logo et identité visuelle'],
+  web: ['creation-site-web', 'Création de site web'], ecommerce: ['ecommerce', 'Création de boutique en ligne'],
+  app: ['solutions-digitales', 'Création d’application mobile'], pwa: ['solutions-digitales', 'Création d’application mobile'],
+  print: ['impression-supports', 'Impression et supports'], design: ['design-graphique', 'Design graphique'],
+  event: ['communication-evenementielle', 'Communication événementielle'], video: ['production-audiovisuelle', 'Production audiovisuelle'],
 };
-/** Captures des designs actuels, pour les aperçus de partage. */
-const APERCUS: Record<string, string> = {
-  'siate-web-agriuni': 'agriuni', 'dakar-store-express': 'dakar', 'nfp-sea-food': 'nfp', 'daara-serigne-mor-diop-app': 'daara', blackiefit: 'blackie', 'platform-bulk-sms': 'sms',
-};
 
-/** 'error' = Supabase injoignable (on sert le gabarit normal) ; null = projet absent/non publié ; sinon le projet */
-async function loadProject(env: Env, slug: string): Promise<Project | null | 'error'> {
-  if (LOCAUX[slug]) return LOCAUX[slug];
+/** Projets publiés (celui du dépôt compris) ; null = Supabase injoignable. */
+async function loadProjects(env: Env): Promise<Project[] | null> {
   const key = env.SUPABASE_SERVICE_KEY || env.SUPABASE_SERVICE_ROLE_KEY || '';
-  if (!env.SUPABASE_URL || !key) return 'error';
+  if (!env.SUPABASE_URL || !key) return null;
   try {
-    const q = `slug=eq.${encodeURIComponent(slug)}&published=eq.true&select=title,seo_title,seo_description,short_description,description,image,og_image,category&limit=1`;
-    const r = await fetch(`${env.SUPABASE_URL}/rest/v1/portfolio?${q}`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
-    if (!r.ok) return 'error';
-    const rows = (await r.json()) as Project[];
-    if (!rows.length) return null;
-    if (slug === 'affiche-caravane') return { ...rows[0], og_image: '/gm/caravane.webp' };  // numéros masqués
-    return APERCUS[slug] ? { ...rows[0], og_image: `/gm/${APERCUS[slug]}_pc.webp` } : rows[0];
-  } catch { return 'error'; }
+    const r = await fetch(`${env.SUPABASE_URL}/rest/v1/portfolio?published=eq.true&select=${COLONNES}&order=sort_order`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+    if (!r.ok) return null;
+    return ranger((await r.json()) as PortfolioProject[]) as unknown as Project[];
+  } catch { return null; }
 }
 
-function projectHtml(shell: string, pr: Project, url: string): string {
-  const t = pr.seo_title || pr.title;
-  const title = t.includes(NAME) ? t : `${t} | ${NAME}`;
-  const desc = (pr.seo_description || pr.short_description || pr.description || `${pr.title} — ${NAME}`).slice(0, 300);
-  let img = pr.og_image || pr.image || `${SITE}/og-image.png`;
+const typeProjet = (p: Project) => VITRINE[p.slug]?.type ?? TYPES[p.category.toLowerCase()] ?? p.category;
+const lienProjet = (p: Project) => `<li><a href="/portfolio/${esc(p.slug)}">${esc(p.title)}</a> · ${esc(typeProjet(p))}</li>`;
+const para = (t?: string | null) => (t ? t.split(/\n+/).filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('') : '');
+const menu = (l: [string, string][]) => l.map(([h, t]) => `<a href="${h}" style="color:#007377;margin-right:18px">${esc(t)}</a>`).join(' ');
+
+function projectHtml(shell: string, pr: Project, tous: Project[], url: string): string {
+  const v = VITRINE[pr.slug];
+  const title = titrePage(pr.seo_title || pr.title);
+  const intro = v?.texte || pr.short_description || pr.description || '';
+  const desc = (pr.seo_description || intro || `${pr.title} — ${NAME}`).slice(0, 300);
+  let img = v ? `/gm/${v.id}_pc.webp` : pr.og_image || pr.image || `${SITE}/og-image.png`;
   if (img.startsWith('/lovable-uploads/')) img += '?v=2';  // version aux coordonnées masquées
   if (img.startsWith('/')) img = SITE + img;
   let h = withCanonical(shell, url);
@@ -85,12 +90,20 @@ function projectHtml(shell: string, pr: Project, url: string): string {
   h = meta(h, 'name', 'twitter:title', title);
   h = meta(h, 'name', 'twitter:description', desc);
   h = meta(h, 'name', 'twitter:image', img);
-  const body = `<div id="seo-static" style="min-height:100vh;background:#fff;color:#0B2B2E;font-family:Montserrat,system-ui,sans-serif;text-align:center;padding:96px 20px">` +
-    `<nav style="margin-bottom:48px"><a href="/" style="color:#00B2AA;margin:0 10px">Accueil</a><a href="/portfolio" style="color:#00B2AA;margin:0 10px">Réalisations</a><a href="/services" style="color:#00B2AA;margin:0 10px">Services</a><a href="/contact" style="color:#00B2AA;margin:0 10px">Contact</a></nav>` +
-    `<main><h1 style="font-size:34px;line-height:1.15;margin:0 auto 16px;max-width:760px">${esc(pr.title)}</h1>` +
-    (pr.category ? `<p style="color:#00B2AA;margin:0 0 16px">${esc(pr.category)}</p>` : '') +
-    `<p style="color:#A0A0A0;max-width:680px;margin:0 auto;line-height:1.7">${esc(desc)}</p></main></div>`;
-  return h.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  const infos = [['Client', pr.client_name], ['Secteur', pr.industry], ['Année', pr.year], ['Réalisation', typeProjet(pr)]].filter(([, x]) => x);
+  const texte = (v?.detail ? para(v.detail) : '') + (!v?.texte ? para(pr.long_description) : '') +
+    (pr.case_study ? PARTIES.filter(([k]) => pr[k]).map(([k, t]) => `<h2>${t}</h2>${para(pr[k])}`).join('') : '');
+  const service = SERVICE_LIE[pr.category.toLowerCase()];
+  const rang = (q: Project) => (q.category === pr.category ? 0 : 1);
+  const autres = tous.filter((q) => q.slug !== pr.slug).sort((a, b) => rang(a) - rang(b)).slice(0, 6);
+  const body = `<div id="seo-static" style="min-height:100vh;background:#fff;color:#0B2B2E;font-family:Montserrat,system-ui,sans-serif;line-height:1.7;padding:96px 20px"><div style="max-width:760px;margin:0 auto">` +
+    `<nav aria-label="Navigation principale">${menu(NAV_STATIQUE)}</nav>` +
+    `<main><h1 style="font-size:34px;line-height:1.15">${esc(pr.title)}</h1>${para(intro)}` +
+    `<ul>${infos.map(([k, x]) => `<li>${k} : ${esc(String(x))}</li>`).join('')}</ul>${texte}` +
+    (service ? `<p>Service : <a href="/services/${service[0]}">${service[1]} à Dakar</a></p>` : '') +
+    (autres.length ? `<h2>À voir aussi</h2><ul>${autres.map(lienProjet).join('')}</ul>` : '') +
+    `<p><a href="/portfolio">Toutes les réalisations</a></p></main></div></div>`;
+  return h.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
 export const onRequest: PagesFunction<Env> = async ({ request, next, env }) => {
@@ -122,9 +135,16 @@ export const onRequest: PagesFunction<Env> = async ({ request, next, env }) => {
     // fichiers (assets, images, favicon, sitemap…) et API : on ne touche à rien
     if (PASS_THROUGH.test(p) || p.startsWith('/api/') || /\.[a-z0-9]{1,8}$/i.test(p)) return next();
 
-    const serviceDetail = p.startsWith('/services/') && SERVICE_SLUGS.includes(p.slice('/services/'.length));
-    const blogDetail = p.startsWith('/blog/') && ARTICLE_SLUGS.includes(p.slice('/blog/'.length));
-    if (STATIC_PAGES.has(p) || serviceDetail || blogDetail) return next(); // fichier pré-rendu
+    if (SEO_PATHS.has(p)) { // fichier pré-rendu
+      if (p !== '/portfolio') return next();
+      // La liste des projets vient de Supabase : on l'ajoute au texte de la page
+      const [res, projets] = await Promise.all([next(), loadProjects(env)]);
+      if (!projets || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+      const headers = new Headers(res.headers);
+      headers.delete('content-length');
+      headers.delete('etag');
+      return new Response((await res.text()).replace('<!--projets-->', () => `<ul>${projets.map(lienProjet).join('')}</ul>`), { status: res.status, headers });
+    }
 
     const shell = async () => env.ASSETS.fetch(new URL('/app-shell.html', url.origin).toString());
     const send = (html: string, status: number, base: Response, extra: Record<string, string> = {}) => {
@@ -140,9 +160,14 @@ export const onRequest: PagesFunction<Env> = async ({ request, next, env }) => {
       let html = await r.text();
       const canonical = `${SITE}${p}`;
       if (p.startsWith('/portfolio/')) {
-        const pr = await loadProject(env, decodeURIComponent(p.slice('/portfolio/'.length)));
-        if (pr === null) return send(html, 404, r, { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' });
-        if (pr !== 'error') html = projectHtml(html, pr, canonical);
+        const slug = decodeURIComponent(p.slice('/portfolio/'.length));
+        if (Object.hasOwn(REGROUPES, slug)) return Response.redirect(`${SITE}/portfolio/${REGROUPES[slug]}`, 301);
+        const projets = (await loadProjects(env)) ?? (slug === GT_SUP.slug ? [GT_SUP as unknown as Project] : null);
+        if (projets) {
+          const pr = projets.find((x) => x.slug === slug);
+          if (!pr) return send(html, 404, r, { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' });
+          html = projectHtml(html, pr, projets, canonical);
+        } else html = withCanonical(html, canonical);
       } else if (p.startsWith('/boutique/')) {
         html = withCanonical(html, canonical);
       }

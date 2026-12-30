@@ -1,5 +1,5 @@
 /* Ouverture des pages intérieures : grand titre animé sur fond de couleur, image inclinée à droite. */
-import type { CSSProperties, ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
 
@@ -23,7 +23,7 @@ export default function PageTop({ lignes, texte, fond = '#0B2B2E', encre, image,
     <section className={`top${image || scene ? ' img' : ''}`} style={{ '--c': fond, ...(encre && { '--t': encre }) } as CSSProperties}>
       <div className="tt">
         {retour && <Link className="ret" to={retour.to}><Icon n="prev" />{retour.nom}</Link>}
-        <h1>{lignes.map((l, i) => <span className="w" key={l}><span style={{ '--i': i } as CSSProperties}>{l}</span></span>)}</h1>
+        <h1>{lignes.map((l, i) => <Fragment key={l}>{i > 0 && ' '}<span className="w"><span style={{ '--i': i } as CSSProperties}>{l}</span></span></Fragment>)}</h1>
         {texte && <p>{texte}</p>}
         {children}
       </div>

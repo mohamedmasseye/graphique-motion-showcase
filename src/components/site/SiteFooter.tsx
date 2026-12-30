@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <p className="big" lang="en"><span>We make</span> <span>brands matter.</span></p>
       <div className="fg">
         <div><img src={img('logo-blanc')} alt="Graphique & Motion" width={170} height={170} loading="lazy" /><p>Agence de communication à Dakar, Sénégal.</p></div>
-        <div><h3>Nos pôles</h3>{POLES_SITE.map((p) => <Link key={p.id} to={`/services#${p.id}`}>{p.titre}</Link>)}</div>
+        <div><h3>Nos pôles</h3>{POLES_SITE.map((p) => <Link key={p.id} to={p.page}>{p.titre}</Link>)}</div>
         <div>
           <h3>L'agence</h3>
           <Link to="/portfolio">Réalisations</Link><Link to="/solutions">Solutions prêtes</Link><Link to="/a-propos">Qui sommes-nous</Link><Link to="/processus">Notre méthode</Link>

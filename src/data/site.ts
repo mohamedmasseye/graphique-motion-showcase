@@ -17,15 +17,17 @@ export interface PoleSite {
   points: string[];
   image: string;
   services: string[];
+  /** page du pôle dans les menus */
+  page: string;
 }
 
 export const POLES_SITE: PoleSite[] = [
-  { id: 'branding', icon: 'pen', titre: 'Branding & identité visuelle', court: 'Branding', bref: 'Logo, charte, rebranding', texte: 'Construire, clarifier et faire évoluer l’identité de votre marque.', points: ['Logos et identités visuelles', 'Chartes graphiques', 'Rebranding'], image: 'globalmarket', services: ['branding-identite'] },
-  { id: 'reseaux', icon: 'share', titre: 'Digital & community management', court: 'Réseaux', bref: 'Vos réseaux, animés et suivis', texte: 'Développer et animer votre présence sur les réseaux sociaux.', points: ['Stratégie et calendrier', 'Création et publication', 'Bilan et recommandations'], image: 'reseaux', services: [] },
-  { id: 'video', icon: 'video', titre: 'Production audiovisuelle', court: 'Vidéo', bref: 'Photo, vidéo, motion design', texte: 'Des photos et des vidéos adaptées à chaque plateforme.', points: ['Shooting photo et vidéo', 'Reels, TikTok, formats courts', 'Montage et motion design'], image: 'video', services: [] },
-  { id: 'evenements', icon: 'cal', titre: 'Communication événementielle', court: 'Événements', bref: 'Avant, pendant et après', texte: 'La communication avant, pendant et après votre événement.', points: ['Identité et supports', 'Couverture photo et vidéo', 'Contenus en direct'], image: 'manko_affiche', services: [] },
-  { id: 'print', icon: 'print', titre: 'Print & supports', court: 'Print', bref: 'Conçus, imprimés, livrés', texte: 'Vos supports physiques conçus, produits et livrés.', points: ['Cartes, flyers, catalogues', 'Bâches et signalétique', 'Goodies et textiles'], image: 'ag_carte', services: ['design-graphique'] },
-  { id: 'web', icon: 'globe', titre: 'Digital solutions & web', court: 'Sites web', bref: 'Sites, boutiques, applications', texte: 'Des outils numériques qui améliorent votre visibilité et vos ventes.', points: ['Sites vitrines et e-commerce', 'Applications web et mobiles', 'Automatisation et maintenance'], image: 'dakar_pc', services: ['creation-site-web', 'ecommerce', 'developpement-web', 'solutions-digitales', 'ia-automatisation'] },
+  { id: 'branding', icon: 'pen', titre: 'Branding & identité visuelle', court: 'Branding', bref: 'Logo, charte, rebranding', texte: 'Construire, clarifier et faire évoluer l’identité de votre marque.', points: ['Logos et identités visuelles', 'Chartes graphiques', 'Rebranding'], image: 'globalmarket', services: ['branding-identite'], page: '/services/branding-identite' },
+  { id: 'reseaux', icon: 'share', titre: 'Digital & community management', court: 'Réseaux', bref: 'Vos réseaux, animés et suivis', texte: 'Développer et animer votre présence sur les réseaux sociaux.', points: ['Stratégie et calendrier', 'Création et publication', 'Bilan et recommandations'], image: 'reseaux', services: ['community-management'], page: '/services/community-management' },
+  { id: 'video', icon: 'video', titre: 'Production audiovisuelle', court: 'Vidéo', bref: 'Photo, vidéo, motion design', texte: 'Des photos et des vidéos adaptées à chaque plateforme.', points: ['Shooting photo et vidéo', 'Reels, TikTok, formats courts', 'Montage et motion design'], image: 'video', services: ['production-audiovisuelle'], page: '/services/production-audiovisuelle' },
+  { id: 'evenements', icon: 'cal', titre: 'Communication événementielle', court: 'Événements', bref: 'Avant, pendant et après', texte: 'La communication avant, pendant et après votre événement.', points: ['Identité et supports', 'Couverture photo et vidéo', 'Contenus en direct'], image: 'manko_affiche', services: ['communication-evenementielle'], page: '/services/communication-evenementielle' },
+  { id: 'print', icon: 'print', titre: 'Print & supports', court: 'Print', bref: 'Conçus, imprimés, livrés', texte: 'Vos supports physiques conçus, produits et livrés.', points: ['Cartes, flyers, catalogues', 'Bâches et signalétique', 'Goodies et textiles'], image: 'ag_carte', services: ['impression-supports', 'design-graphique'], page: '/services/impression-supports' },
+  { id: 'web', icon: 'globe', titre: 'Digital solutions & web', court: 'Sites web', bref: 'Sites, boutiques, applications', texte: 'Des outils numériques qui améliorent votre visibilité et vos ventes.', points: ['Sites vitrines et e-commerce', 'Applications web et mobiles', 'Automatisation et maintenance'], image: 'dakar_pc', services: ['creation-site-web', 'ecommerce', 'developpement-web', 'solutions-digitales', 'ia-automatisation'], page: '/services#web' },
 ];
 
 export interface ProjetSite {
@@ -52,15 +54,15 @@ export const PROJETS: ProjetSite[] = [
 
 export const LOGOS = ['globalmarket', 'parisdakar', 'mcs', 'ecoleaf', 'expertise', 'mynadoo', 'diobass', 'manko_logo'];
 
-export interface Besoin { nom: string; image: string; titre: string; points: string[]; delai: string; logo?: boolean }
+export interface Besoin { nom: string; image: string; titre: string; points: string[]; delai: string; to: string; logo?: boolean }
 
 export const BESOINS: Besoin[] = [
-  { nom: 'Un site web', image: 'agriuni_pc', titre: 'Un site de 5 pages, prêt à recevoir vos clients', points: ['Lisible sur téléphone et ordinateur', 'Formulaire de contact', 'Hébergement et nom de domaine inclus 1 an'], delai: 'Livré en 10 jours' },
-  { nom: 'Un logo', image: 'globalmarket', titre: 'Un logo et les bases de votre image', points: ['2 propositions et 2 révisions', 'Couleurs et typographie', 'Formats prêts pour Instagram et Facebook'], delai: 'Livré en 5 jours', logo: true },
-  { nom: 'Refaire mon site', image: 'nfp_pc', titre: 'Votre site actuel, remis à neuf', points: ['Design modernisé', 'Plus rapide et adapté au téléphone', 'Textes et images mis à jour'], delai: 'Délai précisé dans le devis' },
-  { nom: 'Vendre en ligne', image: 'dakar_pc', titre: 'Une boutique en ligne complète', points: ['Catalogue et gestion des produits', 'Paiement sécurisé', 'Suivi des commandes'], delai: 'Délai selon votre catalogue' },
-  { nom: 'Application mobile', image: 'applis', titre: 'Une application sur Android et iPhone', points: ['Design sur mesure', 'Notifications', 'Publication sur les stores'], delai: '3 mois de support inclus' },
-  { nom: 'Site et application', image: 'daara_pc', titre: 'Un site, une application installable et votre identité', points: ['Site jusqu’à 10 pages', 'Application installable sur Android et iPhone', 'Identité visuelle complète et référencement avancé'], delai: 'Livré en 21 jours, 1 mois de support' },
+  { nom: 'Un site web', image: 'agriuni_pc', titre: 'Un site de 5 pages, prêt à recevoir vos clients', points: ['Lisible sur téléphone et ordinateur', 'Formulaire de contact', 'Hébergement et nom de domaine inclus 1 an'], delai: 'Livré en 10 jours', to: 'creation-site-web' },
+  { nom: 'Un logo', image: 'globalmarket', titre: 'Un logo et les bases de votre image', points: ['2 propositions et 2 révisions', 'Couleurs et typographie', 'Formats prêts pour Instagram et Facebook'], delai: 'Livré en 5 jours', to: 'branding-identite', logo: true },
+  { nom: 'Refaire mon site', image: 'nfp_pc', titre: 'Votre site actuel, remis à neuf', points: ['Design modernisé', 'Plus rapide et adapté au téléphone', 'Textes et images mis à jour'], delai: 'Délai précisé dans le devis', to: 'creation-site-web' },
+  { nom: 'Vendre en ligne', image: 'dakar_pc', titre: 'Une boutique en ligne complète', points: ['Catalogue et gestion des produits', 'Paiement sécurisé', 'Suivi des commandes'], delai: 'Délai selon votre catalogue', to: 'ecommerce' },
+  { nom: 'Application mobile', image: 'applis', titre: 'Une application sur Android et iPhone', points: ['Design sur mesure', 'Notifications', 'Publication sur les stores'], delai: '3 mois de support inclus', to: 'solutions-digitales' },
+  { nom: 'Site et application', image: 'daara_pc', titre: 'Un site, une application installable et votre identité', points: ['Site jusqu’à 10 pages', 'Application installable sur Android et iPhone', 'Identité visuelle complète et référencement avancé'], delai: 'Livré en 21 jours, 1 mois de support', to: 'developpement-web' },
 ];
 
 export const ETAPES = [

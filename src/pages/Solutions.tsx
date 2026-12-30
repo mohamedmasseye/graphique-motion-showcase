@@ -76,7 +76,7 @@ const ETAPES = [
 export default function Solutions() {
   return (
     <>
-      <Head title="Solutions prêtes pour restaurants et boutiques" description="Des plateformes installées à votre nom : Dalal, le site de restaurant avec commande en ligne, Dellusil pour la fidélité, Global Market pour la vente. Graphique & Motion, Dakar." />
+      <Head title="Site de restaurant et carte de fidélité au Sénégal" description="Solutions prêtes à Dakar : Dalal, le site de restaurant avec commande en ligne, Dellusil, la carte de fidélité avec plaque QR, et Global Market pour les boutiques." />
       <PageTop lignes={['Des solutions', 'déjà prêtes.']} texte="Pas besoin de partir de zéro : choisissez la plateforme, nous l’installons à votre nom." scene={<SceneEntete />}>
         <ul className="som">{SOLUTIONS.map((s) => <li key={s.id}><a href={`#${s.id}`}><Icon n={s.icon} />{s.nom}</a></li>)}</ul>
       </PageTop>

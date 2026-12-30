@@ -18,6 +18,12 @@ export const SITE = {
   founder: 'Mohamed Masseye DIOP',
 } as const;
 
+/** Titre d'onglet : le nom de l'agence est ajouté s'il manque et si l'ensemble tient dans les résultats Google (60 caractères). */
+export function titrePage(t: string): string {
+  const complet = `${t} | ${SITE.name}`;
+  return t.includes(SITE.name) || complet.length > 60 ? t : complet;
+}
+
 /* ── Navigation ────────────────────────────────────────────────── */
 export const NAV_LINKS = [
   { name: 'Réalisations', href: '/portfolio' },
@@ -48,7 +54,7 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     slug: 'branding-identite',
-    title: 'Branding & Identité',
+    title: 'Logo & identité visuelle',
     shortTitle: 'Branding',
     description:
       'Créez des identités visuelles mémorables qui donnent à votre marque une présence forte et cohérente sur tous vos supports.',
@@ -61,7 +67,7 @@ export const SERVICES: Service[] = [
       'Charte graphique complète',
       'Couleurs et typographies',
       'Kit réseaux sociaux',
-      ' Supports imprimés',
+      'Supports imprimés',
     ],
     benefits: [
       'Marque reconnaissable immédiatement',
@@ -73,13 +79,13 @@ export const SERVICES: Service[] = [
       "Sans identité visuelle cohérente, votre marque manque de crédibilité et se confond avec la concurrence.",
     solution:
       "Nous créons un système visuel complet qui reflète votre personnalité et communique vos valeurs.",
-    seoTitle: 'Création de logo & identité visuelle à Dakar | Graphique & Motion',
+    seoTitle: 'Création de logo et identité visuelle à Dakar',
     seoDescription:
-      "Agence de branding à Dakar — création de logo, charte graphique, identité visuelle professionnelle au Sénégal.",
+      'Création de logo, charte graphique et identité visuelle à Dakar. Deux propositions, deux révisions, fichiers prêts pour l’impression et les réseaux sociaux. Devis gratuit.',
   },
   {
     slug: 'design-graphique',
-    title: 'Design Graphique',
+    title: 'Design graphique',
     shortTitle: 'Design',
     description:
       "Communication visuelle pour marques, campagnes, réseaux sociaux et marketing.",
@@ -104,13 +110,13 @@ export const SERVICES: Service[] = [
       'Des visuels sans lien entre eux brouillent votre message et font moins professionnel.',
     solution:
       "Nous concevons chaque support avec soin pour qu'il serve votre stratégie de communication.",
-    seoTitle: 'Design graphique professionnel à Dakar | Graphique & Motion',
+    seoTitle: 'Graphiste à Dakar : flyers, affiches, brochures',
     seoDescription:
-      "Design graphique à Dakar — flyers, affiches, supports marketing, réseaux sociaux au Sénégal.",
+      'Design graphique à Dakar : flyers, affiches, brochures, cartes de visite et visuels pour les réseaux sociaux, fidèles à votre image. Devis gratuit.',
   },
   {
     slug: 'creation-site-web',
-    title: 'Création de Site Web',
+    title: 'Création de site web',
     shortTitle: 'Sites Web',
     description:
       'Sites web modernes, rapides et responsifs. Conçus pour convertir vos visiteurs en clients.',
@@ -135,13 +141,13 @@ export const SERVICES: Service[] = [
       "Sans site web, les clients qui vous cherchent en ligne ne vous trouvent pas et vont voir ailleurs.",
     solution:
       'Nous créons un site rapide, magnifique et optimisé pour transformer les visiteurs en clients.',
-    seoTitle: 'Création de site web professionnel au Sénégal | Graphique & Motion',
+    seoTitle: 'Création de site web à Dakar, Sénégal',
     seoDescription:
-      "Création de site web au Sénégal — site vitrine, corporate, responsive, optimisé SEO.",
+      'Création de site web à Dakar : site vitrine pensé pour le téléphone, hébergement et nom de domaine inclus la première année. Un site de 5 pages livré en 10 jours. Devis gratuit.',
   },
   {
     slug: 'developpement-web',
-    title: 'Développement Web',
+    title: 'Développement web',
     shortTitle: 'Développement',
     description:
       "Applications web, plateformes et solutions digitales sur mesure pour votre entreprise.",
@@ -166,9 +172,9 @@ export const SERVICES: Service[] = [
       'Les outils génériques ne répondent pas à vos besoins spécifiques et limitent votre croissance.',
     solution:
       "Nous développons la solution exacte dont vous avez besoin, avec les technologies adaptées à votre projet.",
-    seoTitle: 'Développement web sur mesure à Dakar | Graphique & Motion',
+    seoTitle: 'Développement web sur mesure à Dakar',
     seoDescription:
-      "Développement web à Dakar — applications web, plateformes, APIs, solutions sur mesure au Sénégal.",
+      'Applications web, espaces clients, tableaux de bord et outils de gestion développés sur mesure à Dakar pour les entreprises du Sénégal. Devis gratuit.',
   },
   {
     slug: 'ecommerce',
@@ -197,13 +203,13 @@ export const SERVICES: Service[] = [
       "Le commerce évolue vers le digital. Sans boutique en ligne, vous perdez une part croissante du marché.",
     solution:
       "Nous créons une boutique en ligne performante qui reflète votre marque et maximise les ventes.",
-    seoTitle: 'Création boutique en ligne e-commerce au Sénégal | Graphique & Motion',
+    seoTitle: 'Création de boutique en ligne au Sénégal',
     seoDescription:
-      "Création de boutique en ligne au Sénégal — e-commerce, paiement mobile, gestion commandes à Dakar.",
+      'Création de boutique en ligne au Sénégal : catalogue, panier, commandes et gestion des produits depuis un espace simple. Agence basée à Dakar, devis gratuit.',
   },
   {
     slug: 'solutions-digitales',
-    title: 'Solutions Digitales',
+    title: 'Applications mobiles',
     shortTitle: 'Solutions',
     description:
       "Applications mobiles, PWA et plateformes digitales pour connecter votre business à vos utilisateurs.",
@@ -228,13 +234,13 @@ export const SERVICES: Service[] = [
       "Vos clients sont sur mobile. Si votre business n'y est pas, ils vont ailleurs.",
     solution:
       "Nous développons une application mobile qui offre une expérience native à vos utilisateurs.",
-    seoTitle: 'Création application mobile à Dakar | Graphique & Motion',
+    seoTitle: 'Création d’application mobile à Dakar',
     seoDescription:
-      "Création d'application mobile au Sénégal — Android, iOS, PWA, notifications push à Dakar.",
+      'Création d’application mobile à Dakar : Android, iPhone ou application installable, avec notifications et publication sur les stores. Devis gratuit.',
   },
   {
     slug: 'ia-automatisation',
-    title: 'IA & Automatisation',
+    title: 'IA & automatisation',
     shortTitle: 'IA & Auto',
     description:
       "Outils pilotés par l'IA, automatisation de workflows et solutions digitales intelligentes pour votre entreprise.",
@@ -259,9 +265,133 @@ export const SERVICES: Service[] = [
       "Vos équipes perdent du temps sur des tâches répétitives. L'IA peut les libérer pour créer de la valeur.",
     solution:
       "Nous identifions les opportunités d'automatisation et déployons des solutions IA adaptées à votre business.",
-    seoTitle: 'Intelligence artificielle et automatisation au Sénégal | Graphique & Motion',
+    seoTitle: 'Automatisation et IA pour entreprises au Sénégal',
     seoDescription:
-      "Solutions IA et automatisation au Sénégal — chatbots, workflows automatisés, outils intelligents à Dakar.",
+      'Automatisation et intelligence artificielle pour les entreprises au Sénégal : assistants, relances, tâches répétitives. Accompagnement et formation à Dakar.',
+  },
+  {
+    slug: 'community-management',
+    title: 'Community management',
+    shortTitle: 'Réseaux sociaux',
+    description:
+      'Vos réseaux sociaux animés et vos messages suivis, pendant que vous vous occupez de votre activité.',
+    longDescription:
+      'Une page Instagram ou Facebook à l’abandon fait douter vos clients. Nous préparons vos contenus, les publions à un rythme régulier et répondons aux messages. Votre présence reste vivante et fidèle à votre image, sur Instagram, Facebook, TikTok et LinkedIn.',
+    icon: 'Share2',
+    color: '#378ADD',
+    deliverables: [
+      'Ligne éditoriale et calendrier',
+      'Textes, visuels et vidéos courtes',
+      'Publication sur vos réseaux',
+      'Réponses aux commentaires et messages',
+      'Bilan et recommandations',
+    ],
+    benefits: [
+      'Une présence régulière',
+      'La même image sur chaque réseau',
+      'Des clients qui reçoivent une réponse',
+      'Du temps pour votre métier',
+    ],
+    problem:
+      'Publier de temps en temps, sans plan, fatigue tout le monde et laisse des clients sans réponse.',
+    solution:
+      'Une équipe qui planifie, crée, publie et répond pour vous.',
+    seoTitle: 'Community management à Dakar, Sénégal',
+    seoDescription:
+      'Community management à Dakar : calendrier, visuels, vidéos courtes, publication et réponses sur Instagram, Facebook, TikTok et LinkedIn. Devis gratuit.',
+  },
+  {
+    slug: 'production-audiovisuelle',
+    title: 'Production audiovisuelle',
+    shortTitle: 'Vidéo & photo',
+    description:
+      'Des photos et des vidéos qui montrent votre travail tel qu’il est, dans le bon format pour chaque plateforme.',
+    longDescription:
+      'Une vidéo courte explique souvent mieux qu’une longue page. Nous écrivons, filmons et montons des vidéos pour vos réseaux sociaux, votre site et vos événements, et nous réalisons vos photos de produits, d’équipe et de lieux.',
+    icon: 'Video',
+    color: '#F5821F',
+    deliverables: [
+      'Script et préparation du tournage',
+      'Shooting photo et vidéo',
+      'Reels, TikTok et formats courts',
+      'Montage, sous-titres et musique',
+      'Motion design et animation de logo',
+    ],
+    benefits: [
+      'Votre activité comprise en quelques secondes',
+      'Des images qui sont vraiment les vôtres',
+      'Des formats prêts à publier',
+      'Des contenus réutilisables sur votre site',
+    ],
+    problem:
+      'Des images trouvées sur internet ne montrent ni votre équipe, ni vos produits, ni votre sérieux.',
+    solution:
+      'De l’idée au montage, une seule équipe pour vos photos et vos vidéos.',
+    seoTitle: 'Production vidéo et photo à Dakar',
+    seoDescription:
+      'Production audiovisuelle à Dakar : vidéo d’entreprise, Reels et TikTok, photo de produits, montage et motion design. Du script au fichier prêt à publier.',
+  },
+  {
+    slug: 'communication-evenementielle',
+    title: 'Communication événementielle',
+    shortTitle: 'Événements',
+    description:
+      'Affiche, signalétique, photo, vidéo et réseaux sociaux : votre événement est vu avant, pendant et après.',
+    longDescription:
+      'Un bel événement que personne n’a vu passer est une occasion manquée. Nous créons l’identité de votre événement, ses supports et ses annonces, puis nous couvrons le jour J en photo et en vidéo pour que le souvenir serve encore après.',
+    icon: 'Calendar',
+    color: '#7F77DD',
+    deliverables: [
+      'Identité et affiche de l’événement',
+      'Invitations, badges et signalétique',
+      'Annonces sur les réseaux sociaux',
+      'Couverture photo et vidéo',
+      'Contenus et bilan après l’événement',
+    ],
+    benefits: [
+      'Un public informé à temps',
+      'Une image cohérente sur place et en ligne',
+      'Des souvenirs de qualité',
+      'De la matière pour la prochaine édition',
+    ],
+    problem:
+      'Une affiche faite à la dernière minute et des photos prises au hasard ne rendent pas justice à votre travail.',
+    solution:
+      'Une seule équipe pour toute la communication de votre événement.',
+    seoTitle: 'Communication événementielle à Dakar',
+    seoDescription:
+      'Communication événementielle à Dakar : affiche, signalétique, annonces, couverture photo et vidéo, avant, pendant et après votre événement. Devis gratuit.',
+  },
+  {
+    slug: 'impression-supports',
+    title: 'Impression & supports',
+    shortTitle: 'Print',
+    description:
+      'Cartes, flyers, bâches, catalogues et goodies : conçus, imprimés et livrés.',
+    longDescription:
+      'Vos supports imprimés passent de main en main et parlent pour vous quand vous n’êtes pas là. Nous les concevons, contrôlons les fichiers, suivons l’impression et vous les livrons, de la carte de visite à la grande bâche.',
+    icon: 'Printer',
+    color: '#14D1C6',
+    deliverables: [
+      'Cartes de visite et papeterie',
+      'Flyers, affiches et dépliants',
+      'Catalogues et brochures',
+      'Kakémonos, bâches et signalétique',
+      'Emballages, goodies et textiles',
+    ],
+    benefits: [
+      'Un seul interlocuteur, du dessin à la livraison',
+      'Des couleurs fidèles à votre charte',
+      'Des fichiers contrôlés avant impression',
+      'Des supports adaptés à leur usage',
+    ],
+    problem:
+      'Un fichier mal préparé donne des couleurs ternes, des textes coupés et une impression à refaire.',
+    solution:
+      'Nous gérons la création et l’impression, vous validez avant le tirage.',
+    seoTitle: 'Impression à Dakar : cartes, flyers, bâches',
+    seoDescription:
+      'Impression de supports à Dakar : cartes de visite, flyers, affiches, catalogues, bâches, kakémonos et goodies. Création, contrôle et livraison. Devis gratuit.',
   },
 ];
 

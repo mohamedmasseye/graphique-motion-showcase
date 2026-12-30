@@ -4,7 +4,7 @@ import { bars, calm as reduit, clearBars } from './bars';
 
 export interface Diapo { nom: string; lignes: string[]; texte: string; sombre?: boolean }
 export const DIAPOS: Diapo[] = [
-  { nom: 'Sites web', lignes: ['Un site web', 'qui inspire', 'confiance.'], texte: 'Vitrine, boutique en ligne ou application : vos clients vous trouvent, vous comprennent et vous contactent.' },
+  { nom: 'Sites web', lignes: ['Un site web', 'qui inspire', 'confiance.'], texte: 'Vitrine, boutique en ligne ou application : vos clients vous trouvent, vous comprennent et vous contactent.' },
   { nom: 'Identité visuelle', lignes: ['Une marque', 'que l’on', 'reconnaît.'], texte: 'Logo, couleurs, charte graphique : une image claire et la même partout.', sombre: true },
   { nom: 'Supports imprimés', lignes: ['Des supports', 'à votre', 'niveau.'], texte: 'Brochures, cartes, affiches, signalétique : conçus, imprimés et livrés.', sombre: true },
   { nom: 'Campagnes et événements', lignes: ['Une même', 'image, sur tous', 'les supports.'], texte: 'Du logo au site, de l’affiche aux réseaux sociaux, avec un seul interlocuteur.' },

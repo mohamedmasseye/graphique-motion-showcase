@@ -1,16 +1,11 @@
 /* Carte d'un projet du portfolio (données Supabase). */
 import { Link } from 'react-router-dom';
 import { optimizeImage } from '@/lib/img';
-import { VITRINE } from '@/data/vitrine';
+import { TYPES, VITRINE } from '@/data/vitrine';
 import { img } from '@/data/site';
 import type { CSSProperties } from 'react';
 import type { PortfolioProject } from '@/types/database';
 
-const TYPES: Record<string, string> = {
-  logo: 'Identité visuelle', branding: 'Identité visuelle', web: 'Site web', pwa: 'Application', app: 'Application',
-  digital_product: 'Produit digital', ecommerce: 'Boutique en ligne', print: 'Support imprimé', design: 'Design graphique',
-  video: 'Vidéo', event: 'Événement',
-};
 export const typeProjet = (p: PortfolioProject) => VITRINE[p.slug]?.type ?? TYPES[p.category.toLowerCase()] ?? p.category;
 export const nomProjet = (p: PortfolioProject) => p.title.split(' – ')[0];
 

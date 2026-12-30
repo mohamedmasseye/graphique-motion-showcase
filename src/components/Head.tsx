@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SITE } from '@/data/content';
+import { SITE, titrePage } from '@/data/content';
 
 interface HeadProps {
   title?: string;
@@ -41,9 +41,11 @@ export default function Head({
   jsonLd,
 }: HeadProps) {
   const location = useLocation();
+  // Pré-rendu (scripts/prerender.mjs) : le HTML statique reprend exactement ces balises.
+  (globalThis as { __gmHead?: (p: HeadProps) => void }).__gmHead?.({ title, description, image, type, jsonLd });
 
   useEffect(() => {
-    const fullTitle = title ? (title.includes(SITE.name) ? title : `${title} | ${SITE.name}`) : `${SITE.name} — ${SITE.tagline}`;
+    const fullTitle = title ? titrePage(title) : `${SITE.name} — ${SITE.tagline}`;
     const desc = description || SITE.description;
     const url = canonical || `${SITE.url}${location.pathname}`;
     const img = image || `${SITE.url}/og-image.png`;
@@ -59,7 +61,8 @@ export default function Head({
     setMeta('meta[name="twitter:title"]', 'name', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name', desc);
     setMeta('meta[name="twitter:image"]', 'name', img);
-    setMeta('link[rel="canonical"]', 'rel', url);
+    setLink('canonical', url);
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => l.setAttribute('href', url));
 
     // Remove old JSON-LD scripts
     document.querySelectorAll('script[data-dynamic-jsonld]').forEach((s) => s.remove());

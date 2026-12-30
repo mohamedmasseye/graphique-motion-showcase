@@ -37,7 +37,7 @@ export default function Projects() {
 
   return (
     <>
-      <Head title="Nos Réalisations" description="Sites web, applications, identités visuelles, supports imprimés et événements : les projets réalisés par Graphique & Motion à Dakar, au Sénégal." />
+      <Head title="Réalisations : sites web, logos et affiches à Dakar" description="Sites web, applications, identités visuelles, supports imprimés et événements : les projets réalisés par Graphique & Motion à Dakar, au Sénégal." />
       <PageTop lignes={['Ce que', 'nous avons', 'créé.']} texte="Sites et applications conçus et développés de A à Z, logos, supports imprimés et événements." fond="#045F61" image={img('dakar_pc')} tel={img('dakar_tel')} alt="Boutique Dakar Store Express" />
 
       <section className="une" aria-label="Projets à la une">

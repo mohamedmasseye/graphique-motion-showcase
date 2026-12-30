@@ -14,8 +14,7 @@ const v = (o: Record<string, string | number>) => o as React.CSSProperties;
 const tourne = (k: number) => [...LOGOS.slice(k), ...LOGOS.slice(0, k)];
 
 const JSONLD = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: `${SITE.url}/logo.png`, slogan: 'We make brands matter.', email: SITE.email, telephone: SITE.phone, founder: { '@type': 'Person', name: SITE.founder }, address: { '@type': 'PostalAddress', addressLocality: 'Dakar', addressCountry: 'SN' } },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, inLanguage: 'fr' },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, inLanguage: 'fr', publisher: { '@id': `${SITE.url}/#agence` } },
 ];
 
 function Hero() {
@@ -43,7 +42,8 @@ function Hero() {
       <Bars id="hb" />
       <div className="say">
         <span className="slg" lang="en">We make brands matter.</span>
-        <h1 id="word" dangerouslySetInnerHTML={{ __html: titreHtml(DIAPOS[0]) }} />
+        <h1>Agence de communication à Dakar</h1>
+        <p id="word" className="mot" dangerouslySetInnerHTML={{ __html: titreHtml(DIAPOS[0]) }} />
         <p id="sub" dangerouslySetInnerHTML={{ __html: DIAPOS[0].texte }} />
         <div className="go"><a className="btn" href={WA_DEVIS} target="_blank" rel="noopener">Demander un devis</a><Link className="lnk" to="/portfolio">Voir les réalisations</Link></div>
       </div>
@@ -98,7 +98,7 @@ function Poles() {
             <div className="d"><div>
               <p>{p.texte}</p>
               <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              <Link className="lnk" to={`/services#${p.id}`}>Découvrir ce pôle</Link>
+              <Link className="lnk" to={p.page}>Découvrir ce pôle</Link>
             </div></div>
           </li>
         ))}
@@ -112,7 +112,7 @@ function Besoins() {
   const [vu, setVu] = useState(0);
   const rideau = useRef<HTMLDivElement>(null);
   const jeton = useRef(0);
-  const [tel, setTel] = useState(() => window.matchMedia('(max-width:860px)').matches);
+  const [tel, setTel] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width:860px)').matches);
   useEffect(() => {
     const m = window.matchMedia('(max-width:860px)');
     const f = () => setTel(m.matches);
@@ -137,7 +137,7 @@ function Besoins() {
       <div className="ph"><img className={b.logo ? 'c' : ''} src={img(b.image)} alt={`Exemple : ${b.nom.toLowerCase()}`} loading="lazy" /><Bars ref={rideau} color="#06A0A2" /></div>
       <h3>{b.titre}</h3>
       <ul className="pts">{b.points.map((x) => <li key={x}>{x}</li>)}</ul>
-      <div className="bas"><p className="dl">{b.delai}</p><a className="btn" href={waUrl(`Bonjour Graphique & Motion, j'ai besoin de : ${b.nom.toLowerCase()}.`)} target="_blank" rel="noopener">Demander un devis</a></div>
+      <div className="bas"><p className="dl">{b.delai}</p><a className="btn" href={waUrl(`Bonjour Graphique & Motion, j'ai besoin de : ${b.nom.toLowerCase()}.`)} target="_blank" rel="noopener">Demander un devis</a><Link className="lnk" to={`/services/${b.to}`}>En savoir plus</Link></div>
     </div>
   );
   return (
@@ -160,7 +160,7 @@ export default function Home() {
   useEffect(() => demarrer(racine.current!), []);
   return (
     <div ref={racine}>
-      <Head title="Agence de Communication & Création Site Web à Dakar" description="Agence de communication à Dakar : identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications. Un seul interlocuteur, devis gratuit. +221 77 564 44 78" jsonLd={JSONLD} />
+      <Head title="Agence de communication et web à Dakar" description="Agence de communication à Dakar : identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications. Un seul interlocuteur, devis gratuit. +221 77 564 44 78" jsonLd={JSONLD} />
       <Hero />
       <Projets />
       <Poles />

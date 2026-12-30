@@ -34,7 +34,7 @@ export default function Contact() {
 
   return (
     <>
-      <Head title="Contact" description="Contactez Graphique & Motion à Dakar par WhatsApp, téléphone, email ou formulaire. Réponse sous 24 h, devis gratuit." />
+      <Head title="Contact et devis gratuit à Dakar" description="Contactez Graphique & Motion à Dakar par WhatsApp, téléphone, email ou formulaire. Réponse sous 24 h, devis gratuit." />
       <PageTop lignes={['Parlons', 'de votre', 'projet.']} texte="Dites-nous ce que vous voulez faire. Nous répondons sous 24 h, avec un devis gratuit." fond="#06A0A2" encre="#0B2B2E">
         <div className="act"><a className="btn nuit" href={waUrl()} target="_blank" rel="noopener">Écrire sur WhatsApp</a><a className="lnk" href={`tel:${SITE.phone}`}>{SITE.phoneFormatted}</a></div>
       </PageTop>

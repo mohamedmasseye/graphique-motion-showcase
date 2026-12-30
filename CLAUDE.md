@@ -56,8 +56,11 @@ public/_headers           sécurité (CSP…) et cache ; public/robots.txt ; pub
 
 ### SEO — fonctionnement
 - Le site est une SPA : sans prérendu, Google ne voit qu'une coquille vide. `prerender.mjs` génère un HTML par route de `seoRoutes.ts` (fichiers `page.html`, **pas** `page/index.html`, sinon Cloudflare redirige `/page` → `/page/`).
-- **Ajouter une page publique** : l'ajouter dans `src/data/seoRoutes.ts` (titre, description, h1, texte) **et** dans `STATIC_PAGES` de `functions/_middleware.ts`, puis `npm run build` + `node scripts/test-middleware.mjs`.
-- Titres : la règle de `Head.tsx` ajoute « | Graphique & Motion » si absent ; garder `seoRoutes.ts` cohérent avec le `<Head>` de chaque page.
+- Le texte, le titre, la description et les données structurées du HTML statique viennent **des pages React elles-mêmes** (`scripts/ssr-entry.tsx`, rendues côté Node sans Supabase). Rien à recopier : on modifie la page et son `<Head>`.
+- **Ajouter une page publique** : la route dans `src/App.tsx` **et** `scripts/ssr-entry.tsx`, puis l'adresse dans `src/data/seoRoutes.ts` (sitemap et middleware suivent). Un service s'ajoute dans `SERVICES` (`content.ts`) + `servicesPlus.ts` + une image dans `ServiceDetail.tsx` ; un article dans `blog.ts`.
+- Code exécuté pendant le rendu d'une page : pas de `window`/`document` hors `useEffect` sans garde, sinon le build échoue.
+- `/portfolio` et `/portfolio/:slug` : liste et textes ajoutés par le middleware depuis Supabase ; fiches regroupées (`REGROUPES`) redirigées en 301.
+- Titres : `titrePage()` ajoute « | Graphique & Motion » seulement si l'ensemble tient en 60 caractères.
 - Routes dynamiques (`/portfolio/:slug`, `/boutique/:slug`) : métadonnées injectées par le middleware (Supabase) ; slug inconnu → vraie 404.
 - Search Console : propriété « graphiquemotion.com ». Sitemap : `https://graphiquemotion.com/sitemap.xml`.
 

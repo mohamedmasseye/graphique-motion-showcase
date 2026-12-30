@@ -20,6 +20,13 @@ const du = (id: string, vues: string[], plus: Partial<Vitrine> = {}): Vitrine =>
   return { id, type: p.type, fond: p.fond, encre: p.encre, vues, ...plus };
 };
 
+/** Nom affiché de chaque catégorie Supabase. */
+export const TYPES: Record<string, string> = {
+  logo: 'Identité visuelle', branding: 'Identité visuelle', web: 'Site web', pwa: 'Application', app: 'Application',
+  digital_product: 'Produit digital', ecommerce: 'Boutique en ligne', print: 'Support imprimé', design: 'Design graphique',
+  video: 'Vidéo', event: 'Événement',
+};
+
 /* L'ordre des lignes est l'ordre d'affichage. */
 export const VITRINE: Record<string, Vitrine> = {
   'siate-web-agriuni': du('agriuni', ['agriuni_3', 'agriuni_2', 'ag_carte', 'ag_cartes']),
@@ -44,7 +51,7 @@ const CORRIGES: Record<string, Partial<PortfolioProject>> = {
 };
 
 const SUP = PROJETS.find((p) => p.id === 'sup')!;
-const GT_SUP = {
+export const GT_SUP = {
   id: 'gt-sup-academy', slug: 'gt-sup-academy', title: 'GT Sup Academy', category: 'web', image: '/gm/sup_pc.webp', link: SUP.lien ?? null,
   description: SUP.texte, short_description: SUP.texte,
   long_description: 'GT Sup Academy est un institut supérieur installé à Dakar. Le site présente l’école, ses formations supérieures et techniques, les admissions et les actualités.\n\nLes visiteurs cherchent une formation par domaine et envoient leur inscription en ligne. L’équipe de l’institut met à jour le contenu depuis son espace d’administration.',

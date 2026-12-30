@@ -16,7 +16,7 @@ const VALEURS = [
 export default function About() {
   return (
     <>
-      <Head title="À propos de Graphique & Motion, agence de communication à Dakar" description="Graphique & Motion est une agence de communication basée à Dakar, fondée par Mohamed Masseye Diop : identité visuelle, réseaux sociaux, vidéo, événements, print et web." />
+      <Head title="À propos de Graphique & Motion, agence à Dakar" description="Graphique & Motion est une agence de communication basée à Dakar, fondée par Mohamed Masseye Diop : identité visuelle, réseaux sociaux, vidéo, événements, print et web." />
       <PageTop lignes={['Une équipe', 'à vos côtés.']} texte="Mohamed Masseye Diop, fondateur de Graphique & Motion, et son équipe." fond="#8E3A29" image={img('mohamed')} alt="Mohamed Masseye Diop, fondateur">
         <Link className="lnk" to="/a-propos/mohamed-diop">Découvrir le fondateur</Link>
       </PageTop>
@@ -33,7 +33,7 @@ export default function About() {
       </section>
       <section className="sec">
         <h2 className="up">Ce que nous faisons</h2>
-        <ul className="pol6">{POLES_SITE.map((p) => <li key={p.id}><Link to={`/services#${p.id}`}><Icon n={p.icon} /><b>{p.titre}</b><span>{p.bref}</span></Link></li>)}</ul>
+        <ul className="pol6">{POLES_SITE.map((p) => <li key={p.id}><Link to={p.page}><Icon n={p.icon} /><b>{p.titre}</b><span>{p.bref}</span></Link></li>)}</ul>
       </section>
       <Methode />
       <ContactBand titre="Faisons connaissance." />

@@ -105,7 +105,7 @@ export default function SiteHeader() {
                   <Link to={l.to} {...props}>{l.nom}<Icon n="down" /></Link>
                   <div className="meg"><div>
                     {POLES_SITE.map((p) => (
-                      <Link key={p.id} to={`/services#${p.id}`}><i><Icon n={p.icon} /></i><span>{p.titre}<small>{p.bref}</small></span></Link>
+                      <Link key={p.id} to={p.page}><i><Icon n={p.icon} /></i><span>{p.titre}<small>{p.bref}</small></span></Link>
                     ))}
                   </div></div>
                 </div>
@@ -125,7 +125,7 @@ export default function SiteHeader() {
         <p style={n(1)}>Nos pôles</p>
         <div className="g3">
           {POLES_SITE.map((p, i) => (
-            <Link key={p.id} className="tu v" to={`/services#${p.id}`} style={n(2 + i)}><span><Icon n={p.icon} /></span>{p.court}</Link>
+            <Link key={p.id} className="tu v" to={p.page} style={n(2 + i)}><span><Icon n={p.icon} /></span>{p.court}</Link>
           ))}
         </div>
         <p style={n(8)}>L'agence</p>

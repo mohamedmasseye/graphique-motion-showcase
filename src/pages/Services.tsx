@@ -12,7 +12,7 @@ const FONDS = ['#fff', '#0B2B2E', '#fff', '#045F61', '#fff', '#0B2B2E'];
 export default function Services() {
   return (
     <>
-      <Head title="Nos six pôles de communication" description="Identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications : les six pôles de Graphique & Motion, agence de communication à Dakar." />
+      <Head title="Services de communication, design et web à Dakar" description="Identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications : les six pôles de Graphique & Motion, agence de communication à Dakar." />
       <PageTop lignes={['Six pôles,', 'une seule', 'agence.']} texte="Prenez un seul pôle ou confiez-nous l’ensemble : votre image reste la même partout." image={img('sup_pc')} alt="Accueil du site GT Sup Academy" fenetre>
         <ul className="som">{POLES_SITE.map((p) => <li key={p.id}><a href={`#${p.id}`}><Icon n={p.icon} />{p.court}</a></li>)}</ul>
       </PageTop>

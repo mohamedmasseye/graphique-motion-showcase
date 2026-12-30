@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal, ShoppingBag, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Head from '@/components/Head';
 import PageTop from '@/components/site/PageTop';
 import ProductCard from '@/components/ProductCard';
 import CartDrawer from '@/components/CartDrawer';
@@ -31,6 +32,7 @@ export default function Boutique() {
 
   return (
     <>
+      <Head title="Matériel photo et vidéo à Dakar" description="Caméras, micros, éclairages et trépieds pour vos vidéos, vos lives et vos productions : la boutique en ligne de Graphique & Motion à Dakar." />
       <CartDrawer />
 
       <div className="shop">
