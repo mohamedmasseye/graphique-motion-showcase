@@ -11,20 +11,23 @@ interface Props {
   image?: string;
   alt?: string;
   tel?: string;
+  /* Remplace l’image et le téléphone par une scène animée. */
+  scene?: ReactNode;
   fenetre?: boolean;
   retour?: { to: string; nom: string };
   children?: ReactNode;
 }
 
-export default function PageTop({ lignes, texte, fond = '#0B2B2E', encre, image, alt = '', tel, fenetre, retour, children }: Props) {
+export default function PageTop({ lignes, texte, fond = '#0B2B2E', encre, image, alt = '', tel, scene, fenetre, retour, children }: Props) {
   return (
-    <section className={`top${image ? ' img' : ''}`} style={{ '--c': fond, ...(encre && { '--t': encre }) } as CSSProperties}>
+    <section className={`top${image || scene ? ' img' : ''}`} style={{ '--c': fond, ...(encre && { '--t': encre }) } as CSSProperties}>
       <div className="tt">
         {retour && <Link className="ret" to={retour.to}><Icon n="prev" />{retour.nom}</Link>}
         <h1>{lignes.map((l, i) => <span className="w" key={l}><span style={{ '--i': i } as CSSProperties}>{l}</span></span>)}</h1>
         {texte && <p>{texte}</p>}
         {children}
       </div>
+      {scene && <div className="vis vt">{scene}</div>}
       {image && tel && <div className="vis vt"><div className="win"><img src={image} alt={alt} /></div><div className="mob"><img src={tel} alt="" /></div></div>}
       {image && !tel && <div className={fenetre ? 'vis win' : 'vis'}><img src={image} alt={alt} /></div>}
     </section>

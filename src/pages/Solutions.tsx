@@ -1,10 +1,11 @@
 /* Solutions prêtes : nos plateformes installées au nom du client. Seul Dellusil affiche son prix (choix de Mohamed, 30/12/2026). */
-import type { CSSProperties } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
 import Head from '@/components/Head';
 import Icon, { type IconName } from '@/components/site/Icon';
 import PageTop from '@/components/site/PageTop';
 import ContactBand from '@/components/site/ContactBand';
-import { img, waUrl } from '@/data/site';
+import { SceneDalal, SceneDellusil, SceneEntete, SceneMarche } from '@/components/site/SolScenes';
+import { waUrl } from '@/data/site';
 
 interface Solution {
   id: string;
@@ -16,7 +17,7 @@ interface Solution {
   points: string[];
   prix?: { montant: string; detail: string };
   fond: string;
-  images: { n: string; alt: string }[];
+  Scene: ComponentType;
   demo?: { url: string; nom: string };
 }
 
@@ -33,10 +34,7 @@ const SOLUTIONS: Solution[] = [
       'Carte de fidélité comprise',
     ],
     fond: '#0B2B2E',
-    images: [
-      { n: 'sol_dalal_carte', alt: 'La carte en photos de la démonstration Dalal, avec le bouton pour commander' },
-      { n: 'sol_dalal_commandes', alt: 'Les commandes en ligne à valider dans l’espace du restaurant' },
-    ],
+    Scene: SceneDalal,
     demo: { url: 'https://dalal-demo-six.vercel.app/fr', nom: 'Voir la démonstration' },
   },
   {
@@ -51,10 +49,7 @@ const SOLUTIONS: Solution[] = [
     ],
     prix: { montant: '25 000 F par mois', detail: 'Mise en place : 100 000 F. Offre de lancement à 50 000 F pour les 10 premiers commerces qui acceptent d’être cités et filmés.' },
     fond: '#35102F',
-    images: [
-      { n: 'sol_dellusil_restaurant', alt: 'Exemple Dellusil pour un restaurant' },
-      { n: 'sol_dellusil_salon', alt: 'Exemple Dellusil pour un salon de coiffure' },
-    ],
+    Scene: SceneDellusil,
   },
   {
     id: 'globalmarket', icon: 'bag', nom: 'Global Market', pour: 'Boutiques et commerces', titre: 'La boutique en ligne et en magasin',
@@ -67,10 +62,7 @@ const SOLUTIONS: Solution[] = [
       'Promotions, codes de réduction et rapports',
     ],
     fond: '#fff',
-    images: [
-      { n: 'sol_gm_pc', alt: 'Accueil de la boutique Global Market sur ordinateur' },
-      { n: 'sol_gm_tel', alt: 'La boutique Global Market sur téléphone' },
-    ],
+    Scene: SceneMarche,
     demo: { url: 'https://globalmarket.sn/', nom: 'Voir la boutique en ligne' },
   },
 ];
@@ -85,7 +77,7 @@ export default function Solutions() {
   return (
     <>
       <Head title="Solutions prêtes pour restaurants et boutiques" description="Des plateformes installées à votre nom : Dalal, le site de restaurant avec commande en ligne, Dellusil pour la fidélité, Global Market pour la vente. Graphique & Motion, Dakar." />
-      <PageTop lignes={['Des solutions', 'déjà prêtes.']} texte="Pas besoin de partir de zéro : choisissez la plateforme, nous l’installons à votre nom." image={img('sol_dalal_pc')} tel={img('sol_dalal_accueil')} alt="Démonstration Dalal sur ordinateur et sur téléphone">
+      <PageTop lignes={['Des solutions', 'déjà prêtes.']} texte="Pas besoin de partir de zéro : choisissez la plateforme, nous l’installons à votre nom." scene={<SceneEntete />}>
         <ul className="som">{SOLUTIONS.map((s) => <li key={s.id}><a href={`#${s.id}`}><Icon n={s.icon} />{s.nom}</a></li>)}</ul>
       </PageTop>
 
@@ -103,9 +95,7 @@ export default function Solutions() {
               {s.demo && <a className="lnk" href={s.demo.url} target="_blank" rel="noopener">{s.demo.nom}</a>}
             </div>
           </div>
-          <div className={`im tels${s.id === 'globalmarket' ? ' duo' : ''}`}>
-            {s.images.map((m) => <img key={m.n} src={img(m.n)} alt={m.alt} loading="lazy" />)}
-          </div>
+          <div className="im tels"><s.Scene /></div>
         </section>
       ))}
 
