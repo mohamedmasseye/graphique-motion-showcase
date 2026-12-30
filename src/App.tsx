@@ -14,6 +14,7 @@ const Home = lazy(() => import('./pages/Home'));
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Services = lazy(() => import('./pages/Services'));
+const Solutions = lazy(() => import('./pages/Solutions'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const About = lazy(() => import('./pages/About'));
 const Founder = lazy(() => import('./pages/Founder'));
@@ -108,6 +109,7 @@ const App = () => (
               <Route path="/realisations/:slug" element={<Navigate to="/portfolio" replace />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:slug" element={<ServiceDetail />} />
+              <Route path="/solutions" element={<Solutions />} />
               <Route path="/a-propos" element={<About />} />
               <Route path="/a-propos/mohamed-diop" element={<Founder />} />
               <Route path="/processus" element={<Process />} />

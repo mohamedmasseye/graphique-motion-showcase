@@ -19,7 +19,7 @@ interface Env {
 const SITE = 'https://graphiquemotion.com';
 const NAME = 'Graphique & Motion';
 const STATIC_PAGES = new Set([
-  '/', '/services', '/portfolio', '/a-propos', '/a-propos/mohamed-diop', '/processus', '/blog', '/contact',
+  '/', '/services', '/solutions', '/portfolio', '/a-propos', '/a-propos/mohamed-diop', '/processus', '/blog', '/contact',
   '/concours', '/concours/reglement', '/boutique',
 ]);
 const REDIRECT_ONLY = new Set(['/reglement', '/realisations']);

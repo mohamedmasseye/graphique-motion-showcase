@@ -6,16 +6,18 @@ import { POLES_SITE, WA_DEVIS, img } from '@/data/site';
 const LIENS = [
   { nom: 'Réalisations', to: '/portfolio' },
   { nom: 'Nos pôles', to: '/services' },
+  { nom: 'Solutions', to: '/solutions' },
   { nom: 'Vos besoins', to: '/#besoin' },
   { nom: "L'agence", to: '/a-propos' },
   { nom: 'Contact', to: '/contact' },
 ];
 const TUILES: [string, string, IconName][] = [
   ['Réalisations', '/portfolio', 'grid'], ['Besoins', '/#besoin', 'compass'],
-  ["L'agence", '/a-propos', 'user'], ['Contact', '/contact', 'phone'],
+  ['Solutions', '/solutions', 'bag'], ['Contact', '/contact', 'phone'],
+  ["L'agence", '/a-propos', 'user'], ['Accueil', '/', 'home'],
 ];
 const PETITES: [string, string, IconName][] = [
-  ['Accueil', '/', 'home'], ['Boutique', '/boutique', 'bag'], ['Blog', '/blog', 'news'], ['Concours', '/concours', 'gift'],
+  ['Boutique', '/boutique', 'bag'], ['Blog', '/blog', 'news'], ['Concours', '/concours', 'gift'],
 ];
 const actif = (to: string, p: string) => (to === '/' ? p === '/' : !to.includes('#') && (p === to || p.startsWith(to + '/')));
 const n = (i: number) => ({ '--n': i } as React.CSSProperties);
@@ -134,10 +136,10 @@ export default function SiteHeader() {
         </div>
         <div className="g4">
           {PETITES.map(([t, to, ic], i) => (
-            <Link key={to} className={`tu v${actif(to, pathname) ? ' on' : ''}`} to={to} style={n(13 + i)}><span><Icon n={ic} /></span>{t}</Link>
+            <Link key={to} className={`tu v${actif(to, pathname) ? ' on' : ''}`} to={to} style={n(15 + i)}><span><Icon n={ic} /></span>{t}</Link>
           ))}
         </div>
-        <a className="tu une" href={WA_DEVIS} target="_blank" rel="noopener" style={n(17)}>Demander un devis</a>
+        <a className="tu une" href={WA_DEVIS} target="_blank" rel="noopener" style={n(18)}>Demander un devis</a>
       </div>
     </>
   );

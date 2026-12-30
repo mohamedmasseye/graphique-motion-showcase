@@ -11,7 +11,7 @@ export default function SiteFooter() {
         <div><h3>Nos pôles</h3>{POLES_SITE.map((p) => <Link key={p.id} to={`/services#${p.id}`}>{p.titre}</Link>)}</div>
         <div>
           <h3>L'agence</h3>
-          <Link to="/portfolio">Réalisations</Link><Link to="/a-propos">Qui sommes-nous</Link><Link to="/processus">Notre méthode</Link>
+          <Link to="/portfolio">Réalisations</Link><Link to="/solutions">Solutions prêtes</Link><Link to="/a-propos">Qui sommes-nous</Link><Link to="/processus">Notre méthode</Link>
           <Link to="/boutique">Boutique</Link><Link to="/blog">Blog</Link><Link to="/concours">Jeu concours</Link>
         </div>
         <div>

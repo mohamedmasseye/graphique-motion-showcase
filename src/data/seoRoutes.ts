@@ -60,6 +60,13 @@ const STATIC: SeoRoute[] = [
     intro: 'Prenez un seul pôle ou confiez-nous l’ensemble : votre image reste la même partout.',
   },
   {
+    path: '/solutions', priority: 0.8, changefreq: 'monthly',
+    title: full('Solutions prêtes pour restaurants et boutiques'),
+    description: 'Des plateformes déjà construites, installées à votre nom : Dalal pour les restaurants, Dellusil pour la fidélité, Global Market pour la vente. Graphique & Motion, Dakar.',
+    h1: 'Des solutions déjà prêtes',
+    intro: 'Pas besoin de partir de zéro : choisissez la plateforme, nous l’installons à votre nom.',
+  },
+  {
     path: '/portfolio', priority: 0.8, changefreq: 'weekly',
     title: full('Nos Réalisations'),
     description: 'Sites web, applications, identités visuelles, supports imprimés et événements : les projets réalisés par Graphique & Motion à Dakar, au Sénégal.',
