@@ -8,6 +8,7 @@ import Projects from '../src/pages/Projects';
 import Services from '../src/pages/Services';
 import ServiceDetail from '../src/pages/ServiceDetail';
 import Solutions from '../src/pages/Solutions';
+import Tarifs from '../src/pages/Tarifs';
 import About from '../src/pages/About';
 import Founder from '../src/pages/Founder';
 import Process from '../src/pages/Process';
@@ -34,6 +35,7 @@ export function rendre(path: string): { html: string; head: Balises } {
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/solutions" element={<Solutions />} />
+          <Route path="/tarifs" element={<Tarifs />} />
           <Route path="/a-propos" element={<About />} />
           <Route path="/a-propos/mohamed-diop" element={<Founder />} />
           <Route path="/processus" element={<Process />} />

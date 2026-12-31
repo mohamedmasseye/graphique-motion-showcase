@@ -129,9 +129,6 @@ export const onRequest: PagesFunction<Env> = async ({ request, next, env }) => {
       return res;
     }
 
-    // Les prix ne sont plus affichés : l'ancienne page Tarifs mène aux services
-    if (p === '/tarifs') return Response.redirect(`${SITE}/services`, 301);
-
     // fichiers (assets, images, favicon, sitemap…) et API : on ne touche à rien
     if (PASS_THROUGH.test(p) || p.startsWith('/api/') || /\.[a-z0-9]{1,8}$/i.test(p)) return next();
 

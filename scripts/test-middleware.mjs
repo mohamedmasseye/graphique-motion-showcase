@@ -33,7 +33,7 @@ const check = (name, ok) => { if (!ok) { bad++; console.log('KO', name); } };
 const tests = [
   ['/', 'pass'], ['/concours', 'pass'], ['/concours/', 'pass'], ['/concours/reglement', 'pass'],
   ['/services', 'pass'], ['/services/ecommerce', 'pass'], ['/services/nimporte', '404'], ['/services/community-management', 'pass'], ['/services/production-audiovisuelle', 'pass'],
-  ['/services/communication-evenementielle', 'pass'], ['/services/impression-supports', 'pass'], ['/solutions', 'pass'], ['/portfolio', 'pass'],
+  ['/services/communication-evenementielle', 'pass'], ['/services/impression-supports', 'pass'], ['/solutions', 'pass'], ['/tarifs', 'pass'], ['/tarifs/', 'pass'], ['/portfolio', 'pass'],
   ['/blog/choisir-agence-communication-dakar', 'pass'], ['/portfolio/gt-sup-academy', 'shell'], ['/portfolio/inconnu', '404'],
   ['/blog', 'pass'], ['/blog/automatiser-entreprise', 'pass'], ['/blog/nimporte', '404'],
   ['/boutique', 'pass'], ['/boutique/produit-x', 'shell'], ['/portfolio/projet-x', 'shell'],

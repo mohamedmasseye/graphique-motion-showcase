@@ -7,12 +7,12 @@ const LIENS = [
   { nom: 'Réalisations', to: '/portfolio' },
   { nom: 'Nos pôles', to: '/services' },
   { nom: 'Solutions', to: '/solutions' },
-  { nom: 'Vos besoins', to: '/#besoin' },
+  { nom: 'Tarifs', to: '/tarifs' },
   { nom: "L'agence", to: '/a-propos' },
   { nom: 'Contact', to: '/contact' },
 ];
 const TUILES: [string, string, IconName][] = [
-  ['Réalisations', '/portfolio', 'grid'], ['Besoins', '/#besoin', 'compass'],
+  ['Réalisations', '/portfolio', 'grid'], ['Tarifs', '/tarifs', 'tag'],
   ['Solutions', '/solutions', 'bag'], ['Contact', '/contact', 'phone'],
   ["L'agence", '/a-propos', 'user'], ['Accueil', '/', 'home'],
 ];

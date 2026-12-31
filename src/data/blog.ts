@@ -1,5 +1,5 @@
 /* Articles du blog. Syntaxe des liens dans les textes : [texte](/chemin) ; gras : **texte**.
-   Règle éditoriale : aucun chiffre, résultat ou statistique inventé. Aucun prix : tout est sur devis. */
+   Règle éditoriale : aucun chiffre, résultat ou statistique inventé. Prix : uniquement ceux de src/data/tarifs.ts. */
 
 export type Block = { h2: string } | { p: string } | { ul: string[] };
 
@@ -216,11 +216,10 @@ export const ARTICLES: Article[] = [
         '**Ce qui est inclus après la livraison** : hébergement, domaine, maintenance, support.',
       ] },
       { h2: 'Ce que contiennent nos offres' },
-      { p: 'Chez Graphique & Motion, chaque projet est chiffré sur devis, gratuitement. Voici ce que comprennent nos demandes les plus fréquentes :' },
+      { p: 'Chez Graphique & Motion, nos prix de départ sont affichés sur la page [Tarifs](/tarifs), et le devis est gratuit. Voici ce que comprennent nos demandes les plus fréquentes :' },
       { ul: [
         '**Un logo et les bases de votre image** : 2 propositions et 2 révisions, couleurs et typographie, formats pour les réseaux sociaux. Délai annoncé : 5 jours.',
         '**Un site vitrine de 5 pages** : adapté mobile et ordinateur, formulaire de contact, hébergement et domaine inclus pendant 1 an, SEO de base. Délai annoncé : 10 jours.',
-        '**Un site et une application installable** : site jusqu’à 10 pages, identité visuelle complète, 1 mois de support technique, SEO avancé. Délai annoncé : 21 jours.',
         '**Une application Android et iPhone** : design sur mesure, notifications, publication sur les stores. Délai selon cahier des charges.',
         '**Une refonte**, si vous avez déjà un site à moderniser ou à reconstruire.',
       ] },

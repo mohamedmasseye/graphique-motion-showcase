@@ -1,6 +1,6 @@
 /* ── Les six pôles de l'agence ─────────────────────────────────────
    Source : plan stratégique de l'agence (déc. 2026).
-   Aucun tarif affiché : tout est « sur devis » selon le besoin du client.
+   Les prix de départ sont dans tarifs.ts (page /tarifs), pas ici.
    Aucun chiffre, résultat ni client cité. */
 
 export interface Pole {

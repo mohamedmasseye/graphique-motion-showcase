@@ -29,7 +29,8 @@ Après un push, vérifier la production (titres, statuts HTTP, `/sitemap.xml`), 
 1. **Cache pollué** : pendant ~1 min après un déploiement, un fichier neuf peut être servi en HTML par erreur ; avec `Cache-Control: immutable` (`public/_headers`) le navigateur/Cloudflare le garde 1 an. Règles : ne **jamais** interroger l'URL d'un fichier neuf avant que le déploiement soit confirmé (surveiller plutôt le hash de `/assets/index-*.js`) ; si un fichier est pollué, le **renommer**. Le middleware renvoie maintenant une 404 `no-store` quand un fichier demandé répond en HTML.
 2. **Anti-slash perdus** : dans les scripts shell/heredoc passés par l'outil, les `\` des expressions régulières disparaissent. Écrire les scripts dans un fichier (`.mjs`) avec l'outil d'écriture/édition, et relancer les tests.
 3. **Git Bash** plante parfois (`add_item … failed`) : utiliser PowerShell pour `git`.
-4. **Fichiers locaux non commités à ne pas pousser sans demander** : `public/og-image.png` + `og-image.html` (nouvelle image de partage avec des chiffres marketing **à faire valider par Mohamed** avant publication — voir CLAUDE.md privé de GM_Community), suppression de `public/favicon.png`.
+4. **Image de partage en ligne : `public/partage-graphique-motion.jpg`** (1200×630, sans prix ni chiffres). `og-image.png` / `og-image.html` sont l'ancienne version, plus utilisée. Fichiers locaux non commités à ne pas pousser sans demander : `og-image.*`, suppression de `public/favicon.png`.
+   Toute nouvelle capture d'un site client : masquer téléphone et e-mail avant de l'ajouter.
 5. Les captures de pages (aperçu) passent par `GM_Community/outils/cdpshot.mjs` (Edge headless), pas par un serveur de dev du navigateur intégré s'il est saturé.
 
 ## Architecture
@@ -41,7 +42,8 @@ src/
   pages/admin/            Dashboard, AdminProducts/Orders/Portfolio/Settings/Security, Marketing* (planning, analyses)
   components/             Navbar (+ bandeau concours), Footer, Hero, Head (balises SEO côté client), concours/*, blog/ArticleBody
   data/content.ts         SITE, NAV_LINKS, SERVICES (textes + SEO des services), SEO par page
-  data/pricing.json       tarifs affichés (SOURCE UNIQUE : blog, tarifs, devis)
+  data/tarifs.ts          tarifs 2027 affichés (SOURCE UNIQUE : accueil, /tarifs) ; tous en « à partir de »
+  data/pricing.json       anciens tarifs (administration seulement)
   data/blog.ts            articles du blog (texte complet)
   data/concours.ts        dates, lots, étapes, FAQ du jeu concours  |  data/reglement.ts : règlement v3
   data/seoRoutes.ts       liste des pages publiques pour le SEO (prerender + sitemap)

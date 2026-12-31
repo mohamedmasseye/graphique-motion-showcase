@@ -21,6 +21,7 @@ const STATIC: SeoRoute[] = [
   { path: '/', priority: 1, changefreq: 'weekly' },
   { path: '/services', priority: 0.9, changefreq: 'monthly' },
   { path: '/solutions', priority: 0.8, changefreq: 'monthly' },
+  { path: '/tarifs', priority: 0.9, changefreq: 'monthly' },
   { path: '/portfolio', priority: 0.8, changefreq: 'weekly' },
   { path: '/contact', priority: 0.7, changefreq: 'monthly' },
   { path: '/a-propos', priority: 0.6, changefreq: 'monthly' },
@@ -41,7 +42,7 @@ export const SEO_PATHS = new Set(SEO_ROUTES.map((r) => r.path));
 
 /** Liens présents dans le HTML statique de chaque page (menu, puis pied de page). */
 export const NAV_STATIQUE: [string, string][] = [
-  ['/', 'Accueil'], ['/services', 'Nos pôles'], ['/solutions', 'Solutions'], ['/portfolio', 'Réalisations'],
+  ['/', 'Accueil'], ['/services', 'Nos pôles'], ['/solutions', 'Solutions'], ['/tarifs', 'Tarifs'], ['/portfolio', 'Réalisations'],
   ['/a-propos', 'L’agence'], ['/blog', 'Blog'], ['/contact', 'Contact'],
 ];
 export const PIED_STATIQUE: [string, string][] = [

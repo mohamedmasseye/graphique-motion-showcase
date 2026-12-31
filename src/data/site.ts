@@ -1,5 +1,5 @@
-/* Données de la nouvelle vitrine : pôles, projets, logos, besoins.
-   Aucun prix affiché. Aucun chiffre ni résultat client. */
+/* Données de la nouvelle vitrine : pôles, projets, logos.
+   Les prix sont dans tarifs.ts. Aucun chiffre ni résultat client. */
 import type { IconName } from '@/components/site/Icon';
 
 export const img = (n: string) => `/gm/${n}.webp`;
@@ -53,17 +53,6 @@ export const PROJETS: ProjetSite[] = [
 ];
 
 export const LOGOS = ['globalmarket', 'parisdakar', 'mcs', 'ecoleaf', 'expertise', 'mynadoo', 'diobass', 'manko_logo'];
-
-export interface Besoin { nom: string; image: string; titre: string; points: string[]; delai: string; to: string; logo?: boolean }
-
-export const BESOINS: Besoin[] = [
-  { nom: 'Un site web', image: 'agriuni_pc', titre: 'Un site de 5 pages, prêt à recevoir vos clients', points: ['Lisible sur téléphone et ordinateur', 'Formulaire de contact', 'Hébergement et nom de domaine inclus 1 an'], delai: 'Livré en 10 jours', to: 'creation-site-web' },
-  { nom: 'Un logo', image: 'globalmarket', titre: 'Un logo et les bases de votre image', points: ['2 propositions et 2 révisions', 'Couleurs et typographie', 'Formats prêts pour Instagram et Facebook'], delai: 'Livré en 5 jours', to: 'branding-identite', logo: true },
-  { nom: 'Refaire mon site', image: 'nfp_pc', titre: 'Votre site actuel, remis à neuf', points: ['Design modernisé', 'Plus rapide et adapté au téléphone', 'Textes et images mis à jour'], delai: 'Délai précisé dans le devis', to: 'creation-site-web' },
-  { nom: 'Vendre en ligne', image: 'dakar_pc', titre: 'Une boutique en ligne complète', points: ['Catalogue et gestion des produits', 'Paiement sécurisé', 'Suivi des commandes'], delai: 'Délai selon votre catalogue', to: 'ecommerce' },
-  { nom: 'Application mobile', image: 'applis', titre: 'Une application sur Android et iPhone', points: ['Design sur mesure', 'Notifications', 'Publication sur les stores'], delai: '3 mois de support inclus', to: 'solutions-digitales' },
-  { nom: 'Site et application', image: 'daara_pc', titre: 'Un site, une application installable et votre identité', points: ['Site jusqu’à 10 pages', 'Application installable sur Android et iPhone', 'Identité visuelle complète et référencement avancé'], delai: 'Livré en 21 jours, 1 mois de support', to: 'developpement-web' },
-];
 
 export const ETAPES = [
   ['On échange', 'Vous nous expliquez votre activité, vos clients et votre objectif.'],

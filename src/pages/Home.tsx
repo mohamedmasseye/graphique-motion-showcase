@@ -4,11 +4,11 @@ import Head from '@/components/Head';
 import Bars from '@/components/site/Bars';
 import Icon from '@/components/site/Icon';
 import ContactBand from '@/components/site/ContactBand';
+import CartesPrix from '@/components/site/CartesPrix';
 import Methode from '@/components/site/Methode';
 import { SITE } from '@/data/content';
-import { BESOINS, LOGOS, POLES_SITE, PROJETS, WA_DEVIS, img, waUrl } from '@/data/site';
+import { LOGOS, POLES_SITE, PROJETS, WA_DEVIS, img } from '@/data/site';
 import { DIAPOS, demarrer, titreHtml } from '@/lib/homeEngine';
-import { bars, clearBars } from '@/lib/bars';
 
 const v = (o: Record<string, string | number>) => o as React.CSSProperties;
 const tourne = (k: number) => [...LOGOS.slice(k), ...LOGOS.slice(0, k)];
@@ -89,7 +89,7 @@ function Poles() {
   const [on, setOn] = useState(0);
   return (
     <section id="poles">
-      <div className="hd"><h2 className="up">Six pôles, une seule agence.</h2><p>De la stratégie à la réalisation, on pilote toute votre communication. Chaque projet est chiffré sur devis.</p></div>
+      <div className="hd"><h2 className="up">Six pôles, une seule agence.</h2><p>De la stratégie à la réalisation, on pilote toute votre communication. Vous connaissez le prix avant de commencer.</p></div>
       <ul className="pl">
         {POLES_SITE.map((p, i) => (
           <li key={p.id} className={on === i ? 'on' : ''} onPointerEnter={(e) => { if (e.pointerType === 'mouse' && innerWidth > 860) setOn(i); }}>
@@ -108,49 +108,11 @@ function Poles() {
 }
 
 function Besoins() {
-  const [choix, setChoix] = useState(0);
-  const [vu, setVu] = useState(0);
-  const rideau = useRef<HTMLDivElement>(null);
-  const jeton = useRef(0);
-  const [tel, setTel] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width:860px)').matches);
-  useEffect(() => {
-    const m = window.matchMedia('(max-width:860px)');
-    const f = () => setTel(m.matches);
-    m.addEventListener('change', f);
-    return () => m.removeEventListener('change', f);
-  }, []);
-
-  async function choisir(i: number) {
-    const id = ++jeton.current;
-    setChoix(i);
-    if (tel) { setVu(i); return; }
-    await bars(rideau.current!, 102, 0, 380, 35);
-    if (id !== jeton.current) return;
-    setVu(i);
-    await bars(rideau.current!, 0, -102, 420, 35);
-    if (id === jeton.current) clearBars(rideau.current!);
-  }
-
-  const b = BESOINS[vu];
-  const reponse = (
-    <div id="rep" aria-live="polite">
-      <div className="ph"><img className={b.logo ? 'c' : ''} src={img(b.image)} alt={`Exemple : ${b.nom.toLowerCase()}`} loading="lazy" /><Bars ref={rideau} color="#06A0A2" /></div>
-      <h3>{b.titre}</h3>
-      <ul className="pts">{b.points.map((x) => <li key={x}>{x}</li>)}</ul>
-      <div className="bas"><p className="dl">{b.delai}</p><a className="btn" href={waUrl(`Bonjour Graphique & Motion, j'ai besoin de : ${b.nom.toLowerCase()}.`)} target="_blank" rel="noopener">Demander un devis</a><Link className="lnk" to={`/services/${b.to}`}>En savoir plus</Link></div>
-    </div>
-  );
   return (
     <section id="besoin">
       <h2 className="up">De quoi avez-vous besoin&nbsp;?</h2>
-      <div className="ch">
-        <ul id="list">
-          {BESOINS.map((x, i) => (
-            <li key={x.nom}><button type="button" aria-pressed={choix === i} onClick={() => choisir(i)}>{x.nom}</button>{tel && choix === i && reponse}</li>
-          ))}
-        </ul>
-        {!tel && reponse}
-      </div>
+      <CartesPrix accueil />
+      <div className="tf-suite"><p>Application, refonte, SEO ou pack complet&nbsp;: tous les prix sont en ligne.</p><Link className="btn" to="/tarifs">Voir tous les tarifs</Link></div>
     </section>
   );
 }

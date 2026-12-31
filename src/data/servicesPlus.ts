@@ -1,5 +1,5 @@
 /* Compléments des pages /services/:slug : déroulé, questions propres au service, projets et articles liés.
-   Aucun prix, aucun chiffre ni résultat client. Les délais cités sont ceux déjà annoncés sur l'accueil. */
+   Pas de prix ici (voir tarifs.ts), aucun chiffre ni résultat client. Les délais cités sont ceux déjà annoncés sur l'accueil. */
 export interface Plus {
   etapes: [string, string][];
   faq: [string, string][];
