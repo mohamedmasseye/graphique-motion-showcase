@@ -77,7 +77,7 @@ function projectHtml(shell: string, pr: Project, tous: Project[], url: string): 
   const title = titrePage(pr.seo_title || pr.title);
   const intro = v?.texte || pr.short_description || pr.description || '';
   const desc = (pr.seo_description || intro || `${pr.title} — ${NAME}`).slice(0, 300);
-  let img = v ? `/gm/${v.id}_pc.webp` : pr.og_image || pr.image || `${SITE}/og-image.png`;
+  let img = v ? `/gm/${v.id}_pc.webp` : pr.og_image || pr.image || `${SITE}/partage-graphique-motion.jpg`;
   if (img.startsWith('/lovable-uploads/')) img += '?v=2';  // version aux coordonnées masquées
   if (img.startsWith('/')) img = SITE + img;
   let h = withCanonical(shell, url);

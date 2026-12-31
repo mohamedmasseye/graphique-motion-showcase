@@ -449,7 +449,7 @@ export const SEO: Record<string, SeoMeta> = {
     title: 'Agence de Communication & Création Site Web à Dakar | Graphique & Motion',
     description:
       'Agence de communication à Dakar : identité visuelle, réseaux sociaux, vidéo, événements, print, sites web et applications. Un seul interlocuteur, devis gratuit.',
-    ogImage: `${SITE.url}/og-image.png`,
+    ogImage: `${SITE.url}/partage-graphique-motion.jpg`,
   },
   services: {
     title: 'Nos Services | Graphique & Motion — Dakar, Sénégal',

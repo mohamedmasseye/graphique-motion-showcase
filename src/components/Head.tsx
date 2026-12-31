@@ -48,7 +48,7 @@ export default function Head({
     const fullTitle = title ? titrePage(title) : `${SITE.name} — ${SITE.tagline}`;
     const desc = description || SITE.description;
     const url = canonical || `${SITE.url}${location.pathname}`;
-    const img = image || `${SITE.url}/og-image.png`;
+    const img = image || `${SITE.url}/partage-graphique-motion.jpg`;
 
     document.title = fullTitle;
 

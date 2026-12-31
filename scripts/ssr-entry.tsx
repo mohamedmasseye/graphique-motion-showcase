@@ -48,5 +48,5 @@ export function rendre(path: string): { html: string; head: Balises } {
     </QueryClientProvider>,
   );
   if (!head?.title || !head.description) throw new Error(`titre ou description absent : ${path}`);
-  return { html, head: { ...head, title: titrePage(head.title), image: head.image || `${SITE.url}/og-image.png` } };
+  return { html, head: { ...head, title: titrePage(head.title), image: head.image || `${SITE.url}/partage-graphique-motion.jpg` } };
 }
