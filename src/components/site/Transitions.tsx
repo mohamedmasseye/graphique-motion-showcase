@@ -16,7 +16,7 @@ async function pagePrete() {
 
 export function allerA(hash: string) {
   const cible = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-  window.scrollTo(0, cible ? cible.getBoundingClientRect().top + window.scrollY : 0);
+  window.scrollTo(0, cible ? cible.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(cible).scrollMarginTop) || 0) : 0);
 }
 
 export default function Transitions() {

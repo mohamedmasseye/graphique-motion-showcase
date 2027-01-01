@@ -22,6 +22,7 @@ export default function Projects() {
   const [liste, setListe] = useState<PortfolioProject[]>([]);
   const [etat, setEtat] = useState<'charge' | 'ok' | 'erreur'>('charge');
   const [choix, setChoix] = useState('tous');
+  const [tout, setTout] = useState(false);
 
   useEffect(() => {
     supabase.from('portfolio').select('*').eq('published', true).order('sort_order').then(({ data, error }) => {
@@ -68,10 +69,11 @@ export default function Projects() {
                 <button key={f.id} type="button" aria-pressed={choix === f.id} onClick={() => setChoix(f.id)}>{f.nom}</button>
               ))}
             </div>
-            <div className="gal" aria-busy={etat === 'charge'}>
+            <div className={`gal${tout ? '' : ' court'}`} aria-busy={etat === 'charge'}>
               {etat === 'charge' ? Array.from({ length: 6 }, (_, i) => <span key={i} className="fi vide"><span className="ph" /></span>)
                 : dans(choix).map((p) => <Fiche key={p.id} p={p} />)}
             </div>
+            {!tout && dans(choix).length > 9 && <button type="button" className="btn plus" onClick={() => setTout(true)}>Voir tous les projets</button>}
           </>
         )}
       </section>

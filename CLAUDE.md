@@ -81,3 +81,11 @@ public/_headers           sécurité (CSP…) et cache ; public/robots.txt ; pub
 ## Où est quoi (hors dépôt)
 - Communication, vidéos, charte, campagne : `C:\Users\mmdiop01\Documents\GM_Community\` (voir son CLAUDE.md).
 - Mémoire de Claude : `C:\Users\mmdiop01\.claude\projects\C--Users-mmdiop01-turquoise\memory\`.
+
+## Style et mouvement du site (1er janvier 2027)
+
+- **Sobre et léger** : titres d'environ 26 à 42 px (h2), texte 16 px (15 px sur téléphone), graisse 700 au plus. Peu de texte par bloc, pages courtes sur téléphone.
+- **Tailles et mise en page** : `src/styles/gm.css`, `solutions.css`, `tarifs.css`. **Mouvement** : `src/styles/motion.css` et `src/lib/apparitions.ts` (titres mot par mot, cartes, images en biais), sur toutes les pages, toujours discret.
+- **Accueil** : panneaux plein écran des réalisations à conserver (choix de Mohamed), pilotés par `src/lib/homeEngine.ts`. La scène « Motion design » est `SceneMotion.tsx`. `Film.tsx` fait défiler un site vers sa seconde page (`suite` dans `data/site.ts`).
+- **Tarifs sur téléphone** : une ligne par offre, qui s'ouvre au toucher (`Pli`). Le détail d'un pack ne s'affiche qu'à la demande.
+- Toujours respecter « mouvement réduit » et ne jamais laisser un texte masqué sans JavaScript.

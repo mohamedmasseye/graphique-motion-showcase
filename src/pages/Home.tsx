@@ -5,6 +5,8 @@ import Bars from '@/components/site/Bars';
 import Icon from '@/components/site/Icon';
 import ContactBand from '@/components/site/ContactBand';
 import CartesPrix from '@/components/site/CartesPrix';
+import Film from '@/components/site/Film';
+import SceneMotion from '@/components/site/SceneMotion';
 import Methode from '@/components/site/Methode';
 import { SITE } from '@/data/content';
 import { LOGOS, POLES_SITE, PROJETS, WA_DEVIS, img } from '@/data/site';
@@ -21,9 +23,10 @@ function Hero() {
   return (
     <section id="hero" aria-label="Ce que nous créons">
       <div className="slide s1 on" style={v({ '--c': '#0B2B2E' })}>
-        <div className="m a in" style={v({ '--d': '.1s' })}><div className="win float"><img src={img('dakar_pc')} alt="Boutique en ligne Dakar Store Express" /></div></div>
+        <div className="m a in" style={v({ '--d': '.1s' })}><div className="win float"><Film vite a="dakar_pc" b="dakar_3" alt="Boutique en ligne Dakar Store Express" /></div></div>
         <div className="m b2 in" style={v({ '--d': '.28s', '--r0': '-8deg' })}><div className="win float b"><img src={img('nfp_pc')} alt="Site NFP Sea Food" /></div></div>
       </div>
+      <div className="slide s3" style={v({ '--c': '#14A9AB' })}><SceneMotion /></div>
       <div className="slide s2" style={v({ '--c': '#EDF3F3' })}>
         <div className="m cols" aria-hidden="true">
           {[0, 3, 5].map((k) => <div key={k}>{[...tourne(k), ...tourne(k)].map((l, i) => <img key={i} src={img(l)} alt="" />)}</div>)}
@@ -73,7 +76,7 @@ function Projets() {
               </div>
             ) : (
               <div className="v">
-                <div className="win"><img src={img(`${p.id}_pc`)} alt={p.alt} loading="lazy" /></div>
+                <div className="win"><Film a={`${p.id}_pc`} b={p.suite!} alt={p.alt} /></div>
                 <div className="mob"><img src={img(`${p.id}_tel`)} alt={`${p.nom} sur téléphone`} loading="lazy" /></div>
               </div>
             )}
@@ -89,7 +92,7 @@ function Poles() {
   const [on, setOn] = useState(0);
   return (
     <section id="poles">
-      <div className="hd"><h2 className="up">Six pôles, une seule agence.</h2><p>De la stratégie à la réalisation, on pilote toute votre communication. Vous connaissez le prix avant de commencer.</p></div>
+      <div className="hd"><h2 className="up">Six pôles, une seule agence.</h2><p>On pilote toute votre communication, de la stratégie à la réalisation.</p></div>
       <ul className="pl">
         {POLES_SITE.map((p, i) => (
           <li key={p.id} className={on === i ? 'on' : ''} onPointerEnter={(e) => { if (e.pointerType === 'mouse' && innerWidth > 860) setOn(i); }}>
@@ -112,7 +115,7 @@ function Besoins() {
     <section id="besoin">
       <h2 className="up">De quoi avez-vous besoin&nbsp;?</h2>
       <CartesPrix accueil />
-      <div className="tf-suite"><p>Application, refonte, SEO ou pack complet&nbsp;: tous les prix sont en ligne.</p><Link className="btn" to="/tarifs">Voir tous les tarifs</Link></div>
+      <div className="tf-suite"><p>Application, refonte, SEO, packs complets&nbsp;:</p><Link className="btn" to="/tarifs">Voir tous les tarifs</Link></div>
     </section>
   );
 }
@@ -130,11 +133,11 @@ export default function Home() {
       <Methode />
       <section id="logos">
         <h2 className="up">Ils nous ont confié leur image.</h2>
-        <div className="row" id="r1">{[...LOGOS, ...LOGOS].map((l, i) => <img key={i} src={img(l)} alt="" loading="lazy" />)}</div>
-        <div className="row" id="r2">{[...tourne(4), ...LOGOS].map((l, i) => <img key={i} src={img(l)} alt="" loading="lazy" />)}</div>
+        <div className="row" id="r1">{[...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => <img key={i} src={img(l)} alt="" loading="lazy" />)}</div>
+        <div className="row" id="r2">{[...tourne(4), ...tourne(4), ...tourne(4)].map((l, i) => <img key={i} src={img(l)} alt="" loading="lazy" />)}</div>
       </section>
       <section id="moi">
-        <div className="tx"><h2 className="up">Une équipe à vos côtés, du premier message à la livraison.</h2><p>Mohamed Masseye Diop, fondateur de Graphique &amp; Motion, et son équipe.</p><Link className="lnk" to="/a-propos">Découvrir l'agence</Link></div>
+        <div className="tx"><h2 className="up">Une équipe à vos côtés.</h2><p>Mohamed Masseye Diop, fondateur de Graphique &amp; Motion, et son équipe.</p><Link className="lnk" to="/a-propos">Découvrir l'agence</Link></div>
         <div className="im"><img id="ph" src={img('mohamed')} alt="Mohamed Masseye Diop, fondateur" loading="lazy" /></div>
       </section>
       <ContactBand />

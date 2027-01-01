@@ -3,36 +3,38 @@ import { useRef, useState } from 'react';
 import Head from '@/components/Head';
 import PageTop from '@/components/site/PageTop';
 import ContactBand from '@/components/site/ContactBand';
-import CartesPrix, { Prix } from '@/components/site/CartesPrix';
+import CartesPrix, { Pli, Prix } from '@/components/site/CartesPrix';
 import { F, MOIS, PACKS, PWA, QUESTIONS, wa } from '@/data/tarifs';
 import { faqLd, filAriane } from '@/data/schema';
 import { img } from '@/data/site';
 
 export default function Tarifs() {
-  const [sel, setSel] = useState('demarrer');
+  const [sel, setSel] = useState('');
+  const [o, setO] = useState('');
+  const plier = (id: string) => setO(o === id ? '' : id);
   const detail = useRef<HTMLDivElement>(null);
   const choisir = (id: string) => { setSel(id); requestAnimationFrame(() => detail.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
   return (
     <>
       <Head title="Tarifs 2027 : création de site web, boutique et SEO à Dakar" description="Packs et tarifs 2027 de Graphique & Motion à Dakar : site web dès 650 000 F, boutique en ligne, application, SEO, réseaux sociaux. Prix fixé avant de commencer." jsonLd={[faqLd(QUESTIONS), filAriane(['Tarifs', '/tarifs'])]} />
-      <PageTop lignes={['Un vrai résultat,', 'un prix clair.']} texte="Dites-nous votre objectif. Vous connaissez le prix avant de commencer, et vous payez en plusieurs fois." image={img('dakar_pc')} tel={img('dakar_tel')} alt="Boutique en ligne Dakar Store Express">
+      <PageTop lignes={['Un vrai résultat,', 'un prix clair.']} texte="Vous connaissez le prix avant de commencer, et vous payez en plusieurs fois." image={img('dakar_pc')} tel={img('dakar_tel')} alt="Boutique en ligne Dakar Store Express">
         <div className="tf-act"><a className="btn" href="#carte">Voir les prix</a><a className="lnk" href="#packs">Voir les packs complets</a></div>
       </PageTop>
 
       <section id="carte" className="sec">
         <h2 className="up">Un besoin précis&nbsp;?</h2>
         <CartesPrix />
-        <div className="tf-pwa up"><div><h3>Option : site installable (PWA)</h3><p>Votre site s’ajoute à l’écran du téléphone de vos clients, comme une application, sans passer par un store.</p></div><p className="tf-prix"><small>en plus du site</small><strong>+ {F(PWA)}</strong></p></div>
-        <p className="tf-dev">Le prix final dépend du nombre de pages, des fonctions et des contenus à créer. Vous le connaissez avant de commencer, dans un devis gratuit. Après la livraison, vous pouvez confier l’entretien de votre site à notre équipe, <a href="#mois">dès {F(50000)} par mois</a>, sans obligation.</p>
-        <p className="tf-dev">Vidéo, photo, événement, impression ou logiciel sur mesure : <a href={wa('un devis sur mesure')} target="_blank" rel="noopener">demandez un devis gratuit</a>.</p>
+        <div className="tf-pwa up"><div><h3>Option : site installable (PWA)</h3><p>Votre site s’ajoute à l’écran du téléphone, comme une application.</p></div><p className="tf-prix"><small>en plus du site</small><strong>+ {F(PWA)}</strong></p></div>
+        <p className="tf-dev">Le prix final dépend du contenu à créer : il est fixé dans votre devis gratuit. Vidéo, événement, impression ou logiciel sur mesure : <a href={wa('un devis sur mesure')} target="_blank" rel="noopener">demandez un devis</a>.</p>
       </section>
 
       <section id="packs" className="sec pale">
         <h2 className="up">Quel est votre objectif&nbsp;?</h2>
-        <p className="tf-intro">Un pack réunit tout : votre image, votre site, votre visibilité et le suivi. Il revient moins cher que les services pris un par un.</p>
-        <div className="tf-g4">
+        <p className="tf-intro">Un pack réunit votre image, votre site et votre visibilité, pour moins cher que les services pris un par un.</p>
+        <div className="tf-g4 tf-liste">
           {PACKS.map((p) => (
-            <article key={p.id} className={`tf-pack${p.fort ? ' fort' : ''}`}>
+            <article key={p.id} className={`tf-pack${p.fort ? ' fort' : ''}${o === p.id ? ' o' : ''}`}>
+              <Pli nom={p.nom} note={p.fort ? 'Idéal pour commencer' : undefined} prix={F(p.prix)} ouvert={o === p.id} onClick={() => plier(p.id)} />
               {p.fort && <p className="tf-cs">Idéal pour commencer</p>}
               <img src={img(p.image)} alt={p.alt} loading="lazy" />
               <div>
@@ -47,7 +49,7 @@ export default function Tarifs() {
           ))}
         </div>
 
-        <div className="tf-det" ref={detail}>
+        <div className="tf-det" ref={detail} hidden={!sel}>
           <div className="tf-ong" role="group" aria-label="Pack à détailler">{PACKS.map((p) => <button key={p.id} type="button" aria-pressed={sel === p.id} onClick={() => setSel(p.id)}>{p.nom}</button>)}</div>
           {PACKS.map((p) => (
             <div key={p.id} className="tf-pan" hidden={sel !== p.id}>
@@ -58,6 +60,7 @@ export default function Tarifs() {
                 <div><h4>Le paiement, en {p.paiement.length} fois</h4><dl>{p.paiement.map(([a, b]) => <div key={b}><dt>{F(a)}</dt><dd>{b}</dd></div>)}</dl></div>
               </div>
               <p className="tf-nb"><strong>Vous préparez :</strong> {p.prepare}<br /><strong>Non compris :</strong> {p.exclu}</p>
+              <button type="button" className="lnk" onClick={() => { setSel(''); document.getElementById('packs')?.scrollIntoView({ behavior: 'smooth' }); }}>Fermer le détail</button>
             </div>
           ))}
         </div>
@@ -65,9 +68,10 @@ export default function Tarifs() {
 
       <section id="mois" className="sec">
         <h2 className="up">Et chaque mois, on vous fait avancer.</h2>
-        <div className="tf-mois">
+        <div className="tf-mois tf-liste">
           {MOIS.map((m) => (
-            <div key={m.nom} className="up">
+            <div key={m.nom} className={`up${o === m.nom ? ' o' : ''}`}>
+              <Pli nom={m.nom} avant="dès" prix={`${F(m.niveaux[0][1])} / mois`} ouvert={o === m.nom} onClick={() => plier(m.nom)} />
               <h3>{m.nom}</h3><p className="tf-pr">{m.titre}</p><p>{m.texte}</p>
               <dl>{m.niveaux.map(([n, x, d]) => <div key={n}><dt>{n}<small>{d}</small></dt><dd>{F(x)}<small>par mois</small></dd></div>)}</dl>
             </div>

@@ -11,8 +11,8 @@
 .scn .doigt{border-radius:50%;background:rgba(11,43,46,.38);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0}
 
 /* Cadres */
-.pole .im.tels{display:flex;justify-content:center;align-items:center;padding:110px 24px 90px}
-.pole .im .scn{width:min(100%,660px)}
+.pole .im.tels{display:flex;justify-content:center;align-items:center;padding:72px 24px 64px}
+.pole .im .scn{width:min(100%,560px)}
 .pole .im .ecr{border:8px solid #fff;border-radius:28px;box-shadow:0 30px 60px rgba(3,20,22,.35)}
 .s-dalal,.s-dell{display:flex;justify-content:space-between;align-items:flex-start}
 .s-dalal .ecr,.s-dell .ecr{width:46.5%;flex:none}
